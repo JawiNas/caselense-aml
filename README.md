@@ -5,6 +5,8 @@
 <h3 align="center">Intelligence for Suspicious Transaction Reporting</h3>
 <p align="center">A <strong>Fekra Technologies</strong> solution · شركة فكرة للتكنولوجيا</p>
 
+<p align="center"><a href="https://caselense-aml.vercel.app"><strong>Open the live app → caselense-aml.vercel.app</strong></a></p>
+
 ---
 
 **CaseLense AML** is a privacy-first STR investigation workbench that runs **entirely in the browser**. It turns raw core-banking transaction extracts into investigation-ready intelligence through a guided three-step workflow — with **zero network calls and no data ever leaving the device**.
@@ -34,11 +36,11 @@
 
 ## Running it
 
-**Hosted** — deploy this repo on [Vercel](https://vercel.com) as a static site (framework preset: *Other*, no build command). `vercel.json` already applies hardened security headers.
+**Hosted** — live at **https://caselense-aml.vercel.app**, served by [Vercel](https://vercel.com) as a static site (framework preset: *Other*, no build command). Every push to `main` redeploys automatically, and `vercel.json` applies hardened security headers.
 
 **Locally** — keep `index.html` and `libs/` together and open `index.html` in any modern browser (Edge/Chrome/Firefox 100+). No installation, no admin rights, no internet.
 
-**Air-gapped** — distribute the single file in `offline/`.
+**Air-gapped** — distribute the single file in `offline/` (also downloadable from the live site at `/offline/CaseLense_AML_Offline.html`).
 
 ## Test data
 

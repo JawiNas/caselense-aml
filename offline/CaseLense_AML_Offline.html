@@ -314,6 +314,26 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   .tl-card .kk{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
   .tl-card .vv{font-size:16px;font-weight:700;color:var(--navy);margin-top:5px}
   .tl-card .ss{font-size:11.5px;color:var(--ink-2);margin-top:2px}
+  /* ===== customer identity + report export ===== */
+  .cust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .cust-grid label.q{margin-bottom:7px}
+  .cust-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+  .cust-strip>div{padding:14px 18px;border-inline-end:1px solid var(--line-soft)}
+  .cust-strip>div:last-child{border-inline-end:none}
+  .cust-strip .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .cust-strip .v{font-size:15.5px;font-weight:680;color:var(--navy);margin-top:5px;word-break:break-word}
+  .cust-strip .v.mono{font-family:var(--mono);font-size:14.5px}
+  .cust-strip .v.src{font-size:13px;font-weight:600}
+  .cust-strip .s{font-size:12px;margin-top:4px;color:var(--ink-2)}
+  .cust-strip .s.ok{color:var(--green)}
+  .cust-strip .s.warn{color:var(--amber)}
+  .rpt-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border-radius:14px;padding:18px 22px;box-shadow:var(--shadow);margin-top:22px}
+  .rpt-bar h4{margin:0;font-size:15px;font-weight:680;color:#fff}
+  .rpt-bar p{margin:4px 0 0;font-size:12.5px;color:#C9D8E6;max-width:640px;line-height:1.5}
+  .rpt-bar .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .rpt-bar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .rpt-bar .btn.ghost:hover{border-color:#fff}
+  .rpt-bar .rpt-msg{font-size:12px;color:#9FE3EA}
 </style>
 </head>
 <body>
@@ -377,7 +397,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   <!-- ============ FUNCTION 3 ============ -->
   <section class="panel" id="panel-segregate"><div class="card">
     <div class="step-h"><span class="badge">STEP 02</span><h2>Segregate by Type</h2></div>
-    <p class="lead">Upload the workbook from step 1 and pick the customer's sheet. CaseLense groups every transaction by <strong>Transaction Type</strong> and <strong>direction</strong>, then writes <strong>each group to its own sheet named after the transaction type</strong> (e.g. "ATM Deposit – Credit") with a count + amount total row, plus a Summary sheet, leaving the original data intact.</p>
+    <p class="lead">Upload the workbook from step 1 and pick the customer's sheet. CaseLense groups every transaction by <strong>Transaction Type</strong> and <strong>direction</strong>, then writes <strong>each group to its own sheet named after the transaction type</strong> (e.g. "ATM Deposit – Credit") with a count + amount total row, plus a Summary sheet, leaving the original data intact. The download is named after the sheet you pick &mdash; e.g. <strong>Segregated_By_Type_111111.xlsx</strong>.</p>
     <div class="drop" id="drop3"><input type="file" id="file3" accept=".xlsx,.xls">
       <div class="glyph">↑ Customer sheet</div>
       <div class="big" id="drop3-title">Drop the customer file here, or click to choose</div>
@@ -413,8 +433,14 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       <p class="dnote" id="d-note">Provide the customer ID and answer and save both questions before the analysis can run.</p>
 
       <div class="qblock" id="q0box">
-        <label class="q" id="q0-l">Customer ID / CR number</label>
-        <div class="inline"><input type="text" id="custIdInp" style="max-width:300px" autocomplete="off"> <span class="qstat" id="q0stat"></span></div>
+        <div class="cust-grid">
+          <div><label class="q" id="qcn-l" for="custNoInp">Customer number</label>
+            <div class="inline"><input type="text" id="custNoInp" autocomplete="off"> <span class="qstat" id="qcnstat"></span></div></div>
+          <div><label class="q" id="qcf-l" for="custNameInp">Customer full name</label>
+            <div class="inline"><input type="text" id="custNameInp" autocomplete="off"> <span class="qstat" id="qcfstat"></span></div></div>
+          <div><label class="q" id="q0-l" for="custIdInp">Customer ID / CR number</label>
+            <div class="inline"><input type="text" id="custIdInp" autocomplete="off"> <span class="qstat" id="q0stat"></span></div></div>
+        </div>
       </div>
 
       <div class="qblock" id="q1box">
@@ -468,6 +494,12 @@ var FEKRA_LOGO=(function(){var el=document.querySelector(".fekra-plate img");ret
 (function(){var f=document.getElementById("fekra-foot");if(f&&FEKRA_LOGO)f.src=FEKRA_LOGO;})();
 
 /* ============ shared helpers ============ */
+function fileSafe(s,max){
+  var v=String(s==null?"":s);
+  v=v.replace(/[\\\/:*?"<>|\u0000-\u001F]+/g," ").replace(/\s+/g,"_").replace(/_+/g,"_").replace(/^[._]+|[._]+$/g,"");
+  v=v.substring(0,max||60).replace(/[._]+$/,"");
+  return v||"Sheet";
+}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
 function columnLetter(i){var s="";i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
 function num(v){if(v===""||v===null||v===undefined)return 0;var n=Number(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?0:n;}
@@ -656,8 +688,9 @@ function segregateFile(wb){
     log3.line("ok",p.nm+": "+g.rows.length+" txns, total "+g.total.toLocaleString());
   });
 
-  XLSX.writeFile(nb,"Segregated_By_Type.xlsx");
-  log3.line("ok","Done — "+nb.SheetNames.length+" sheets written. Downloaded Segregated_By_Type.xlsx.");
+  var outName="Segregated_By_Type_"+fileSafe(name)+".xlsx";
+  XLSX.writeFile(nb,outName);
+  log3.line("ok","Done — "+nb.SheetNames.length+" sheets written. Downloaded "+outName+".");
 }
 
 /* ===================================================================
@@ -671,21 +704,35 @@ var TTSEL={type:null,x:null,y:"amount",topCol:null};
 var MONTHS_AR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 var DAYS_EN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 var DAYS_AR=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-var DECL={custId:"",q1:{ans:"",rows:[]},q2:{ans:"",rows:[]},q1done:false,q2done:false};
+var DECL={custNo:"",custName:"",custId:"",q1:{ans:"",rows:[]},q2:{ans:"",rows:[]},q1done:false,q2done:false};
 var REL_OPTS=["partner","guarantor","ubo","signatory","poa","others"];
 var ASSOC_OPTS=["owner","partner","guarantor","ubo","signatory","poa","others"];
 
 var T={
 en:{
  badge:"STEP 03",title:"Analyze & Flag",
- lead:"Upload the customer's transaction file and pick the sheet, provide the customer ID and complete the mandatory investigator declarations, then run the analysis. CaseLense reports turnover and period, surfaces cheque returns, third-party cash deposits and declared related-party activity, maps time behaviour, offers per-type and custom multi-dimension analytics, and screens for money-laundering typologies and unusual behavioural patterns — each flag with its own reasoning.",
+ lead:"Upload the customer's transaction file and pick the sheet, enter the customer number, full name and ID/CR, complete the mandatory investigator declarations, then run the analysis. CaseLense reports turnover and period, surfaces cheque returns, third-party cash deposits and declared related-party activity, maps time behaviour, offers per-type and custom multi-dimension analytics, and screens for money-laundering typologies and unusual behavioural patterns — each flag with its own reasoning.",
  curr:"Currency",thresh:"Structuring threshold",sheetL:"Sheet",glyph:"↑ Customer transactions",
  dropTitle:"Drop the customer file here, or click to choose",
  hint:".xlsx or .xls — a transaction sheet with Date, Type, Credit/Debit and Amount",
  run:"Run analysis",clear:"Clear",
  dHead:"Investigator declarations (mandatory)",
- dNote:"Provide the customer ID and answer and save both questions before the analysis can run.",
- custIdL:"Customer ID / CR number",
+ dNote:"Enter the customer number, full name and ID/CR number, and answer and save both questions before the analysis can run.",
+ custIdL:"Customer ID / CR number",custNoL:"Customer number",custNameL:"Customer full name",
+ ovCust:"Customer",ovCustNo:"Customer number",ovCustId:"Customer ID / CR",ovSource:"Data source",
+ ovMatch:"Matches the statement's Customer No",
+ ovPartial:function(n){return "Found in the statement (sheet holds "+n+" customer numbers)";},
+ ovMismatch:function(v){return "Statement shows "+v+" — does not match";},
+ ovNoCol:"No Customer No column in the statement — not verified",
+ logCustMatch:"Customer number matches the statement's Customer No.",
+ logCustPartial:function(n){return "Customer number found in the statement, which holds "+n+" customer numbers.";},
+ logCustMismatch:function(d,f){return "Declared customer number "+d+" does not match the statement's Customer No ("+f+"). Check before relying on the results.";},
+ logCustNoCol:"No Customer No column found — the declared customer number could not be verified against the statement.",
+ rptH:"Full analysis report",
+ rptSub:"Export the complete analysis as a print-ready report: cover, executive summary, methodology, findings, charts, network and time analysis, red flags, typologies, narrative, recommendations and sign-off.",
+ rptExport:"Export report",rptPrint:"Print / Save as PDF",rptLangNote:"",rptDone:"Report downloaded ✓",
+ rptPopup:"Pop-up blocked — the report was downloaded instead. Open it and use Print / Save as PDF.",
+ rptErr:"The report could not be generated: ",
  q1:"1. Is the customer holding additional relationships within QIIB?",
  q2:"2. Is the customer registered as owner/partner to any local company/s as per QCB portal?",
  choose:"— select —",yes:"Yes",no:"No",
@@ -693,7 +740,7 @@ en:{
  relName:"Name of related account",relNo:"Related customer no",relType:"Relationship type",
  corpName:"Name of corporate",corpAcc:"Corporate A/C no (optional)",assocType:"Association type",
  save:"Save",savedOK:"Saved ✓",errAnswer:"Please answer the question.",errRows:"Please complete all mandatory fields.",
- gate:"Enter the customer ID/CR number and complete and save both declarations to enable the analysis.",
+ gate:"Enter the customer number, full name and ID/CR number, and complete and save both declarations to enable the analysis.",
  relOpts:{owner:"Owner",partner:"Partner",guarantor:"Guarantor",ubo:"UBO",signatory:"Signatory",poa:"POA holder",others:"Others"},
  overview:"Overview",period:"Analysis period",txnsWord:"transactions",noDates:"No dates available",
  turnover:"Total turnover",crdr:"credits + debits",creditsT:"Total credits",debitsT:"Total debits",inW:"in",outW:"out",net:"Net movement",netSub:"credit − debit",
@@ -738,7 +785,7 @@ en:{
  netMultiH:"Combine multiple statements",netMultiHint:"Add more cleaned statement files to build a consolidated money-movement graph across accounts.",netAddBtn:"Add statement file(s)",netClearBtn:"Reset to this statement",netFilesLbl:"Loaded statements:",
  netGraphNote:function(n,cp,files){return "Graph of "+n+" money movements across "+cp+" counterparties"+(files>1?" from "+files+" statements":"")+". Node size = total value; arrow direction = flow; green = into the account(s), red = out.";},
  tlH:"Timeline summary",tlSpan:"Active span",tlDays:"days",tlBusiest:"Busiest day",tlBusiestMo:"Busiest month",tlQuietGap:"Longest gap",tlAvgPerDay:"Avg active day",tlFirstLast:"First → last",
- tlNarr:function(o){return "Activity ran from "+o.first+" to "+o.last+" ("+o.span+" days), across "+o.activeDays+" active day(s) in "+o.months+" month(s). The busiest single day was "+o.busyDay+" ("+o.busyN+" transactions, "+o.busyV+"); the busiest month was "+o.busyMo+" ("+o.busyMoV+"). "+(o.gap>0?"The longest dormant gap was "+o.gap+" days"+(o.gapAfter?" ending "+o.gapAfter:"")+". ":"")+"On average, active days carried "+o.avgN+" transactions ("+o.avgV+").";},
+ tlNarr:function(o){return "Activity ran from "+o.first+" to "+o.last+" ("+o.span+" days), across "+o.activeDays+" active day(s) in "+o.months+" month(s). The busiest single day was "+o.busyDay+" ("+o.busyN+" transactions, "+o.busyV+"); the busiest month was "+o.busyMo+" ("+o.busyMoV+"). "+(o.gap>0?"The longest dormant gap was "+o.gap+" days"+(o.gapAfter?" after "+o.gapAfter:"")+". ":"")+"On average, active days carried "+o.avgN+" transactions ("+o.avgV+").";},
  netTopCrH:"Top 10 credit counterparties by amount",netTopDrH:"Top 10 debit counterparties by amount",
  netNoneSide:"No eligible transactions on this side.",thEntity2:"Counterparty",
  typoH:"AML Typology Mapping",confL:"Confidence",whyL:"Why flagged",evL:"Evidence",regL:"Regulatory concern",strL:"STR relevance",
@@ -761,14 +808,28 @@ en:{
 },
 ar:{
  badge:"الخطوة 03",title:"التحليل ورصد المؤشرات",
- lead:"قم برفع ملف معاملات العميل واختر الورقة، وأدخل رقم هوية العميل وأكمل إقرارات المحقق الإلزامية، ثم شغّل التحليل. يعرض CaseLense إجمالي حركة الحساب وفترة التحليل، ويُبرز الشيكات المرتجعة والإيداعات النقدية من طرف ثالث ونشاط الأطراف المرتبطة المُصرَّح بها، ويرسم السلوك الزمني، ويوفر تحليلات حسب نوع المعاملة وتحليلات مخصصة متعددة الأبعاد، ويفحص أنماط غسل الأموال وأي سلوك غير معتاد — مع تعليل واضح لكل مؤشر.",
+ lead:"قم برفع ملف معاملات العميل واختر الورقة، وأدخل رقم العميل واسمه الكامل ورقم الهوية/السجل التجاري، وأكمل إقرارات المحقق الإلزامية، ثم شغّل التحليل. يعرض CaseLense إجمالي حركة الحساب وفترة التحليل، ويُبرز الشيكات المرتجعة والإيداعات النقدية من طرف ثالث ونشاط الأطراف المرتبطة المُصرَّح بها، ويرسم السلوك الزمني، ويوفر تحليلات حسب نوع المعاملة وتحليلات مخصصة متعددة الأبعاد، ويفحص أنماط غسل الأموال وأي سلوك غير معتاد — مع تعليل واضح لكل مؤشر.",
  curr:"العملة",thresh:"حد التجزئة (عتبة الإبلاغ)",sheetL:"الورقة",glyph:"↑ معاملات العميل",
  dropTitle:"أسقط ملف العميل هنا أو انقر للاختيار",
  hint:".xlsx أو .xls — ورقة معاملات تتضمن التاريخ والنوع ودائن/مدين والمبلغ",
  run:"تشغيل التحليل",clear:"مسح",
  dHead:"إقرارات المحقق (إلزامية)",
- dNote:"أدخل رقم هوية العميل وأجب على السؤالين واحفظهما قبل تشغيل التحليل.",
- custIdL:"رقم هوية العميل / السجل التجاري",
+ dNote:"أدخل رقم العميل واسمه الكامل ورقم الهوية/السجل التجاري، وأجب على السؤالين واحفظهما قبل تشغيل التحليل.",
+ custIdL:"رقم هوية العميل / السجل التجاري",custNoL:"رقم العميل",custNameL:"الاسم الكامل للعميل",
+ ovCust:"العميل",ovCustNo:"رقم العميل",ovCustId:"رقم الهوية / السجل التجاري",ovSource:"مصدر البيانات",
+ ovMatch:"مطابق لرقم العميل في الكشف",
+ ovPartial:function(n){return "موجود في الكشف (تحتوي الورقة على "+n+" أرقام عملاء)";},
+ ovMismatch:function(v){return "الكشف يظهر "+v+" — غير مطابق";},
+ ovNoCol:"لا يوجد عمود رقم العميل في الكشف — لم يتم التحقق",
+ logCustMatch:"رقم العميل مطابق لرقم العميل في الكشف.",
+ logCustPartial:function(n){return "رقم العميل موجود في الكشف الذي يحتوي على "+n+" أرقام عملاء.";},
+ logCustMismatch:function(d,f){return "رقم العميل المُدخل "+d+" لا يطابق رقم العميل في الكشف ("+f+"). تحقق قبل الاعتماد على النتائج.";},
+ logCustNoCol:"لا يوجد عمود رقم العميل — تعذّر التحقق من رقم العميل المُدخل مقابل الكشف.",
+ rptH:"التقرير الشامل للتحليل",
+ rptSub:"صدّر التحليل الكامل كتقرير جاهز للطباعة: الغلاف، الملخص التنفيذي، المنهجية، النتائج، الرسوم البيانية، تحليل الشبكة والسلوك الزمني، المؤشرات التحذيرية، الأنماط، السرد، التوصيات والاعتماد.",
+ rptExport:"تصدير التقرير",rptPrint:"طباعة / حفظ PDF",rptLangNote:"يُنشأ التقرير باللغة الإنجليزية.",rptDone:"تم تنزيل التقرير ✓",
+ rptPopup:"تم حظر النافذة المنبثقة — تم تنزيل التقرير بدلاً من ذلك. افتحه واستخدم طباعة / حفظ PDF.",
+ rptErr:"تعذّر إنشاء التقرير: ",
  q1:"١. هل لدى العميل علاقات إضافية داخل بنك قطر الدولي الإسلامي (QIIB)؟",
  q2:"٢. هل العميل مسجل كمالك/شريك في شركة/شركات محلية وفق بوابة مصرف قطر المركزي؟",
  choose:"— اختر —",yes:"نعم",no:"لا",
@@ -776,7 +837,7 @@ ar:{
  relName:"اسم الحساب المرتبط",relNo:"رقم العميل المرتبط",relType:"نوع العلاقة",
  corpName:"اسم الشركة",corpAcc:"رقم حساب الشركة (اختياري)",assocType:"نوع الارتباط",
  save:"حفظ",savedOK:"تم الحفظ ✓",errAnswer:"يرجى الإجابة على السؤال.",errRows:"يرجى استكمال جميع الحقول الإلزامية.",
- gate:"أدخل رقم هوية/سجل العميل وأكمل واحفظ كلا الإقرارين لتفعيل التحليل.",
+ gate:"أدخل رقم العميل واسمه الكامل ورقم الهوية/السجل التجاري، وأكمل واحفظ كلا الإقرارين لتفعيل التحليل.",
  relOpts:{owner:"مالك",partner:"شريك",guarantor:"ضامن",ubo:"المستفيد الحقيقي",signatory:"مفوض بالتوقيع",poa:"حامل وكالة",others:"أخرى"},
  overview:"نظرة عامة",period:"فترة التحليل",txnsWord:"معاملة",noDates:"لا تتوفر تواريخ",
  turnover:"إجمالي حركة الحساب",crdr:"دائن + مدين",creditsT:"إجمالي الدائن",debitsT:"إجمالي المدين",inW:"وارد",outW:"صادر",net:"صافي الحركة",netSub:"دائن − مدين",
@@ -821,7 +882,7 @@ ar:{
  netMultiH:"دمج عدة كشوف",netMultiHint:"أضف ملفات كشوف نظيفة إضافية لبناء مخطط موحّد لحركة الأموال عبر الحسابات.",netAddBtn:"إضافة ملف/ملفات كشف",netClearBtn:"إعادة إلى هذا الكشف",netFilesLbl:"الكشوف المحمّلة:",
  netGraphNote:function(n,cp,files){return "مخطط لـ "+n+" حركة مالية عبر "+cp+" طرفاً"+(files>1?" من "+files+" كشوف":"")+". حجم العقدة = إجمالي القيمة؛ اتجاه السهم = التدفق؛ الأخضر = وارد إلى الحساب، الأحمر = صادر.";},
  tlH:"ملخص الجدول الزمني",tlSpan:"المدى النشط",tlDays:"يوم",tlBusiest:"أكثر الأيام نشاطاً",tlBusiestMo:"أكثر الأشهر نشاطاً",tlQuietGap:"أطول فترة خمول",tlAvgPerDay:"متوسط اليوم النشط",tlFirstLast:"الأول ← الأخير",
- tlNarr:function(o){return "امتد النشاط من "+o.first+" إلى "+o.last+" ("+o.span+" يوماً)، عبر "+o.activeDays+" يوماً نشطاً في "+o.months+" شهراً. أكثر يوم نشاطاً كان "+o.busyDay+" ("+o.busyN+" معاملة، "+o.busyV+")؛ وأكثر الأشهر نشاطاً "+o.busyMo+" ("+o.busyMoV+"). "+(o.gap>0?"وبلغت أطول فترة خمول "+o.gap+" يوماً"+(o.gapAfter?" انتهت في "+o.gapAfter:"")+". ":"")+"وسطياً، حملت الأيام النشطة "+o.avgN+" معاملة ("+o.avgV+").";},
+ tlNarr:function(o){return "امتد النشاط من "+o.first+" إلى "+o.last+" ("+o.span+" يوماً)، عبر "+o.activeDays+" يوماً نشطاً في "+o.months+" شهراً. أكثر يوم نشاطاً كان "+o.busyDay+" ("+o.busyN+" معاملة، "+o.busyV+")؛ وأكثر الأشهر نشاطاً "+o.busyMo+" ("+o.busyMoV+"). "+(o.gap>0?"وبلغت أطول فترة خمول "+o.gap+" يوماً"+(o.gapAfter?" بعد "+o.gapAfter:"")+". ":"")+"وسطياً، حملت الأيام النشطة "+o.avgN+" معاملة ("+o.avgV+").";},
  netTopCrH:"أعلى 10 أطراف دائنة حسب المبلغ",netTopDrH:"أعلى 10 أطراف مدينة حسب المبلغ",
  netNoneSide:"لا توجد معاملات مؤهلة في هذا الاتجاه.",thEntity2:"الطرف",
  typoH:"محرك مطابقة أنماط غسل الأموال",confL:"درجة الثقة",whyL:"سبب الرصد",evL:"الأدلة",regL:"الشاغل التنظيمي",strL:"الصلة بتقرير الاشتباه",
@@ -874,7 +935,7 @@ var ST4=wireZone({drop:"drop4",input:"file4",title:"drop4-title",run:"run4",rese
   onReset:function(){destroyCharts();var r=document.getElementById("f4-results");r.classList.remove("show");r.innerHTML="";CSEL={filters:{},group:null,measure:"amount"};TBSEL={dir:"all",measure:"count",type:"all"};TTSEL={type:null,x:null,y:"amount",topCol:null};NET_EXTRA=[];document.getElementById("sheetA-wrap").style.display="none";declReset();applyStatic();}});
 
 /* ---- declarations questionnaire ---- */
-function declReady(){return DECL.custId!==""&&DECL.q1done&&DECL.q2done;}
+function declReady(){return DECL.custNo!==""&&DECL.custName!==""&&DECL.custId!==""&&DECL.q1done&&DECL.q2done;}
 function ynOptions(sel,val){var t=T[LANG];sel.innerHTML='<option value="">'+t.choose+'</option><option value="no">'+t.no+'</option><option value="yes">'+t.yes+'</option>';sel.value=val||"";}
 function typeOptions(sel,keys,val){var t=T[LANG];sel.innerHTML=keys.map(function(k){return '<option value="'+k+'">'+t.relOpts[k]+'</option>';}).join("");sel.value=val||keys[0];}
 function declRows(q){
@@ -910,6 +971,9 @@ function gateCheck(){
 function wireDecl(){
   var cid=document.getElementById("custIdInp");
   cid.addEventListener("input",function(){DECL.custId=cid.value.trim();setStat("q0stat",DECL.custId!=="",DECL.custId!==""?T[LANG].savedOK:"");gateCheck();});
+  var cno=document.getElementById("custNoInp"),cnm=document.getElementById("custNameInp");
+  cno.addEventListener("input",function(){DECL.custNo=cno.value.trim();setStat("qcnstat",DECL.custNo!=="",DECL.custNo!==""?T[LANG].savedOK:"");gateCheck();});
+  cnm.addEventListener("input",function(){DECL.custName=cnm.value.replace(/\s+/g," ").trim();setStat("qcfstat",DECL.custName!=="",DECL.custName!==""?T[LANG].savedOK:"");gateCheck();});
   var q1sel=document.getElementById("q1sel"),q2sel=document.getElementById("q2sel");
   ynOptions(q1sel,"");ynOptions(q2sel,"");
   q1sel.addEventListener("change",function(){
@@ -947,14 +1011,15 @@ function wireDecl(){
   });
 }
 function declReset(){
-  DECL={custId:"",q1:{ans:"",rows:[]},q2:{ans:"",rows:[]},q1done:false,q2done:false};
+  DECL={custNo:"",custName:"",custId:"",q1:{ans:"",rows:[]},q2:{ans:"",rows:[]},q1done:false,q2done:false};
   document.getElementById("custIdInp").value="";
+  document.getElementById("custNoInp").value="";document.getElementById("custNameInp").value="";
   ynOptions(document.getElementById("q1sel"),"");ynOptions(document.getElementById("q2sel"),"");
   document.getElementById("q1more").style.display="none";document.getElementById("q2more").style.display="none";
   document.getElementById("q2box").style.display="none";
   document.getElementById("q1rows").innerHTML="";document.getElementById("q2rows").innerHTML="";
   document.getElementById("q1n").value=1;document.getElementById("q2n").value=1;
-  setStat("q0stat",false,"");setStat("q1stat",false,"");setStat("q2stat",false,"");
+  setStat("q0stat",false,"");setStat("q1stat",false,"");setStat("q2stat",false,"");setStat("qcnstat",false,"");setStat("qcfstat",false,"");
   gateCheck();
 }
 wireDecl();
@@ -977,6 +1042,8 @@ function applyStatic(){
   document.getElementById("d-head").textContent=t.dHead;
   document.getElementById("d-note").textContent=t.dNote;
   document.getElementById("q0-l").textContent=t.custIdL;
+  document.getElementById("qcn-l").textContent=t.custNoL;
+  document.getElementById("qcf-l").textContent=t.custNameL;
   document.getElementById("q1-l").textContent=t.q1;
   document.getElementById("q2-l").textContent=t.q2;
   document.getElementById("q1n-l").textContent=t.q1n;
@@ -994,6 +1061,8 @@ function applyStatic(){
     var s=r.querySelector(".qr-type");typeOptions(s,ASSOC_OPTS,s.value);
   });
   if(DECL.custId)setStat("q0stat",true,t.savedOK);
+  if(DECL.custNo)setStat("qcnstat",true,t.savedOK);
+  if(DECL.custName)setStat("qcfstat",true,t.savedOK);
   if(DECL.q1done)setStat("q1stat",true,t.savedOK);
   if(DECL.q2done)setStat("q2stat",true,t.savedOK);
   gateCheck();
@@ -1007,7 +1076,18 @@ document.querySelectorAll("#langToggle .lng").forEach(function(b){b.addEventList
 applyStatic();
 
 /* ---- parse + analyze ---- */
-function analyzeFile(wb){
+function custNorm(v){var s=String(v==null?"":v).trim().toUpperCase();if(/^\d+(\.0+)?$/.test(s))s=s.replace(/\.0+$/,"").replace(/^0+(?=\d)/,"");return s;}
+function custCheck(header,rows){
+  var ci=header.findIndex(function(h){return /^(customer\s*(no|number|num|#)\.?|cif(\s*no)?)$/i.test(String(h).trim());});
+  var res={no:DECL.custNo,name:DECL.custName,id:DECL.custId,col:ci,found:[],status:"nocol"};
+  if(ci===-1)return res;
+  var seen={};
+  rows.slice(1).forEach(function(r){var v=String(r[ci]==null?"":r[ci]).trim(),k=custNorm(v);if(v!==""&&!seen[k]){seen[k]=1;res.found.push(v);}});
+  if(!res.found.length)return res;
+  res.status=seen[custNorm(DECL.custNo)]?(res.found.length===1?"match":"partial"):"mismatch";
+  return res;
+}
+function analyzeFile(wb,fname){
   log4.reset();destroyCharts();
   CSEL={filters:{},group:null,measure:"amount"};TBSEL={dir:"all",measure:"count",type:"all"};TTSEL={type:null,x:null,y:"amount",topCol:null};
   var t=T[LANG];
@@ -1042,7 +1122,12 @@ function analyzeFile(wb){
   });
   if(!txns.length){log4.line("err",t.errNoTxn);return;}
   log4.line("ok",t.logParsed(txns.length));
-  MODEL={txns:txns,thresh:thresh,header:header,idx:idx};
+  var cust=custCheck(header,rows);
+  if(cust.status==="match")log4.line("ok",t.logCustMatch);
+  else if(cust.status==="partial")log4.line("warn",t.logCustPartial(cust.found.length));
+  else if(cust.status==="mismatch")log4.line("warn",t.logCustMismatch(cust.no,cust.found.slice(0,3).join(", ")+(cust.found.length>3?"…":"")));
+  else log4.line("warn",t.logCustNoCol);
+  MODEL={txns:txns,thresh:thresh,header:header,idx:idx,file:fname||(ST4&&ST4.name)||"",sheet:name,cust:cust};
   renderResults(thresh);
   log4.line("ok",t.logDone);
 }
@@ -1199,7 +1284,20 @@ function renderResults(thresh){
   var returns=txns.filter(function(x){return RX.chequeReturn.test(x.text);});
 
   var html="";
-  html+='<div class="res-section"><h3>'+t.overview+'</h3><div class="stat-grid">';
+  html+=reportBarHTML();
+  var C=MODEL.cust||{found:[]};
+  var chk=C.status==="match"?'<div class="s ok">✓ '+t.ovMatch+'</div>'
+    :(C.status==="partial"?'<div class="s warn">'+escapeHtml(t.ovPartial(C.found.length))+'</div>'
+    :(C.status==="mismatch"?'<div class="s warn">⚠ '+escapeHtml(t.ovMismatch(C.found.slice(0,3).join(", ")+(C.found.length>3?"…":"")))+'</div>'
+    :'<div class="s">'+t.ovNoCol+'</div>'));
+  html+='<div class="res-section"><h3>'+t.overview+'</h3>';
+  html+='<div class="cust-strip">';
+  html+='<div><div class="k">'+t.ovCust+'</div><div class="v">'+escapeHtml(C.name||"—")+'</div></div>';
+  html+='<div><div class="k">'+t.ovCustNo+'</div><div class="v mono">'+escapeHtml(C.no||"—")+'</div>'+chk+'</div>';
+  html+='<div><div class="k">'+t.ovCustId+'</div><div class="v mono">'+escapeHtml(C.id||"—")+'</div></div>';
+  html+='<div><div class="k">'+t.ovSource+'</div><div class="v src">'+escapeHtml(MODEL.file||"—")+'</div><div class="s">'+t.sheetL+': '+escapeHtml(MODEL.sheet||"—")+'</div></div>';
+  html+='</div>';
+  html+='<div class="stat-grid">';
   html+='<div class="stat"><div class="k">'+t.period+'</div><div class="v sm">'+escapeHtml(period)+'</div><div class="s">'+txns.length+' '+t.txnsWord+'</div></div>';
   html+='<div class="stat"><div class="k">'+t.turnover+'</div><div class="v">'+fmtMoney(totalCr+totalDr)+'</div><div class="s">'+t.crdr+'</div></div>';
   html+='<div class="stat credit"><div class="k">'+t.creditsT+'</div><div class="v">'+fmtMoney(totalCr)+'</div><div class="s">'+credits.length+' '+t.inW+'</div></div>';
@@ -1287,6 +1385,7 @@ function renderResults(thresh){
   html+=typologySectionHTML(typos);
   html+=narrativeSectionHTML(narr);
 
+  html+=reportBarHTML();
   html+='<div class="report-brand"><div class="lft">'+t.report(escapeHtml(new Date().toLocaleString(LANG==="ar"?"ar":"en")))+'</div><img src="'+FEKRA_LOGO+'" alt="Fekra Technologies"></div>';
 
   var R=document.getElementById("f4-results");
@@ -1295,6 +1394,7 @@ function renderResults(thresh){
 
   var cb=document.getElementById("copyFlags");
   if(cb)cb.addEventListener("click",function(){copyFlags(cb);});
+  R.querySelectorAll("[data-rpt]").forEach(function(b){b.addEventListener("click",function(){var bar=b.closest(".rpt-bar");exportReport(b.getAttribute("data-rpt"),bar?bar.querySelector(".rpt-msg"):null);});});
   var cn=document.getElementById("copyNarr");
   if(cn)cn.addEventListener("click",function(){copyNarr(cn,narr);});
   renderNetwork(txns,header,idx);
@@ -1558,12 +1658,12 @@ function renderNetwork(txns,header,idx){
   wireNetMulti();
   renderNetFiles();
 }
-function drawMoneyGraph(canvasId,net){
+function drawMoneyGraph(canvasId,net,opt){
   var t=T[LANG];
   var cv=document.getElementById(canvasId);if(!cv)return;
   var ctx=cv.getContext?cv.getContext("2d"):null;
   var nodes=net.order.slice(0,22).map(function(k){return net.nodes[k];});
-  var W=cv.clientWidth||900,H=520,dpr=(typeof devicePixelRatio!=="undefined"?devicePixelRatio:1);
+  var W=cv.clientWidth||900,H=520,dpr=(opt&&opt.dpr)||(typeof devicePixelRatio!=="undefined"?devicePixelRatio:1);
   cv.width=W*dpr;cv.height=H*dpr;if(cv.style)cv.style.height=H+"px";
   if(!ctx)return;
   if(ctx.setTransform)ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1700,10 +1800,9 @@ function buildTimeControls(txns){
   m.addEventListener("change",function(){TBSEL.measure=m.value;renderTimeHeat(txns);});
   renderTimeHeat(txns);
 }
-function renderTimelineSummary(txns){
-  var t=T[LANG],box=document.getElementById("tlSummary");if(!box)return;
+function timelineStats(txns){
   var dated=txns.filter(function(x){return x.date;}).sort(function(a,b){return a.date-b.date;});
-  if(!dated.length){box.innerHTML="";return;}
+  if(!dated.length)return null;
   var first=dated[0].date,last=dated[dated.length-1].date;
   var span=Math.round((last-first)/86400000)+1;
   var byDay={},byMonth={};
@@ -1723,6 +1822,12 @@ function renderTimelineSummary(txns){
   var totalN=dated.length,totalV=dated.reduce(function(s,x){return s+x.amount;},0);
   var avgN=(totalN/activeDays).toFixed(1),avgV=totalV/activeDays;
   var bd=byDay[busyDay],bm=byMonth[busyMo];
+  return {first:first,last:last,span:span,activeDays:activeDays,months:months,busyMo:busyMo,gap:gap,gapAfterDate:gapAfterDate,avgN:avgN,avgV:avgV,bd:bd,bm:bm};
+}
+function renderTimelineSummary(txns){
+  var t=T[LANG],box=document.getElementById("tlSummary");if(!box)return;
+  var S=timelineStats(txns);if(!S){box.innerHTML="";return;}
+  var first=S.first,last=S.last,span=S.span,activeDays=S.activeDays,months=S.months,busyMo=S.busyMo,gap=S.gap,gapAfterDate=S.gapAfterDate,avgN=S.avgN,avgV=S.avgV,bd=S.bd,bm=S.bm;
   var cards=[
     {k:t.tlFirstLast,v:fmtDate(first)+" → "+fmtDate(last),s:span+" "+t.tlDays},
     {k:t.tlSpan,v:activeDays+" / "+span,s:t.tlDays+" · "+months+" mo"},
@@ -1897,6 +2002,620 @@ function chartOpts(money){
   return {responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
     plugins:{legend:{rtl:LANG==="ar",labels:{color:"#3D556B",font:{size:12}}},tooltip:{rtl:LANG==="ar",callbacks:{label:function(c){var v=c.parsed.y!==undefined?c.parsed.y:c.parsed.x;return c.dataset.label+": "+(money?fmtMoney(v):Math.round(v).toLocaleString("en"));}}}},
     scales:{x:{grid:{color:"#EAF1F5"},ticks:{color:"#6B8298"}},y:{grid:{color:"#EAF1F5"},ticks:{color:"#6B8298",callback:function(v){return money?(CURR+" "+(v>=1000?(v/1000)+"k":v)):v;}}}}};
+}
+
+/* ===================================================================
+   FULL ANALYSIS REPORT — consulting-grade, self-contained, print-ready
+   (generated in English; everything stays on this device)
+=================================================================== */
+/* cover logo: turn the JPEG's off-white background transparent and trim it to the artwork (once per session) */
+var RPT_LOGO=null;
+function rptLogo(){
+  if(RPT_LOGO!==null)return RPT_LOGO;
+  var el=document.querySelector(".logo-plate img");
+  if(!el){RPT_LOGO="";return RPT_LOGO;}
+  var fallback=el.getAttribute("src")||"";
+  try{
+    if(!el.complete||!el.naturalWidth)return fallback;
+    var w=el.naturalWidth,h=el.naturalHeight,cv=document.createElement("canvas");cv.width=w;cv.height=h;
+    var cx=cv.getContext("2d");cx.drawImage(el,0,0);
+    var im=cx.getImageData(0,0,w,h),d=im.data,minX=w,minY=h,maxX=-1,maxY=-1;
+    for(var y=0;y<h;y++){for(var x=0;x<w;x++){
+      var i=(y*w+x)*4,mn=Math.min(d[i],d[i+1],d[i+2]),mx=Math.max(d[i],d[i+1],d[i+2]);
+      if(mn>=226&&mx-mn<16){d[i+3]=0;}
+      else{if(mn>196&&mx-mn<16)d[i+3]=Math.round(255*(226-mn)/30);if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}
+    }}
+    if(maxX<0){RPT_LOGO=fallback;return RPT_LOGO;}
+    cx.putImageData(im,0,0);
+    var pad=6;minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);maxX=Math.min(w-1,maxX+pad);maxY=Math.min(h-1,maxY+pad);
+    var cw=maxX-minX+1,chh=maxY-minY+1,sc=Math.min(1,900/cw),out=document.createElement("canvas");
+    out.width=Math.round(cw*sc);out.height=Math.round(chh*sc);
+    var oc=out.getContext("2d");oc.imageSmoothingQuality="high";oc.drawImage(cv,minX,minY,cw,chh,0,0,out.width,out.height);
+    RPT_LOGO=out.toDataURL("image/png");
+  }catch(e){RPT_LOGO=fallback;}
+  return RPT_LOGO;
+}
+var RPT_LEVEL={high:{w:"HIGH",c:"#B23A35",bg:"#FBEDEC"},medium:{w:"MEDIUM",c:"#B7791F",bg:"#FDF4E6"},low:{w:"LOW",c:"#2E7D5B",bg:"#EAF6F0"}};
+function rptPad(n){return String(n).padStart(2,"0");}
+function rptStamp(d){return d.getFullYear()+rptPad(d.getMonth()+1)+rptPad(d.getDate())+"-"+rptPad(d.getHours())+rptPad(d.getMinutes());}
+function rptCss(s){return String(s==null?"":s).replace(/\\/g,"\\\\").replace(/"/g,'\\"').replace(/[\r\n]+/g," ");}
+function rptAxisMoney(v){var a=Math.abs(v);return a>=1e6?(v/1e6).toFixed(a>=1e7?0:1)+"M":(a>=1e3?Math.round(v/1e3)+"k":String(v));}
+function rptBarOpts(money,stacked,horizontal,rot){
+  var valAxis={stacked:!!stacked,beginAtZero:true,grid:{color:"#E9EFF4"},border:{display:false},ticks:{color:"#5B7186",font:{size:11}}};
+  if(money)valAxis.ticks.callback=function(v){return rptAxisMoney(v);};
+  var catAxis={stacked:!!stacked,grid:{display:false},ticks:{color:"#3D556B",font:{size:11},autoSkip:false,maxRotation:rot||0,minRotation:rot||0}};
+  var o={plugins:{legend:{position:"bottom",labels:{color:"#3D556B",font:{size:11},boxWidth:12,padding:14}},tooltip:{enabled:false}},scales:{}};
+  if(horizontal){o.indexAxis="y";o.scales.x=valAxis;o.scales.y=catAxis;}else{o.scales.x=catAxis;o.scales.y=valAxis;}
+  return o;
+}
+/* render a Chart.js chart off-screen at print resolution; returns a PNG data URL */
+function rptChart(cfg,w,h){
+  var box=document.createElement("div");
+  box.style.cssText="position:fixed;left:-20000px;top:0;width:"+w+"px;height:"+h+"px;pointer-events:none";
+  var cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.style.width=w+"px";cv.style.height=h+"px";
+  box.appendChild(cv);document.body.appendChild(box);
+  var url="";
+  try{
+    cfg.options=cfg.options||{};
+    cfg.options.animation=false;cfg.options.responsive=false;cfg.options.maintainAspectRatio=false;cfg.options.devicePixelRatio=2;
+    var ch=new Chart(cv,cfg);url=ch.toBase64Image("image/png",1);ch.destroy();
+  }catch(e){url="";}
+  document.body.removeChild(box);
+  return url;
+}
+function buildReport(){
+  var origLang=LANG;LANG="en";
+  try{return buildReportCore(origLang);}finally{LANG=origLang;}
+}
+function buildReportCore(origLang){
+  var t=T.en,M=MODEL,txns=M.txns,thresh=M.thresh,idx=M.idx,header=M.header;
+  var C=M.cust||{no:DECL.custNo,name:DECL.custName,id:DECL.custId,status:"nocol",found:[]};
+  var E=escapeHtml,fm=fmtMoney,fd=function(d){return fmtDateIn(d,"en");};
+  var now=new Date(),stamp=rptStamp(now);
+  var ref="CL-"+fileSafe(C.no||"NA",24)+"-"+stamp;
+  var fileBase="CaseLense_AML_Report_"+fileSafe(C.no||"customer",24)+"_"+stamp;
+  var genTxt=fd(now)+", "+rptPad(now.getHours())+":"+rptPad(now.getMinutes());
+  var custName=C.name||"—",custNo=C.no||"—",custId=C.id||"—";
+  function tot(a){return a.reduce(function(s,x){return s+x.amount;},0);}
+  function pct(a,b){return b?(a/b*100):0;}
+
+  /* ---------- core figures ---------- */
+  var credits=txns.filter(function(x){return x.dir==="Credit";}),debits=txns.filter(function(x){return x.dir==="Debit";});
+  var totalCr=tot(credits),totalDr=tot(debits);
+  var dated=txns.filter(function(x){return x.date;}).sort(function(a,b){return a.date-b.date;});
+  var pStart=dated.length?dated[0].date:null,pEnd=dated.length?dated[dated.length-1].date:null;
+  var periodTxt=pStart?(fd(pStart)+" – "+fd(pEnd)):"No dates available";
+  var spanDays=pStart?Math.round((pEnd-pStart)/86400000)+1:0;
+  var tsN=txns.filter(function(x){return x.ts;}).length;
+  var stats=computeStats(txns,thresh,idx),typos=makeTypos(stats,thresh),narr=narrativeData(stats,typos,thresh);
+  var flags=LASTFLAGS||[];
+  var lvl=RPT_LEVEL[narr.level]||RPT_LEVEL.low;
+  var sevN={high:0,medium:0,low:0};flags.forEach(function(f){sevN[f.sev]=(sevN[f.sev]||0)+1;});
+
+  /* monthly flows */
+  var mon={},monKeys=[];
+  dated.forEach(function(x){var k=monthKey(x.date);if(!mon[k]){mon[k]={cN:0,cA:0,dN:0,dA:0};monKeys.push(k);}var m=mon[k];if(x.dir==="Credit"){m.cN++;m.cA+=x.amount;}else if(x.dir==="Debit"){m.dN++;m.dA+=x.amount;}});
+  monKeys.sort();
+  function monLabel(k){var p=k.split("-");return MONTHS[parseInt(p[1],10)-1]+" "+p[0];}
+
+  /* transaction type composition */
+  var tg={},tk=[];
+  txns.forEach(function(x){var ty=x.type||"(blank)",k=ty+"||"+x.dir;if(!tg[k]){tg[k]={type:ty,dir:x.dir,n:0,a:0};tk.push(k);}tg[k].n++;tg[k].a+=x.amount;});
+  var typeRows=tk.map(function(k){return tg[k];}).sort(function(a,b){return b.a-a.a;});
+  var tt={},ttk=[];
+  typeRows.forEach(function(r){if(!tt[r.type]){tt[r.type]={c:0,d:0};ttk.push(r.type);}if(r.dir==="Credit")tt[r.type].c+=r.a;else if(r.dir==="Debit")tt[r.type].d+=r.a;});
+  ttk.sort(function(a,b){return (tt[b].c+tt[b].d)-(tt[a].c+tt[a].d);});
+  var ttTop=ttk.slice(0,10);
+
+  /* key findings */
+  var returns=txns.filter(function(x){return RX.chequeReturn.test(x.text);});
+  var cashAll=[],tp=[];
+  if(idx.ref3!==-1){
+    cashAll=txns.filter(function(x){return String(x.type).trim().toLowerCase()==="cash deposit";});
+    var cid=String(C.id||"").toLowerCase();
+    tp=cashAll.filter(function(x){var v=String(x.raw[idx.ref3]).trim();return v!==""&&v.toLowerCase().indexOf(cid)===-1;});
+  }
+  var ents=declaredEntities(),relRows=[],relTx=[],seenRel={};
+  ents.forEach(function(e){
+    var toks=[e.name,e.id].map(function(x){return String(x||"").trim().toLowerCase();}).filter(function(x){return x.length>=3;});
+    var ms=txns.filter(function(x){return toks.some(function(tok){return x.all.indexOf(tok)!==-1;});});
+    relRows.push({e:e,n:ms.length,v:tot(ms)});
+    ms.forEach(function(x){var k=txns.indexOf(x);if(!seenRel[k]){seenRel[k]=1;relTx.push({t:x,e:e});}});
+  });
+
+  /* counterparty network */
+  var scopeSel=document.getElementById("netScope"),scope=scopeSel?scopeSel.value:"this";
+  var net=buildNet(scope);
+  var crL=[],drL=[],both=[];
+  net.order.forEach(function(k){var n=net.nodes[k];if(n.inA>0)crL.push(n);if(n.outA>0)drL.push(n);if(n.inA>0&&n.outA>0)both.push(n);});
+  crL.sort(function(a,b){return b.inA-a.inA;});drL.sort(function(a,b){return b.outA-a.outA;});
+  both.sort(function(a,b){return Math.min(b.inA,b.outA)-Math.min(a.inA,a.outA);});
+  var stmts=[M.file||"current statement"].concat(scope==="all"?NET_EXTRA.map(function(s){return s.label;}):[]);
+  var netImg="";
+  if(net.order.length){
+    var nb=document.createElement("div");nb.style.cssText="position:fixed;left:-20000px;top:0;width:900px;pointer-events:none";
+    var nc=document.createElement("canvas");nc.id="rptNetCanvas";nc.style.cssText="width:900px;height:520px;display:block";
+    nb.appendChild(nc);document.body.appendChild(nb);
+    try{drawMoneyGraph("rptNetCanvas",net,{dpr:2});netImg=nc.toDataURL("image/png");}catch(e){netImg="";}
+    document.body.removeChild(nb);
+  }
+
+  /* time behaviour */
+  var TL=timelineStats(txns),hasTs=tsN>0;
+  var grid=[],dow=[],hours=[],d,h;
+  for(d=0;d<7;d++){grid.push([]);for(h=0;h<24;h++)grid[d].push(0);dow.push({c:0,d:0,n:0,a:0});}
+  for(h=0;h<24;h++)hours.push({c:0,d:0});
+  var offN=0,wkN=0,wkA=0;
+  txns.forEach(function(x){
+    var base=x.ts||x.date;if(!base)return;var dw=base.getDay();
+    dow[dw].n++;dow[dw].a+=x.amount;if(x.dir==="Credit")dow[dw].c++;else if(x.dir==="Debit")dow[dw].d++;
+    if(dw===5||dw===6){wkN++;wkA+=x.amount;}
+    if(x.ts){var hr=x.ts.getHours();grid[dw][hr]++;if(x.dir==="Credit")hours[hr].c++;else if(x.dir==="Debit")hours[hr].d++;if(hr>=22||hr<6)offN++;}
+  });
+  var timedN=dow.reduce(function(s,o){return s+o.n;},0),timedA=dow.reduce(function(s,o){return s+o.a;},0);
+  var pk={d:0,h:null,v:0};
+  if(hasTs){for(d=0;d<7;d++)for(h=0;h<24;h++)if(grid[d][h]>pk.v)pk={d:d,h:h,v:grid[d][h]};}
+  else{for(d=0;d<7;d++)if(dow[d].n>pk.v)pk={d:d,h:null,v:dow[d].n};}
+  var gridMax=1;for(d=0;d<7;d++)for(h=0;h<24;h++)if(grid[d][h]>gridMax)gridMax=grid[d][h];
+
+  /* ---------- charts (rendered off-screen at 2x) ---------- */
+  var chFlow=monKeys.length?rptChart({type:"bar",data:{labels:monKeys.map(monLabel),datasets:[
+      {label:"Credits (inflows)",data:monKeys.map(function(k){return mon[k].cA;}),backgroundColor:"#2E8B6B",borderRadius:2},
+      {label:"Debits (outflows)",data:monKeys.map(function(k){return mon[k].dA;}),backgroundColor:"#C0413B",borderRadius:2}]},
+      options:rptBarOpts(true,false,false,monKeys.length>10?45:0)},900,380):"";
+  var chTypes=ttTop.length?rptChart({type:"bar",data:{labels:ttTop.map(function(k){return k.length>34?k.slice(0,33)+"…":k;}),datasets:[
+      {label:"Credits",data:ttTop.map(function(k){return tt[k].c;}),backgroundColor:"#2E8B6B"},
+      {label:"Debits",data:ttTop.map(function(k){return tt[k].d;}),backgroundColor:"#C0413B"}]},
+      options:rptBarOpts(true,true,true,0)},900,Math.max(260,ttTop.length*34+80)):"";
+  var chDow=timedN?rptChart({type:"bar",data:{labels:DAYS_EN.map(function(x){return x.slice(0,3);}),datasets:[
+      {label:"Credits",data:dow.map(function(o){return o.c;}),backgroundColor:"#2E8B6B"},
+      {label:"Debits",data:dow.map(function(o){return o.d;}),backgroundColor:"#C0413B"}]},
+      options:rptBarOpts(false,true,false,0)},440,300):"";
+  var chHour=hasTs?rptChart({type:"bar",data:{labels:hours.map(function(_,i){return rptPad(i);}),datasets:[
+      {label:"Credits",data:hours.map(function(o){return o.c;}),backgroundColor:"#2E8B6B"},
+      {label:"Debits",data:hours.map(function(o){return o.d;}),backgroundColor:"#C0413B"}]},
+      options:rptBarOpts(false,true,false,0)},440,300):"";
+  var expl=[];
+  try{if(CHARTS.tt)expl.push({img:CHARTS.tt.toBase64Image(),title:"Transaction type analysis",
+    cap:"Type: "+(TTSEL.type||"—")+" · X-axis: "+(header[TTSEL.x]||"—")+" · Measure: "+({amount:"Amount",count:"Count",avg:"Average amount"}[TTSEL.y]||TTSEL.y),
+    txt:origLang==="en"?((document.getElementById("ttText")||{}).textContent||""):""});}catch(e){}
+  try{if(CHARTS.custom)expl.push({img:CHARTS.custom.toBase64Image(),title:"Custom multi-dimension analysis",
+    cap:"Group by: "+((typeof CSEL.group==="number"&&header[CSEL.group])?header[CSEL.group]:"—")+" · Measure: "+(CSEL.measure==="count"?"Count":"Amount"),
+    txt:origLang==="en"?((document.getElementById("customText")||{}).textContent||""):""});}catch(e){}
+
+  /* ---------- html helpers ---------- */
+  function tbl(cols,rows,cls){
+    var o='<table class="tbl'+(cls?" "+cls:"")+'"><thead><tr>';
+    cols.forEach(function(c){o+='<th'+(c.n?' class="num"':'')+(c.w?' style="width:'+c.w+'"':'')+'>'+c.h+'</th>';});
+    o+='</tr></thead><tbody>';
+    rows.forEach(function(r){o+='<tr>';r.forEach(function(v,i){o+='<td'+(cols[i]&&cols[i].n?' class="num"':'')+'>'+v+'</td>';});o+='</tr>';});
+    return o+'</tbody></table>';
+  }
+  function kv(rows){return '<table class="kv"><tbody>'+rows.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join("")+'</tbody></table>';}
+  function kpi(k,v,s,cls){return '<div class="kpi'+(cls?" "+cls:"")+'"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+(s||"&nbsp;")+'</div></div>';}
+  var exN={};
+  function exhibit(sec,title,inner,src){exN[sec]=(exN[sec]||0)+1;return '<figure class="exh"><figcaption><b>Exhibit '+sec+'.'+exN[sec]+'</b> '+title+'</figcaption>'+inner+'<div class="src">'+(src||srcStd)+'</div></figure>';}
+  function img(u,alt){return u?'<img src="'+u+'" alt="'+E(alt)+'">':'<div class="empty">Chart not available.</div>';}
+  function secH(n,title){return '<h1 class="sec-h"><span class="num">'+n+'</span><span class="ttl">'+title+'</span></h1>';}
+  function more(shown,all){return all>shown?'<p class="small muted">Showing '+shown+' of '+all+'. The full list is available in the source statement.</p>':'';}
+  function none(msg){return '<p class="nil">'+msg+'</p>';}
+  function cbar(c){var col=c>=80?"#B23A35":(c>=60?"#B7791F":"#2F6FB0");return '<span class="cbar"><span style="width:'+c+'%;background:'+col+'"></span></span>';}
+  function sevChip(s){return '<span class="chip '+s+'">'+(s==="high"?"High":(s==="medium"?"Medium":"Low"))+'</span>';}
+  var srcStd="Source: customer statement ("+E(M.file||"uploaded file")+", sheet "+E(M.sheet||"—")+"); CaseLense AML analysis.";
+  var custCheckTxt=C.status==="match"?"Verified — matches the statement's Customer No"
+    :(C.status==="partial"?("Found in the statement; the sheet holds "+C.found.length+" customer numbers")
+    :(C.status==="mismatch"?("Not matched — statement shows "+C.found.slice(0,3).join(", ")+(C.found.length>3?"…":""))
+    :"Not verified — no Customer No column in the statement"));
+
+  /* ---------- recommendations ---------- */
+  var recs=[];
+  if(C.status==="mismatch")recs.push(["Resolve the customer number mismatch","The declared customer number does not match the statement's Customer No (Section 2.2). Resolve this before relying on the report."]);
+  if(narr.level==="high"){
+    recs.push(["Escalate for STR determination","Refer the case to the MLRO/DMLRO for a reporting decision without undue delay, attaching this report and the supporting statement extracts. Where filing is warranted, submit through goAML to the QFIU in line with internal procedures."]);
+    recs.push(["Corroborate against the KYC/CDD profile","Compare the observed activity with the customer's declared occupation or business, expected activity and current risk rating, and document any inconsistencies."]);
+    recs.push(["Establish source of funds and wealth","Obtain and assess evidence of the origin and purpose of the flagged flows, using channels that do not alert the customer to the review."]);
+    recs.push(["Screen key counterparties","Screen the principal counterparties (Section 6) and any third-party depositors (Section 5.2) against sanctions, PEP and adverse-media sources."]);
+    recs.push(["Consider interim risk measures","Consider an interim risk re-rating, enhanced due diligence and heightened monitoring pending the outcome of the review."]);
+  }else if(narr.level==="medium"){
+    recs.push(["Conduct an enhanced analyst review","Review the indicators in Sections 8 and 9, starting with the highest-confidence typologies, and assess them against the customer's profile."]);
+    recs.push(["Corroborate against the KYC/CDD profile","Compare the observed activity with the customer's declared occupation or business, expected activity and current risk rating."]);
+    recs.push(["Clarify discreetly where needed","Obtain any clarification through the relationship channel without disclosing the nature of the review, to avoid tipping-off."]);
+    recs.push(["Screen key counterparties","Screen the principal counterparties (Section 6) against sanctions, PEP and adverse-media sources."]);
+    recs.push(["Decide and document","Escalate to the MLRO if the explanation is insufficient; otherwise record the rationale for closure and set a review date."]);
+  }else{
+    recs.push(["Document and close","No rules-based indicators on this dataset warrant escalation. Record the review outcome and rationale in line with procedure."]);
+    recs.push(["Continue standard monitoring","Maintain standard transaction monitoring and reassess if new alerts, adverse information or material changes in activity arise."]);
+  }
+  if(tp.length)recs.push(["Identify third-party depositors","Establish the identity of the third-party depositors in Section 5.2 and their relationship to the customer."]);
+  if(returns.length)recs.push(["Review returned cheques","Assess the returned cheques in Section 5.1 for indicators of fraud, cheque kiting or financial distress."]);
+  if(relTx.length)recs.push(["Assess related-party flows","Confirm that flows with the declared related parties (Section 3.3) are consistent with the declared relationships."]);
+  recs.push(["Record the decision","Record the rationale for the decision reached, whether or not an STR is filed, and retain records in line with statutory retention requirements."]);
+
+  /* ================= document ================= */
+  var P=[];
+  /* cover */
+  P.push('<section class="page cover">'
+    +'<div class="tag">Strictly confidential</div>'
+    +'<div class="top">'+(rptLogo()?'<img class="logo" src="'+rptLogo()+'" alt="CaseLense AML">':'<div class="serif" style="font-size:22pt">CaseLense AML</div>')
+    +'<div class="rule"></div>'
+    +'<div class="kicker">Financial crime compliance · Investigation report</div>'
+    +'<h1>Transaction Analysis &amp; Suspicious Activity Review</h1>'
+    +'<div class="sub">'+E(custName)+'</div>'
+    +'<div class="meta">'
+    +'<div><b>Customer number</b><span>'+E(custNo)+'</span></div>'
+    +'<div><b>Customer ID / CR</b><span>'+E(custId)+'</span></div>'
+    +'<div><b>Review period</b><span>'+E(periodTxt)+'</span></div>'
+    +'<div><b>Date of report</b><span>'+E(genTxt)+'</span></div>'
+    +'<div><b>Report reference</b><span>'+E(ref)+'</span></div>'
+    +'</div></div>'
+    +'<div class="band"><div class="by">Prepared with CaseLense AML — Intelligence for Suspicious Transaction Reporting</div><div class="by" style="margin-top:5mm">A solution by</div>'
+    +(FEKRA_LOGO?'<img src="'+FEKRA_LOGO+'" alt="Fekra Technologies">':'<div style="font-weight:700">Fekra Technologies</div>')
+    +'<div class="warn">This document is confidential and may relate to the consideration of a suspicious transaction report. It must not be disclosed to the customer or to any third party. Disclosure may constitute tipping-off under applicable AML/CFT legislation.</div></div>'
+    +'</section>');
+
+  /* notice + document control */
+  P.push('<section class="page">'
+    +'<h2 class="plain">Important notice</h2>'
+    +'<p>This report was generated by CaseLense AML from the transaction data supplied by the user and the investigator declarations recorded at the time of analysis. It presents the results of automated, rule-based analytics designed to support, not replace, the professional judgement of the investigating officer and the Money Laundering Reporting Officer (MLRO).</p>'
+    +'<p>Indicators, typology mappings and confidence scores are heuristic outputs of deterministic rules applied to this dataset only. They are not statistical probabilities and do not, of themselves, establish that any activity is suspicious, unlawful or reportable. Findings must be corroborated against the customer\'s KYC/CDD profile, source of funds and wealth, screening results and any other information available to the institution before a decision is taken.</p>'
+    +'<p>The analysis was performed locally on the analyst\'s device; no transaction data was transmitted to external systems. The completeness and accuracy of this report depend on the completeness and accuracy of the source data.</p>'
+    +'<p>This document is confidential and may relate to the consideration of a suspicious transaction report. It must not be disclosed to the customer or to any third party; doing so may constitute tipping-off under applicable AML/CFT legislation, including Qatar Law No. (20) of 2019 on Combating Money Laundering and Terrorism Financing.</p>'
+    +'<h2 class="plain">Document control</h2>'
+    +kv([
+      ["Report reference",E(ref)],
+      ["Version","1.0 — system-generated draft for analyst review"],
+      ["Date generated",E(genTxt)],
+      ["Customer",E(custName)+" · Customer No. "+E(custNo)],
+      ["Customer ID / CR",E(custId)],
+      ["Data source",E(M.file||"—")+" · sheet "+E(M.sheet||"—")],
+      ["Records analysed",txns.length.toLocaleString("en")+" transactions"],
+      ["Review period",E(periodTxt)+(spanDays?" ("+spanDays+" days)":"")],
+      ["Currency · structuring threshold",E(CURR)+" · "+fm(thresh)],
+      ["Statements in network scope",E(stmts.join(" · "))],
+      ["Prepared with","CaseLense AML (browser-based; processed locally)"],
+      ["Classification","Strictly confidential — restricted to Financial Crime Compliance"]
+    ])
+    +'</section>');
+
+  /* contents */
+  var toc=[["1","Executive summary","Overall assessment, rating and key findings"],["2","Scope, data and methodology","Data sources, data quality, analytical approach and limitations"],
+    ["3","Customer profile and declarations","Identity, investigator declarations and related-party activity"],["4","Account activity overview","Turnover, monthly flows and transaction-type composition"],
+    ["5","Key findings","Cheque returns and third-party cash deposits"],["6","Counterparty and network analysis","Money-movement graph, principal counterparties, two-way relationships"],
+    ["7","Time behaviour analysis","Timeline, day-of-week and hour-of-day patterns"],["8","Red flag indicators","Behavioural indicators with reasoning"],
+    ["9","AML typology assessment","Typology mapping with confidence and STR relevance"],["10","Investigator narrative","System-generated narrative for analyst review"],
+    ["11","Conclusion and recommended next steps","Overall conclusion and recommended actions"],["12","Review and sign-off","Decision record and approvals"]];
+  if(expl.length)toc.push(["A","Appendix A — Analyst exploratory views","Charts configured on the dashboard at export"]);
+  toc.push([expl.length?"B":"A","Appendix "+(expl.length?"B":"A")+" — Glossary","Terms used in this report"]);
+  P.push('<section class="page">'+'<h2 class="plain">Contents</h2><table class="toc"><tbody>'
+    +toc.map(function(r){return '<tr><td class="n">'+r[0]+'</td><td><b>'+r[1]+'</b><div class="small muted">'+r[2]+'</div></td></tr>';}).join("")
+    +'</tbody></table></section>');
+
+  /* 1. executive summary */
+  var s1='<section class="page">'+secH("1","Executive summary");
+  s1+='<div class="rating" style="border-left-color:'+lvl.c+';background:'+lvl.bg+'"><div><div class="k">Overall indicative risk rating</div><div class="rag" style="background:'+lvl.c+'">'+lvl.w+'</div></div>'
+    +'<div class="rtext">'+(typos.length?('Highest typology confidence: <b>'+typos[0].conf+'%</b> ('+E(typos[0].en.n)+'). '+typos.length+' typolog'+(typos.length===1?"y":"ies")+' and '+flags.length+' red flag indicator'+(flags.length===1?"":"s")+' identified.'):('No typology reached the reporting threshold. '+flags.length+' red flag indicator'+(flags.length===1?"":"s")+' identified.'))+'</div></div>';
+  s1+='<div class="callout"><div class="k">Key message</div>'+E(narr.exec)+'</div>';
+  s1+='<div class="kpis">'
+    +kpi("Review period",E(spanDays?spanDays+" days":"—"),E(periodTxt))
+    +kpi("Transactions",txns.length.toLocaleString("en"),credits.length.toLocaleString("en")+" credits · "+debits.length.toLocaleString("en")+" debits")
+    +kpi("Total turnover",fm(totalCr+totalDr),"credits + debits")
+    +kpi("Total credits",fm(totalCr),"inflows","in")
+    +kpi("Total debits",fm(totalDr),"outflows","out")
+    +kpi("Net retention",stats.retentionPct.toFixed(1)+"%","net movement "+fm(totalCr-totalDr))
+    +'</div>';
+  s1+='<h2>Key findings</h2><ul class="bul">'+narr.obs.map(function(o){return '<li>'+E(o)+'</li>';}).join("")+'</ul>';
+  if(typos.length){
+    s1+='<h2>Typologies identified</h2>'+tbl([{h:"Typology"},{h:"Confidence",w:"34%"}],typos.map(function(ty){return [E(ty.en.n),cbar(ty.conf)+' <b>'+ty.conf+'%</b>'];}));
+  }
+  s1+='<p class="small muted">Recommended next steps are set out in Section 11.</p></section>';
+  P.push(s1);
+
+  /* 2. scope, data & methodology */
+  var colOK=function(i){return i!==-1&&i!==undefined?'<span class="ok">Detected</span>':'<span class="no">Not found</span>';};
+  var ref4i=header.findIndex(function(hh){return String(hh).trim().toLowerCase()==="reference 4";});
+  var s2='<section class="page">'+secH("2","Scope, data and methodology");
+  s2+='<h2>2.1 Scope</h2><p>This review covers the transactions of <b>'+E(custName)+'</b> (Customer No. '+E(custNo)+') recorded in the statement supplied for the period '+E(periodTxt)+'. '+(stmts.length>1?('The counterparty network analysis additionally draws on '+(stmts.length-1)+' further statement'+(stmts.length>2?"s":"")+': '+E(stmts.slice(1).join(", "))+'.'):'The counterparty network analysis is limited to this statement.')+'</p>';
+  s2+='<h2>2.2 Data sources and quality</h2>'+kv([
+    ["Source file",E(M.file||"—")],["Sheet analysed",E(M.sheet||"—")],
+    ["Records parsed",txns.length.toLocaleString("en")],
+    ["Records with a valid date",dated.length.toLocaleString("en")+" ("+pct(dated.length,txns.length).toFixed(1)+"%)"],
+    ["Records with a timestamp",tsN.toLocaleString("en")+" ("+pct(tsN,txns.length).toFixed(1)+"%)"],
+    ["Direction split",credits.length.toLocaleString("en")+" credits · "+debits.length.toLocaleString("en")+" debits"+((txns.length-credits.length-debits.length)?" · "+(txns.length-credits.length-debits.length)+" unspecified":"")],
+    ["Customer number check",E(custCheckTxt)]
+  ]);
+  s2+=tbl([{h:"Field"},{h:"Used for"},{h:"Status",w:"18%"}],[
+    ["Date","Period, monthly flows, timeline, clustering windows",colOK(idx.date)],
+    ["Credit/Debit","Direction of every movement",colOK(idx.dir)],
+    ["Transaction Type","Composition, eligibility for network and cash checks",colOK(idx.type)],
+    ["Amount","All value measures",colOK(idx.amount)],
+    ["Reference 3","Depositor ID (third-party cash deposits), counterparty fallback",colOK(idx.ref3)],
+    ["Reference 4","Counterparty names for network analysis",colOK(ref4i)],
+    ["TXN D/Time","Hour-of-day and day-of-week behaviour",colOK(idx.tstamp)]
+  ]);
+  s2+='<h2>2.3 Methodology</h2><ul class="bul">'
+    +'<li><b>Behavioural screening.</b> Every transaction is assessed by deterministic detection rules. '+E(t.coverage)+'</li>'
+    +'<li><b>Typology mapping.</b> Rule outputs are combined into heuristic confidence scores (0–97%) for six money-laundering typologies; typologies scoring 40% or more are reported.</li>'
+    +'<li><b>Network analysis.</b> Counterparties are resolved from Reference 4, falling back to Reference 3, for eligible payment types only: local transfers, RTP credit/debit, cash deposits, salary, outward transfer debit and other A/C transfers.</li>'
+    +'<li><b>Time behaviour.</b> Activity is profiled by day of week and hour of day from transaction timestamps, alongside a timeline of active days, gaps and peaks.</li>'
+    +'<li><b>Declarations.</b> Related accounts and associated corporates declared by the investigator are matched against all transaction fields.</li></ul>';
+  s2+=tbl([{h:"Key parameter"},{h:"Value"}],[
+    ["Structuring threshold",fm(thresh)],["Near-threshold band","90–100% of the threshold"],
+    ["Structuring window","3 or more sub-threshold transactions totalling at least the threshold within 7 days"],
+    ["Same-day pass-through","Credits and debits each at least the threshold on the same day, matched to within 70%"],
+    ["Cash-to-remittance pairing","Remittance within 2 days of a cash credit, amount within ±30%"],["Currency",E(CURR)]]);
+  s2+='<h2>2.4 Limitations</h2><ul class="bul">'
+    +'<li>The analysis is rules-based: the absence of an indicator does not establish the absence of risk.</li>'
+    +'<li>Geography and sector checks are keyword matches on narrative fields and do not replace sanctions, PEP or adverse-media screening.</li>'
+    +'<li>Counterparty identities are derived from free-text references; spelling variants may split one party or merge different parties.</li>'
+    +'<li>Only the statement(s) listed above were analysed; activity at other accounts or institutions is not visible.</li>'
+    +'<li>Third-party cash deposits are identified from depositor identifiers in Reference 3 and depend on their completeness.</li></ul></section>';
+  P.push(s2);
+
+  /* 3. customer profile & declarations */
+  var s3='<section class="page">'+secH("3","Customer profile and declarations");
+  s3+='<h2>3.1 Customer identity</h2>'+kv([["Customer full name",E(custName)],["Customer number (declared)",E(custNo)],
+    ["Customer No in statement",C.found&&C.found.length?E(C.found.slice(0,5).join(", ")+(C.found.length>5?"…":"")):"—"],
+    ["Verification",E(custCheckTxt)],["Customer ID / CR number",E(custId)]]);
+  s3+='<h2>3.2 Investigator declarations</h2>';
+  var yn=function(a){return a==="yes"?"Yes":(a==="no"?"No":"—");};
+  s3+='<p><b>Additional relationships within the bank:</b> '+yn(DECL.q1.ans)+'</p>';
+  if(DECL.q1.rows.length)s3+=tbl([{h:"Name of related account"},{h:"Related customer no"},{h:"Relationship type"}],DECL.q1.rows.map(function(r){return [E(r.name),E(r.id),E(t.relOpts[r.type]||r.type)];}));
+  s3+='<p><b>Registered as owner/partner of local companies (QCB portal):</b> '+yn(DECL.q2.ans)+'</p>';
+  if(DECL.q2.rows.length)s3+=tbl([{h:"Name of corporate"},{h:"Corporate A/C no"},{h:"Association type"}],DECL.q2.rows.map(function(r){return [E(r.name),E(r.id||"—"),E(t.relOpts[r.type]||r.type)];}));
+  s3+='<h2>3.3 Related-party activity</h2>';
+  if(!ents.length)s3+=none("No related accounts or associated corporates were declared.");
+  else{
+    s3+=tbl([{h:"Declared party"},{h:"Identifier"},{h:"Relationship"},{h:"Matches",n:1},{h:"Value",n:1}],relRows.map(function(r){return [E(r.e.name||"—"),E(r.e.id||"—"),E(r.e.type+" · "+r.e.cat),String(r.n),fm(r.v)];}));
+    if(relTx.length){var rc=relTx.slice(0,25);s3+='<p class="small"><b>Matched transactions</b></p>'+tbl([{h:"Date"},{h:"Direction"},{h:"Type"},{h:"Declared party"},{h:"Amount",n:1}],rc.map(function(m){return [E(fd(m.t.date)),E(m.t.dir),E(m.t.type||"—"),E(m.e.name),fm(m.t.amount)];}))+more(rc.length,relTx.length);}
+    else s3+=none("No transactions matched the declared parties.");
+  }
+  s3+='</section>';P.push(s3);
+
+  /* 4. account activity */
+  var s4='<section class="page">'+secH("4","Account activity overview");
+  s4+='<div class="kpis">'+kpi("Total credits",fm(totalCr),credits.length.toLocaleString("en")+" transactions","in")+kpi("Total debits",fm(totalDr),debits.length.toLocaleString("en")+" transactions","out")+kpi("Net movement",fm(totalCr-totalDr),"credits − debits")+'</div>';
+  s4+=exhibit("4","Monthly inflows and outflows",img(chFlow,"Monthly inflows and outflows"));
+  if(monKeys.length){
+    var mt=monKeys.reduce(function(a,k){a.cN+=mon[k].cN;a.cA+=mon[k].cA;a.dN+=mon[k].dN;a.dA+=mon[k].dA;return a;},{cN:0,cA:0,dN:0,dA:0});
+    s4+=tbl([{h:"Month"},{h:"Credits (n)",n:1},{h:"Credits",n:1},{h:"Debits (n)",n:1},{h:"Debits",n:1},{h:"Net",n:1}],
+      monKeys.map(function(k){var m=mon[k];return [monLabel(k),String(m.cN),fm(m.cA),String(m.dN),fm(m.dA),fm(m.cA-m.dA)];}).concat([["<b>Total</b>","<b>"+mt.cN+"</b>","<b>"+fm(mt.cA)+"</b>","<b>"+mt.dN+"</b>","<b>"+fm(mt.dA)+"</b>","<b>"+fm(mt.cA-mt.dA)+"</b>"]]),"compact");
+  }
+  s4+=exhibit("4","Transaction-type composition — top "+ttTop.length+" types by value",img(chTypes,"Transaction-type composition"));
+  var trs=typeRows.slice(0,20);
+  s4+=tbl([{h:"Transaction type"},{h:"Direction"},{h:"Count",n:1},{h:"Amount",n:1},{h:"Share of direction",n:1}],
+    trs.map(function(r){var base=r.dir==="Credit"?totalCr:(r.dir==="Debit"?totalDr:0);return [E(r.type),E(r.dir),String(r.n),fm(r.a),base?pct(r.a,base).toFixed(1)+"%":"—"];}),"compact")+more(trs.length,typeRows.length);
+  s4+='</section>';P.push(s4);
+
+  /* 5. key findings */
+  var s5='<section class="page">'+secH("5","Key findings");
+  s5+='<h2>5.1 Cheque returns</h2>';
+  if(returns.length){var rcs=returns.slice(0,25);s5+='<p><b>'+returns.length+'</b> returned cheque'+(returns.length===1?"":"s")+' totalling <b>'+fm(tot(returns))+'</b> were identified from the transaction narrative.</p>'
+    +tbl([{h:"Date"},{h:"Direction"},{h:"Type / narrative"},{h:"Amount",n:1}],rcs.map(function(x){return [E(fd(x.date)),E(x.dir),E(x.type||x.refs.join(" / ")||"—"),fm(x.amount)];}))+more(rcs.length,returns.length);}
+  else s5+=none("No cheque returns were detected in the narrative fields.");
+  s5+='<h2>5.2 Third-party cash deposits</h2><p class="small muted">Transactions of type “Cash Deposit” whose depositor identifier (Reference 3) is present and differs from the declared customer ID/CR ('+E(custId)+').</p>';
+  if(idx.ref3===-1)s5+=none("The statement has no Reference 3 column, so third-party cash deposits could not be assessed.");
+  else if(!tp.length)s5+=none(cashAll.length?"No third-party cash deposits were identified.":"The statement contains no transactions of type “Cash Deposit”.");
+  else{var tpc=tp.slice(0,25),tpT=tot(tp),cashT=tot(cashAll);
+    s5+='<div class="kpis">'+kpi("Third-party deposits",String(tp.length),"of "+cashAll.length+" cash deposits")+kpi("Value",fm(tpT),"of "+fm(cashT)+" in cash deposits","out")+kpi("Share of cash deposits",(cashT?Math.round(tpT/cashT*100):0)+"%","by value")+'</div>'
+    +tbl([{h:"Date"},{h:"Type"},{h:"Depositor (Reference 3)"},{h:"Amount",n:1}],tpc.map(function(x){return [E(fd(x.date)),E(x.type||"—"),E(String(x.raw[idx.ref3])),fm(x.amount)];}))+more(tpc.length,tp.length);}
+  s5+='<p class="small muted">Related-party activity is reported in Section 3.3.</p></section>';P.push(s5);
+
+  /* 6. counterparty & network */
+  var s6='<section class="page">'+secH("6","Counterparty and network analysis");
+  s6+='<p>'+(net.order.length?('The network covers '+net.edgeCount.toLocaleString("en")+' money movement'+(net.edgeCount===1?"":"s")+' across '+net.order.length.toLocaleString("en")+' counterpart'+(net.order.length===1?"y":"ies")+(net.files>1?' drawn from '+net.files+' statements':'')+'. Node size reflects total value; arrows show the direction of flow (green into the account, red out of it).'):"No transactions of the eligible types with identifiable counterparties were found.")+'</p>';
+  if(netImg)s6+=exhibit("6","Money-movement graph — principal counterparties (green: into the account; red: out of the account)",img(netImg,"Money-movement graph"),"Source: "+E(stmts.join(", "))+"; CaseLense AML network analysis. Node size reflects total value; the 22 largest counterparties are shown.");
+  function cpTbl(list,key,nk){var top=list.slice(0,10);return top.length?tbl([{h:"#",w:"6%"},{h:"Counterparty"},{h:"Transactions",n:1},{h:"Amount",n:1}],top.map(function(n,i){return [String(i+1),E(n.name),String(n[nk]),fm(n[key])];})):none("None.");}
+  s6+='<h2>6.1 Top 10 credit counterparties (into the account)</h2>'+cpTbl(crL,"inA","inN");
+  s6+='<h2>6.2 Top 10 debit counterparties (out of the account)</h2>'+cpTbl(drL,"outA","outN");
+  s6+='<h2>6.3 Counterparties active in both directions</h2><p class="small muted">Parties that both sent funds to and received funds from the account. High two-way values with close in/out amounts can indicate pass-through or round-tripping.</p>';
+  s6+=both.length?tbl([{h:"Counterparty"},{h:"In",n:1},{h:"Out",n:1},{h:"In/out match",n:1}],both.slice(0,10).map(function(n){var mn=Math.min(n.inA,n.outA),mx=Math.max(n.inA,n.outA);return [E(n.name),fm(n.inA)+' <span class="muted">('+n.inN+')</span>',fm(n.outA)+' <span class="muted">('+n.outN+')</span>',(mx?Math.round(mn/mx*100):0)+"%"];})):none("No counterparty appears in both directions.");
+  s6+='</section>';P.push(s6);
+
+  /* 7. time behaviour */
+  var s7='<section class="page">'+secH("7","Time behaviour analysis");
+  if(TL){
+    s7+='<div class="kpis">'
+      +kpi("First → last",E(fd(TL.first))+" → "+E(fd(TL.last)),TL.span+" days")
+      +kpi("Active days",TL.activeDays+" / "+TL.span,TL.months+" month"+(TL.months===1?"":"s"))
+      +kpi("Busiest day",E(fd(TL.bd.date)),TL.bd.n+" transactions · "+fm(TL.bd.v))
+      +kpi("Busiest month",E(monLabel(TL.busyMo)),fm(TL.bm.v))
+      +kpi("Longest gap",TL.gap+" days",TL.gapAfterDate?"after "+E(fd(TL.gapAfterDate)):"—")
+      +kpi("Average active day",TL.avgN+" transactions",fm(TL.avgV))
+      +'</div>';
+    var pl=function(n,w){return n.toLocaleString("en")+" "+w+(n===1?"":"s");};
+    s7+='<p>Activity ran from '+E(fd(TL.first))+' to '+E(fd(TL.last))+' ('+pl(TL.span,"day")+'), with transactions on '+TL.activeDays.toLocaleString("en")+' of those days across '+pl(TL.months,"month")+'. The busiest single day was '+E(fd(TL.bd.date))+' ('+pl(TL.bd.n,"transaction")+', '+fm(TL.bd.v)+') and the busiest month was '+E(monLabel(TL.busyMo))+' ('+fm(TL.bm.v)+'). '
+      +(TL.gap>1&&TL.gapAfterDate?('The longest dormant gap was '+pl(TL.gap,"day")+', following activity on '+E(fd(TL.gapAfterDate))+'. '):'')
+      +'On average, an active day carried '+TL.avgN+' transactions worth '+fm(TL.avgV)+'.</p>';
+  }else s7+=none("No dated transactions are available for timeline analysis.");
+  if(timedN){
+    s7+='<ul class="bul"><li>'+E(t.heatPeak(DAYS_EN[pk.d],pk.h,pk.v,"transactions"))+'</li>'
+      +(hasTs?'<li>Off-hours activity (22:00–06:00): <b>'+pct(offN,tsN).toFixed(1)+'%</b> of timestamped transactions ('+offN.toLocaleString("en")+').</li>':'')
+      +'<li>Weekend activity (Friday–Saturday): <b>'+pct(wkN,timedN).toFixed(1)+'%</b> of transactions by count and <b>'+pct(wkA,timedA).toFixed(1)+'%</b> by value.</li></ul>';
+  }
+  if(hasTs){
+    var hm='<table class="heat"><thead><tr><th></th>';for(h=0;h<24;h++)hm+='<th>'+rptPad(h)+'</th>';hm+='</tr></thead><tbody>';
+    for(d=0;d<7;d++){hm+='<tr><td class="day">'+DAYS_EN[d].slice(0,3)+'</td>';for(h=0;h<24;h++){var v=grid[d][h],a=v?0.10+0.90*(v/gridMax):0;hm+='<td style="background:rgba(42,156,168,'+a.toFixed(2)+');'+(a>0.55?'color:#fff;':'')+'">'+(v||"")+'</td>';}hm+='</tr>';}
+    hm+='</tbody></table>';
+    s7+=exhibit("7","Activity heatmap — transactions by day of week and hour of day",hm);
+  }
+  if(chDow||chHour)s7+=exhibit("7","Distribution by day of week and hour of day (credits and debits)",'<div class="two">'+(chDow?img(chDow,"By day of week"):"")+(chHour?img(chHour,"By hour of day"):"")+'</div>');
+  s7+='</section>';P.push(s7);
+
+  /* 8. red flags */
+  var s8='<section class="page">'+secH("8","Red flag indicators");
+  s8+='<div class="kpis">'+kpi("High",String(sevN.high||0),"indicators","out")+kpi("Medium",String(sevN.medium||0),"indicators","amber")+kpi("Low",String(sevN.low||0),"indicators")+'</div>';
+  s8+='<p class="small muted">'+E(t.coverage)+'</p>';
+  s8+=flags.length?tbl([{h:"#",w:"5%"},{h:"Rating",w:"11%"},{h:"Indicator and basis"}],flags.map(function(f,i){var L=f.en;return [String(i+1),sevChip(f.sev),'<b>'+E(L.t)+'</b><div>'+E(L.r)+'</div><div class="det">'+E(L.d)+'</div>'];}),"flags"):none("No red flag indicators were triggered on this dataset.");
+  s8+='<p class="small muted">'+E(t.disclaimer)+'</p></section>';P.push(s8);
+
+  /* 9. typologies */
+  var s9='<section class="page">'+secH("9","AML typology assessment");
+  s9+='<p class="small muted">'+E(t.typoDisc)+'</p>';
+  if(!typos.length)s9+=none("No typologies reached the detection threshold on this dataset.");
+  typos.forEach(function(ty,i){var L=ty.en,sev=ty.conf>=80?"high":(ty.conf>=60?"medium":"low"),col=sev==="high"?"#B23A35":(sev==="medium"?"#B7791F":"#2F6FB0");
+    s9+='<div class="typo" style="border-left-color:'+col+'"><div class="th"><span><b>9.'+(i+1)+' '+E(L.n)+'</b></span><span>'+cbar(ty.conf)+' <b>'+ty.conf+'%</b></span></div>'
+      +'<table class="kv tight"><tbody><tr><th>Why flagged</th><td>'+E(L.why)+'</td></tr><tr><th>Evidence</th><td>'+E(L.ev)+'</td></tr><tr><th>Regulatory concern</th><td>'+E(L.reg)+'</td></tr><tr><th>STR relevance</th><td>'+E(L.str)+'</td></tr></tbody></table></div>';});
+  s9+='</section>';P.push(s9);
+
+  /* 10. narrative */
+  P.push('<section class="page">'+secH("10","Investigator narrative")
+    +'<p class="small muted">System-generated draft for analyst review and editing before use in a case file or STR.</p>'
+    +'<h2>Executive summary</h2><p>'+E(narr.exec)+'</p>'
+    +'<h2>Key observations</h2><ul class="bul">'+narr.obs.map(function(o){return '<li>'+E(o)+'</li>';}).join("")+'</ul>'
+    +'<h2>Risk assessment</h2><p>'+E(narr.risk)+'</p></section>');
+
+  /* 11. conclusion */
+  var s11='<section class="page">'+secH("11","Conclusion and recommended next steps");
+  s11+='<div class="rating" style="border-left-color:'+lvl.c+';background:'+lvl.bg+'"><div><div class="k">Overall indicative risk rating</div><div class="rag" style="background:'+lvl.c+'">'+lvl.w+'</div></div><div class="rtext">'+E(narr.risk)+'</div></div>';
+  s11+='<h2>Recommended next steps</h2><table class="recs"><tbody>'+recs.map(function(r,i){return '<tr><td class="n">'+(i+1)+'</td><td><b>'+E(r[0])+'</b><div>'+E(r[1])+'</div></td></tr>';}).join("")+'</tbody></table>';
+  s11+='<p class="small muted">These recommendations are system-generated and indicative. The decision whether to file a suspicious transaction report rests with the MLRO in accordance with the institution\'s policies and applicable law.</p></section>';
+  P.push(s11);
+
+  /* 12. sign-off */
+  P.push('<section class="page">'+secH("12","Review and sign-off")
+    +'<h2>Decision</h2><table class="kv"><tbody>'
+    +'<tr><th>Outcome</th><td>☐ STR filed — goAML reference: ____________________<br>☐ No STR — closed with documented rationale<br>☐ Further review required — target date: ______________</td></tr>'
+    +'<tr><th>Rationale</th><td style="height:34mm"></td></tr></tbody></table>'
+    +'<h2>Approvals</h2>'+tbl([{h:"Role",w:"28%"},{h:"Name"},{h:"Signature"},{h:"Date",w:"16%"}],[["Prepared by<br><span class=\"muted\">Investigator</span>","","",""],["Reviewed by<br><span class=\"muted\">Team lead / senior analyst</span>","","",""],["Approved by<br><span class=\"muted\">MLRO / DMLRO</span>","","",""]],"sign")
+    +'</section>');
+
+  /* appendices */
+  var apx=expl.length?"B":"A";
+  if(expl.length){
+    var sa='<section class="page">'+secH("A","Appendix A — Analyst exploratory views");
+    sa+='<p class="small muted">Charts as configured on the dashboard at the time of export.</p>';
+    expl.forEach(function(x){sa+=exhibit("A",E(x.title)+' <span>— '+E(x.cap)+'</span>',img(x.img,x.title))+(x.txt?'<p class="small">'+E(x.txt)+'</p>':'');});
+    P.push(sa+'</section>');
+  }
+  var gl=[["AML/CFT","Anti-money laundering and combating the financing of terrorism."],["CDD / EDD","Customer due diligence / enhanced due diligence."],["KYC","Know your customer — the customer identification and profile held by the institution."],
+    ["MLRO / DMLRO","Money Laundering Reporting Officer / Deputy MLRO."],["STR","Suspicious transaction report filed with the financial intelligence unit."],["QFIU","Qatar Financial Information Unit, the national financial intelligence unit."],
+    ["goAML","The reporting platform used to submit STRs to the financial intelligence unit."],["Placement, layering, integration","The three classic stages of money laundering: introducing illicit funds, obscuring their trail, and reintroducing them into the legitimate economy."],
+    ["Structuring","Breaking transactions into smaller amounts to avoid reporting or monitoring thresholds."],["Pass-through (conduit) account","An account through which funds move in and out rapidly while little value is retained."],
+    ["Money mule","A person or account used to receive and move funds on behalf of others."],["Third-party cash deposit","A cash deposit made by someone other than the account holder."],
+    ["RTP","Request-to-pay instant transfer (e.g. Fawran)."],["Tipping-off","Disclosing to a customer or third party that a report or investigation is under way or being considered."]];
+  P.push('<section class="page">'+secH(apx,"Appendix "+apx+" — Glossary")+tbl([{h:"Term",w:"30%"},{h:"Meaning"}],gl.map(function(g){return ['<b>'+E(g[0])+'</b>',E(g[1])];}))
+    +'<p class="small muted" style="margin-top:14mm">End of report · '+E(ref)+'</p></section>');
+
+  /* ---------- assemble ---------- */
+  var foot=rptCss("Ref "+ref+" · "+(custName.length>48?custName.slice(0,47)+"…":custName));
+  var css='@page{size:A4;margin:20mm 16mm 18mm 16mm;'
+    +'@top-left{content:"CaseLense AML · Transaction Analysis Report";font:8pt Arial,sans-serif;color:#6B8298}'
+    +'@top-right{content:"STRICTLY CONFIDENTIAL";font:bold 7.5pt Arial,sans-serif;color:#B23A35;letter-spacing:.08em}'
+    +'@bottom-left{content:"'+foot+'";font:7.5pt Arial,sans-serif;color:#6B8298}'
+    +'@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt Arial,sans-serif;color:#6B8298}}'
+    +'@page:first{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}'
+    +':root{--navy:#16314F;--teal:#2A9CA8;--ink:#1F2D3D;--ink2:#3D556B;--muted:#6B8298;--line:#DCE4EB;--soft:#F3F7FA}'
+    +'*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+    +'html,body{margin:0;padding:0}'
+    +'body{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-size:9.6pt;line-height:1.55;color:var(--ink);background:#E6ECF1}'
+    +'h1,h2,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:var(--navy)}'
+    +'p{margin:0 0 8px}b{font-weight:700}'
+    +'.toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;background:#16314F;color:#DCE8F2;font-size:12px}'
+    +'.toolbar b{color:#fff}.toolbar button{font:600 12px Arial,sans-serif;background:#2A9CA8;color:#05262A;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}'
+    +'.toolbar .tip{opacity:.75;margin-right:10px}'
+    +'.doc{max-width:210mm;margin:18px auto 40px}'
+    +'.page{background:#fff;box-shadow:0 2px 14px rgba(15,34,56,.12);padding:18mm 16mm;margin-bottom:14px;position:relative}'
+    +'.cover{min-height:297mm;padding:0;display:flex;flex-direction:column;overflow:hidden}'
+    +'.cover .tag{position:absolute;top:12mm;right:16mm;font:700 7.5pt Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#B23A35;border:1px solid #B23A35;padding:3px 8px}'
+    +'.cover .top{padding:26mm 18mm 0}.cover .logo{width:66mm;height:auto;display:block}'
+    +'.cover .rule{width:22mm;height:3px;background:var(--teal);margin:22mm 0 6mm}'
+    +'.cover .kicker{font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}'
+    +'.cover h1{font-size:27pt;line-height:1.15;margin:4mm 0 0;max-width:160mm}'
+    +'.cover .sub{font:14pt Georgia,serif;color:var(--teal);margin-top:6mm}'
+    +'.cover .meta{margin-top:12mm;border-top:1px solid var(--line);max-width:150mm}'
+    +'.cover .meta div{display:flex;padding:6px 0;border-bottom:1px solid var(--line);font-size:9.6pt}'
+    +'.cover .meta b{width:46mm;flex:none;color:var(--muted);font-weight:normal;text-transform:uppercase;font-size:7.6pt;letter-spacing:.09em;padding-top:2px}'
+    +'.cover .band{margin-top:auto;background:var(--navy);color:#fff;padding:11mm 18mm 12mm}'
+    +'.cover .band .by{font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase;color:#9FB6CA}'
+    +'.cover .band img{height:12mm;width:auto;background:#fff;padding:2.2mm 3.5mm;border-radius:1.5mm;margin-top:3mm;display:block}'
+    +'.cover .band .warn{margin-top:5mm;font-size:7.6pt;line-height:1.5;color:#C9D8E6;max-width:160mm}'
+    +'h2.plain{font-size:14pt;margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}'
+    +'h2.plain~h2.plain{margin-top:9mm}'
+    +'.sec-h{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--teal);padding-bottom:7px;margin:0 0 12px}'
+    +'.sec-h .num{font:700 21pt Georgia,serif;color:var(--teal)}.sec-h .ttl{font:19pt Georgia,serif;color:var(--navy)}'
+    +'h2{font-size:12.4pt;margin:16px 0 7px;break-after:avoid}'
+    +'.small{font-size:8.2pt}.muted{color:var(--muted)}.nil{padding:8px 11px;background:#EEF6F2;border-left:3px solid #2E7D5B;color:#2E5E48;font-size:9pt}'
+    +'.callout{border-left:4px solid var(--teal);background:#EFF7F8;padding:10px 14px;margin:10px 0 12px;break-inside:avoid}'
+    +'.callout .k,.rating .k,.kpi .k{font-size:7.4pt;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}'
+    +'.callout .k{margin-bottom:3px}'
+    +'.rating{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-left:5px solid;padding:10px 14px;margin:4px 0 10px;break-inside:avoid}'
+    +'.rating>div:first-child{flex:none;width:46mm}.rag{display:inline-block;margin-top:4px;padding:5px 14px;border-radius:3px;color:#fff;font:700 11pt Arial,sans-serif;letter-spacing:.1em}'
+    +'.rtext{font-size:9.2pt;color:var(--ink2)}'
+    +'.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 12px}'
+    +'.kpi{border:1px solid var(--line);border-top:3px solid var(--navy);padding:7px 10px;break-inside:avoid}'
+    +'.kpi .v{font:700 12pt Arial,sans-serif;color:var(--navy);margin-top:3px}.kpi .s{font-size:7.8pt;color:var(--ink2)}'
+    +'.kpi.in{border-top-color:#2E8B6B}.kpi.in .v{color:#2E7D5B}.kpi.out{border-top-color:#C0413B}.kpi.out .v{color:#B23A35}.kpi.amber{border-top-color:#B7791F}.kpi.amber .v{color:#B7791F}'
+    +'.bul{margin:4px 0 10px;padding-left:18px}.bul li{margin-bottom:4px}'
+    +'.tbl{width:100%;border-collapse:collapse;font-size:8.6pt;margin:6px 0 10px}'
+    +'.tbl thead{display:table-header-group}'
+    +'.tbl th{background:var(--navy);color:#fff;text-align:left;padding:5px 7px;font-weight:600;font-size:8pt}'
+    +'.tbl td{padding:4.5px 7px;border-bottom:1px solid #E3EAF0;vertical-align:top}'
+    +'.tbl tr{break-inside:avoid}.tbl tbody tr:nth-child(even) td{background:#F7FAFC}'
+    +'.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}'
+    +'.tbl.compact{font-size:8pt}.tbl.compact td{padding:3.5px 7px}'
+    +'.tbl.flags .det{font-family:Consolas,"Courier New",monospace;font-size:7.6pt;color:var(--muted);margin-top:3px}'
+    +'.tbl.sign td{height:16mm}'
+    +'.kv{width:100%;border-collapse:collapse;font-size:9pt;margin:6px 0 10px}'
+    +'.kv th{width:34%;text-align:left;font-weight:normal;color:var(--muted);padding:5px 8px 5px 0;border-bottom:1px solid #E3EAF0;vertical-align:top}'
+    +'.kv td{padding:5px 0;border-bottom:1px solid #E3EAF0;vertical-align:top}.kv tr{break-inside:avoid}'
+    +'.kv.tight{font-size:8.8pt;margin:4px 0 0}.kv.tight th{width:22%}'
+    +'.toc{width:100%;border-collapse:collapse;margin-top:6px}.toc td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}'
+    +'.toc td.n{width:12mm;font:700 13pt Georgia,serif;color:var(--teal)}'
+    +'.recs{width:100%;border-collapse:collapse}.recs td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}.recs tr{break-inside:avoid}'
+    +'.recs td.n{width:9mm;font:700 12pt Georgia,serif;color:var(--teal)}'
+    +'.exh{margin:10px 0 14px;break-inside:avoid}.exh figcaption{font-size:8.8pt;color:var(--navy);margin-bottom:6px}.exh figcaption b{margin-right:6px}.exh figcaption span{color:var(--ink2)}'
+    +'.exh img{width:100%;height:auto;display:block;border:1px solid var(--line)}'
+    +'.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}'
+    +'.src{font-size:7.5pt;color:var(--muted);margin-top:4px;font-style:italic}'
+    +'.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line)}'
+    +'.heat{width:100%;border-collapse:collapse;table-layout:fixed;font-size:6.4pt}'
+    +'.heat th{font-weight:normal;color:var(--muted);padding:2px 0;text-align:center}'
+    +'.heat td{border:1px solid #fff;height:15px;text-align:center;padding:0;color:var(--ink)}'
+    +'.heat td.day{width:9%;text-align:left;color:var(--ink2);font-size:7.4pt;background:none}'
+    +'.cbar{display:inline-block;vertical-align:middle;width:30mm;height:6px;background:#E6EDF2;border-radius:3px;overflow:hidden}'
+    +'.cbar span{display:block;height:100%}'
+    +'.chip{display:inline-block;padding:2px 7px;border-radius:3px;font-size:7.4pt;font-weight:700;letter-spacing:.04em;color:#fff}'
+    +'.chip.high{background:#B23A35}.chip.medium{background:#B7791F}.chip.low{background:#2F6FB0}'
+    +'.typo{border:1px solid var(--line);border-left:5px solid;padding:9px 12px;margin:0 0 10px;break-inside:avoid}'
+    +'.typo .th{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--navy);font-size:10pt;margin-bottom:4px}'
+    +'.ok{color:#2E7D5B;font-weight:700}.no{color:#B23A35;font-weight:700}'
+    +'@media print{body{background:#fff}.toolbar{display:none}.doc{max-width:none;margin:0}'
+    +'.page{box-shadow:none;margin:0;padding:0;break-before:page}.page:first-child{break-before:auto}'
+    +'.cover{min-height:0;height:296mm}}';
+  var html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    +'<meta name="generator" content="CaseLense AML"><title>'+E(fileBase)+'</title><style>'+css+'</style></head><body>'
+    +'<div class="toolbar"><span><b>CaseLense AML</b> · Transaction Analysis Report · '+E(ref)+'</span><span><span class="tip">Choose “Save as PDF” as the destination</span><button type="button" onclick="window.print()">Print / Save as PDF</button></span></div>'
+    +'<main class="doc">'+P.join("")+'</main></body></html>';
+  return {html:html,file:fileBase,ref:ref};
+}
+function downloadText(text,name,type){
+  var blob=new Blob([text],{type:type});var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download=name;a.style.display="none";document.body.appendChild(a);a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},2000);
+}
+function exportReport(mode,msgEl){
+  var t=T[LANG];if(!MODEL)return;
+  var r;
+  try{r=buildReport();}catch(e){if(msgEl)msgEl.textContent=t.rptErr+e.message;if(window.console)console.error(e);return;}
+  function say(m,keep){if(!msgEl)return;msgEl.textContent=m;if(!keep)setTimeout(function(){if(msgEl.textContent===m)msgEl.textContent="";},3200);}
+  if(mode==="print"){
+    var w=null;try{w=window.open("","_blank");}catch(e){w=null;}
+    if(!w){downloadText(r.html,r.file+".html","text/html;charset=utf-8");say(t.rptPopup,true);return;}
+    w.document.open();w.document.write(r.html);w.document.close();
+    var tries=0;
+    (function waitImgs(){
+      var ok=true,ims=w.document.images;
+      for(var i=0;i<ims.length;i++){if(!ims[i].complete){ok=false;break;}}
+      if(ok||tries++>50){setTimeout(function(){try{w.focus();w.print();}catch(e){}},250);}else setTimeout(waitImgs,100);
+    })();
+  }else{
+    downloadText(r.html,r.file+".html","text/html;charset=utf-8");say(t.rptDone);
+  }
+}
+function reportBarHTML(){
+  var t=T[LANG];
+  return '<div class="rpt-bar"><div><h4>'+t.rptH+'</h4><p>'+t.rptSub+(t.rptLangNote?' '+t.rptLangNote:'')+'</p></div>'
+    +'<div class="acts"><button type="button" class="btn primary" data-rpt="export">'+t.rptExport+'</button><button type="button" class="btn ghost" data-rpt="print">'+t.rptPrint+'</button><span class="rpt-msg"></span></div></div>';
 }
 
 /* ===================================================================

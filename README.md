@@ -16,16 +16,17 @@
 | Step | Function | Outcome |
 |------|----------|---------|
 | **01** | Clean & Split by Customer | Raw IT extract → plain-language columns, normalised dates and debit/credit markers, auto-split into one sheet per customer |
-| **02** | Segregate by Type | One customer's activity → separate totalled sheets per transaction type and direction, with a side-by-side credit/debit summary |
-| **03** | Analyze & Flag | Bilingual (English/العربية) dashboard: turnover, third-party cash deposits, cheque returns, related-party matching, money-movement network graph (multi-statement), time-behaviour heatmap with timeline summary, 23 behavioural red-flag detectors, AML typology mapping with confidence scoring, and an auto-drafted investigator narrative |
+| **02** | Segregate by Type | One customer's activity → separate totalled sheets per transaction type and direction, with a side-by-side credit/debit summary, downloaded as `Segregated_By_Type_<sheet>.xlsx` |
+| **03** | Analyze & Flag | Bilingual (English/العربية) dashboard: customer identity cross-checked against the statement, turnover, third-party cash deposits, cheque returns, related-party matching, money-movement network graph (multi-statement), time-behaviour heatmap with timeline summary, 23 behavioural red-flag detectors, AML typology mapping with confidence scoring, an auto-drafted investigator narrative, and a one-click full analysis report |
 
 ## Key capabilities
 
+- **Full analysis report** — one click exports a consulting-grade, print-ready report: cover, important notice and document control, executive summary with risk rating, scope and methodology, customer profile and declarations, activity charts, key findings, counterparty network, time behaviour, red flags, typology assessment, narrative, recommended next steps and a sign-off block. Export as a self-contained HTML file, or print / save as an A4 PDF with running headers and page numbers
 - **Money-movement graph** — directional, value-scaled counterparty network; combine multiple statements to reveal cross-account webs
 - **AML Typology Mapping** — structuring, rapid movement, pass-through/conduit, mule activity, layering through third parties, cash-intensive placement — each with heuristic confidence and *why flagged / evidence / regulatory concern / STR relevance*
 - **AI Investigator Narrative** — executive summary, key observations and risk assessment, copy-ready for the STR working paper
 - **Fully bilingual** — complete English/Arabic operation with right-to-left layout
-- **Governed by design** — analysis is gated behind mandatory investigator declarations (customer ID/CR, related accounts, corporate registrations)
+- **Governed by design** — analysis is gated behind mandatory investigator declarations (customer number, full name and ID/CR, related accounts, corporate registrations), and the declared customer number is cross-checked against the statement
 
 ## Privacy & security by design
 

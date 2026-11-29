@@ -294,6 +294,61 @@
   .rpt-bar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
   .rpt-bar .btn.ghost:hover{border-color:#fff}
   .rpt-bar .rpt-msg{font-size:12px;color:#9FE3EA}
+  /* ===== Step 04 — portfolio summary ===== */
+  #f5-results{margin-top:26px;display:none}
+  #f5-results.show{display:block}
+  .pf-list{margin-top:14px;display:none;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+  .pf-list.show{display:block}
+  .pf-head{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+  .pf-item{display:flex;align-items:center;gap:12px;padding:9px 15px;border-bottom:1px solid var(--line-soft);font-size:13px}
+  .pf-item:last-child{border-bottom:none}
+  .pf-item .ix{font-family:var(--mono);font-size:11px;color:var(--muted-2);min-width:20px}
+  .pf-item .nm{flex:1;min-width:0;font-family:var(--mono);font-size:12.5px;color:var(--ink);word-break:break-all}
+  .pf-item .sz{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .pf-item .rm{border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 7px;border-radius:6px}
+  .pf-item .rm:hover{color:var(--red);background:var(--red-bg)}
+  .pf-st{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--line-soft);color:var(--muted);white-space:nowrap}
+  .pf-st.pass{background:var(--green-bg);color:var(--green)}
+  .pf-st.warn{background:var(--amber-bg);color:var(--amber)}
+  .pf-st.fail{background:var(--red-bg);color:var(--red)}
+  .pf-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:760px){.pf-grid{grid-template-columns:1fr}}
+  .pf-grid label{display:block;font-size:12.5px;font-weight:620;color:var(--ink);margin-bottom:6px}
+  .pf-grid input{width:100%;font-family:var(--sans);font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink)}
+  .pf-grid input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,156,168,.15)}
+  .pf-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+  .gate-hint.ready{color:var(--teal)}
+  .pf-tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow)}
+  .pf-table{width:100%;border-collapse:collapse;font-size:13px}
+  .pf-table th{background:var(--navy);color:#fff;text-align:start;padding:10px 12px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+  .pf-table td{padding:10px 12px;border-top:1px solid var(--line-soft);vertical-align:top}
+  .pf-table tbody tr:nth-child(even) td{background:#FAFCFD}
+  .pf-table .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .pf-table .sub.ok{color:var(--green)}
+  .pf-table .mono-s{font-family:var(--mono);font-size:12px;word-break:break-all}
+  .pf-table .seal{color:var(--green)}
+  .pf-table .rk{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700;color:var(--teal);text-align:center;width:52px}
+  .pf-table .r{text-align:end}
+  .pf-table .amt{font-family:var(--mono);white-space:nowrap}
+  .pf-notes{margin:0;padding-inline-start:16px;font-size:12px;color:var(--ink-2)}
+  .pf-notes li{margin-bottom:3px}
+  .pf-notes li.warn{color:var(--amber)}
+  .pf-notes li.fail{color:var(--red)}
+  .pf-rag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+  .pf-rag.high{background:var(--red)}.pf-rag.medium{background:var(--amber)}.pf-rag.low{background:var(--green)}
+  .pf-sb{display:flex;align-items:center;gap:8px;min-width:120px}
+  .pf-sb .bar{flex:1;height:7px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+  .pf-sb .bar>span{display:block;height:100%;border-radius:99px}
+  .pf-sb b{font-family:var(--mono);font-size:13px;color:var(--navy);min-width:24px;text-align:end}
+  .pf-hml{white-space:nowrap}
+  .pf-hml i{font-style:normal;display:inline-block;min-width:22px;text-align:center;font-family:var(--mono);font-size:11.5px;font-weight:700;padding:2px 0;border-radius:5px;margin-inline-end:3px}
+  .pf-hml .h{background:var(--red-bg);color:var(--red)}.pf-hml .m{background:var(--amber-bg);color:var(--amber)}.pf-hml .l{background:var(--blue-bg);color:var(--blue)}
+  .pf-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);border:1px solid var(--teal);border-radius:5px;padding:1px 6px;margin-inline-start:6px;vertical-align:1px}
+  .rpt-bar .rpt-file{font-family:var(--mono);font-size:11.5px;color:#9FE3EA;margin-top:6px}
+  .stat-grid+.pf-tw{margin-top:14px}
+  .pf-table .sub bdi{white-space:nowrap}
+  .rtl .pf-table th,.rtl .pf-table td{text-align:right}
+  .rtl .pf-table .r{text-align:left}
 </style>
 </head>
 <body>
@@ -317,6 +372,7 @@
     <button class="tab active" data-tab="clean"><span class="n">01</span>Clean &amp; Split</button>
     <button class="tab" data-tab="segregate"><span class="n">02</span>Segregate by Type</button>
     <button class="tab" data-tab="analyze"><span class="n">03</span>Analyze &amp; Flag</button>
+    <button class="tab" data-tab="portfolio"><span class="n">04</span>Portfolio Summary</button>
   </nav>
 
   <!-- ============ FUNCTION 1 ============ -->
@@ -435,6 +491,33 @@
     <div id="f4-results"></div>
   </div></section>
 
+  <!-- ============ FUNCTION 5 ============ -->
+  <section class="panel" id="panel-portfolio"><div class="card" id="f5-card">
+    <div class="step-h" style="flex-wrap:wrap;row-gap:10px">
+      <span class="badge" id="f5-badge">STEP 04</span><h2 id="f5-title">Portfolio Summary &amp; Case Ranking</h2>
+      <span class="lang-toggle" id="langToggle5"><button type="button" class="lng active" data-lang="en">English</button><button type="button" class="lng" data-lang="ar">العربية</button></span>
+    </div>
+    <p class="lead" id="f5-lead"></p>
+    <div class="drop" id="drop5"><input type="file" id="file5" accept=".html,.htm" multiple>
+      <div class="glyph" id="f5-glyph">↑ Full analysis reports</div>
+      <div class="big" id="drop5-title">Drop CaseLense report files here, or click to choose</div>
+      <div class="hint" id="f5-hint"></div>
+    </div>
+    <div class="pf-list" id="pfList"></div>
+    <div class="decl pf-meta">
+      <h4 id="pf-meta-h">Final report details</h4>
+      <div class="pf-grid">
+        <div><label for="pfName" id="pfName-l">Final report name</label><input type="text" id="pfName" maxlength="120" autocomplete="off"></div>
+        <div><label for="pfFor" id="pfFor-l">Prepared for (optional)</label><input type="text" id="pfFor" maxlength="120" autocomplete="off"></div>
+        <div><label for="pfBy" id="pfBy-l">Prepared by (optional)</label><input type="text" id="pfBy" maxlength="120" autocomplete="off"></div>
+      </div>
+      <p class="pf-note" id="pf-note"></p>
+    </div>
+    <div class="actions"><button class="btn primary" id="run5" disabled>Execute</button><button class="btn ghost" id="reset5">Clear all</button><span class="gate-hint" id="gateHint5"></span></div>
+    <div class="log" id="log5"><div class="log-head"><span>Processing log</span><span id="log5-count"></span></div><div class="log-body" id="log5-body"></div></div>
+    <div id="f5-results"></div>
+  </div></section>
+
   <div class="brand-bar">
     <img id="fekra-foot" alt="Fekra Technologies">
     <div class="txt"><b>CaseLense AML</b> is developed by <b>Fekra Technologies</b> — Empowering the Transformation · شركة فكرة للتكنولوجيا<br>Intelligence for Suspicious Transaction Reporting.</div>
@@ -465,6 +548,53 @@ function columnLetter(i){var s="";i++;while(i>0){var m=(i-1)%26;s=String.fromCha
 function num(v){if(v===""||v===null||v===undefined)return 0;var n=Number(String(v).replace(/[^0-9.\-]/g,""));return isNaN(n)?0:n;}
 function safeSheetName(name,used){var n=String(name).replace(/[\\\/\?\*\[\]:]/g,"_").trim();if(n==="")n="Sheet";if(n.length>31)n=n.substring(0,31);var b=n,i=1;while(used[n.toLowerCase()]){var s="_"+i;n=b.substring(0,31-s.length)+s;i++;}used[n.toLowerCase()]=true;return n;}
 
+/* ---- integrity helpers: canonical JSON + SHA-256 (synchronous; no network, no Web Crypto dependency) ---- */
+function stableStringify(v){
+  if(v===null||typeof v!=="object")return v===undefined?"null":JSON.stringify(v);
+  if(Array.isArray(v))return "["+v.map(function(x){return stableStringify(x);}).join(",")+"]";
+  var ks=Object.keys(v).filter(function(k){return v[k]!==undefined&&typeof v[k]!=="function";}).sort();
+  return "{"+ks.map(function(k){return JSON.stringify(k)+":"+stableStringify(v[k]);}).join(",")+"}";
+}
+var SHA_K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function sha256Hex(str){
+  var bytes=new TextEncoder().encode(String(str));
+  var l=bytes.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n);
+  m.set(bytes);m[l]=0x80;
+  var dv=new DataView(m.buffer);dv.setUint32(n-8,Math.floor(l/0x20000000));dv.setUint32(n-4,(l<<3)>>>0);
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],W=new Array(64);
+  function ror(x,r){return (x>>>r)|(x<<(32-r));}
+  for(var off=0;off<n;off+=64){
+    for(var i=0;i<16;i++)W[i]=dv.getUint32(off+i*4);
+    for(i=16;i<64;i++){var x=W[i-15],y=W[i-2];W[i]=(W[i-16]+(ror(x,7)^ror(x,18)^(x>>>3))+W[i-7]+(ror(y,17)^ror(y,19)^(y>>>10)))|0;}
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(i=0;i<64;i++){
+      var t1=(h+(ror(e,6)^ror(e,11)^ror(e,25))+((e&f)^(~e&g))+SHA_K[i]+W[i])|0;
+      var t2=((ror(a,2)^ror(a,13)^ror(a,22))+((a&b)^(a&c)^(b&c)))|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(function(v){return ("0000000"+(v>>>0).toString(16)).slice(-8);}).join("");
+}
+/* seal an object: returns {json (safe to embed in a <script type="application/json"> block), digest} */
+function sealPayload(obj){
+  var digest="";
+  try{digest=sha256Hex(stableStringify(obj));}catch(e){digest="";}
+  var out={};Object.keys(obj).forEach(function(k){out[k]=obj[k];});
+  if(digest)out.seal={alg:"SHA-256",digest:digest};
+  return {json:JSON.stringify(out).replace(/</g,"\\u003c"),digest:digest};
+}
+/* verify a sealed object parsed from JSON: returns {ok, digest, body} */
+function verifySeal(obj){
+  var body={};Object.keys(obj).forEach(function(k){if(k!=="seal")body[k]=obj[k];});
+  var seal=obj.seal,dg="";
+  try{dg=sha256Hex(stableStringify(body));}catch(e){dg="";}
+  return {ok:!!(seal&&typeof seal.digest==="string"&&dg&&seal.digest===dg),digest:dg,claimed:seal&&seal.digest,body:body};
+}
+
 function makeLogger(logId,bodyId,countId){
   var log=document.getElementById(logId),body=document.getElementById(bodyId),count=document.getElementById(countId),c={ok:0,warn:0,err:0};
   return {
@@ -486,7 +616,7 @@ function wireZone(o){
 }
 
 /* ============ tabs ============ */
-document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active");});document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("active");});t.classList.add("active");document.getElementById("panel-"+t.dataset.tab).classList.add("active");});});
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active");});document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("active");});t.classList.add("active");document.getElementById("panel-"+t.dataset.tab).classList.add("active");if(t.dataset.tab==="analyze"&&F4_DIRTY&&MODEL){F4_DIRTY=false;renderResults(MODEL.thresh);}});});
 
 /* ===================================================================
    FUNCTION 1 — clean & split by customer (merged)
@@ -1027,12 +1157,17 @@ function applyStatic(){
   if(DECL.q2done)setStat("q2stat",true,t.savedOK);
   gateCheck();
 }
-document.querySelectorAll("#langToggle .lng").forEach(function(b){b.addEventListener("click",function(){
-  LANG=b.getAttribute("data-lang");
-  document.querySelectorAll("#langToggle .lng").forEach(function(x){x.classList.toggle("active",x===b);});
+/* one language setting shared by Steps 03 and 04; Step 03 results re-render when its tab is next shown */
+var F4_DIRTY=false;
+function setLang(l){
+  if(l!=="en"&&l!=="ar")return;
+  LANG=l;
+  document.querySelectorAll(".lang-toggle .lng").forEach(function(x){x.classList.toggle("active",x.getAttribute("data-lang")===l);});
   applyStatic();
-  if(MODEL)renderResults(MODEL.thresh);
-});});
+  if(MODEL){if(document.getElementById("panel-analyze").classList.contains("active"))renderResults(MODEL.thresh);else F4_DIRTY=true;}
+  if(document.getElementById("f5-card"))pfApplyStatic();
+}
+document.querySelectorAll(".lang-toggle .lng").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));});});
 applyStatic();
 
 /* ---- parse + analyze ---- */
@@ -2191,6 +2326,33 @@ function buildReportCore(origLang){
   if(relTx.length)recs.push(["Assess related-party flows","Confirm that flows with the declared related parties (Section 3.3) are consistent with the declared relationships."]);
   recs.push(["Record the decision","Record the rationale for the decision reached, whether or not an STR is filed, and retain records in line with statutory retention requirements."]);
 
+  /* ---------- machine-readable, integrity-sealed copy of the key results (validated and read by Step 04) ---------- */
+  var isoD=function(d){return d?d.getFullYear()+"-"+rptPad(d.getMonth()+1)+"-"+rptPad(d.getDate()):null;};
+  var r2=function(v){return Math.round((Number(v)||0)*100)/100;};
+  var payload={schema:"caselense.full-analysis",version:1,generator:"CaseLense AML",
+    ref:ref,generated:now.toISOString(),generatedText:genTxt,
+    customer:{name:C.name||"",no:C.no||"",id:C.id||"",check:C.status||"nocol",found:(C.found||[]).slice(0,10).map(String)},
+    source:{file:M.file||"",sheet:M.sheet||"",records:txns.length,dated:dated.length,timestamped:tsN},
+    period:{start:isoD(pStart),end:isoD(pEnd),days:spanDays,text:periodTxt},
+    currency:CURR,threshold:thresh,
+    totals:{credits:r2(totalCr),debits:r2(totalDr),turnover:r2(totalCr+totalDr),net:r2(totalCr-totalDr),creditN:credits.length,debitN:debits.length,retentionPct:r2(stats.retentionPct)},
+    rating:narr.level,topConfidence:typos.length?typos[0].conf:0,
+    typologies:typos.map(function(ty){return {name:ty.en.n,conf:ty.conf,why:ty.en.why,evidence:ty.en.ev,regulatory:ty.en.reg,str:ty.en.str};}),
+    flags:flags.map(function(f){return {sev:f.sev,title:f.en.t,reason:f.en.r,detail:f.en.d};}),
+    narrative:{exec:narr.exec,observations:narr.obs.slice(),risk:narr.risk},
+    findings:{chequeReturns:{n:returns.length,amount:r2(tot(returns))},
+      thirdPartyCash:{assessed:idx.ref3!==-1,n:tp.length,amount:r2(tot(tp)),cashN:cashAll.length,cashAmount:r2(tot(cashAll))},
+      relatedParties:{declared:ents.length,matchedN:relTx.length,matchedAmount:r2(relTx.reduce(function(s,m){return s+m.t.amount;},0))}},
+    indicators:{nearThresholdN:stats.nearN,structuringWindows:stats.structWindows,passThroughDays:stats.passDays,cashCreditPct:r2(stats.cashCrPct),
+      inCounterparties:stats.inCps,outCounterparties:stats.outCps,cashToRemittancePairs:stats.c2r,remittanceToCashPairs:stats.r2c,
+      offHoursPct:hasTs?r2(pct(offN,tsN)):null,weekendPct:timedN?r2(pct(wkN,timedN)):null},
+    declarations:{relationships:DECL.q1.ans||"",related:DECL.q1.rows.map(function(r){return {name:r.name,id:r.id,type:r.type};}),
+      corporates:DECL.q2.ans||"",associated:DECL.q2.rows.map(function(r){return {name:r.name,id:r.id||"",type:r.type};})},
+    counterparties:net.order.slice(0,80).map(function(k){var n=net.nodes[k];return {name:n.name,inA:r2(n.inA),inN:n.inN,outA:r2(n.outA),outN:n.outN};}),
+    network:{statements:stmts.slice(),movements:net.edgeCount,counterparties:net.order.length},
+    recommendations:recs.map(function(r){return {title:r[0],text:r[1]};})};
+  var sealed=sealPayload(payload);
+
   /* ================= document ================= */
   var P=[];
   /* cover */
@@ -2233,6 +2395,7 @@ function buildReportCore(origLang){
       ["Currency · structuring threshold",E(CURR)+" · "+fm(thresh)],
       ["Statements in network scope",E(stmts.join(" · "))],
       ["Prepared with","CaseLense AML (browser-based; processed locally)"],
+      ["Data fingerprint (SHA-256)",sealed.digest?'<span class="mono">'+E(sealed.digest)+'</span>':"—"],
       ["Classification","Strictly confidential — restricted to Financial Crime Compliance"]
     ])
     +'</section>');
@@ -2539,11 +2702,14 @@ function buildReportCore(origLang){
     +'.typo{border:1px solid var(--line);border-left:5px solid;padding:9px 12px;margin:0 0 10px;break-inside:avoid}'
     +'.typo .th{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--navy);font-size:10pt;margin-bottom:4px}'
     +'.ok{color:#2E7D5B;font-weight:700}.no{color:#B23A35;font-weight:700}'
+    +'.mono{font-family:Consolas,"Courier New",monospace;font-size:8pt;word-break:break-all;color:var(--ink2)}'
     +'@media print{body{background:#fff}.toolbar{display:none}.doc{max-width:none;margin:0}'
     +'.page{box-shadow:none;margin:0;padding:0;break-before:page}.page:first-child{break-before:auto}'
     +'.cover{min-height:0;height:296mm}}';
   var html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-    +'<meta name="generator" content="CaseLense AML"><title>'+E(fileBase)+'</title><style>'+css+'</style></head><body>'
+    +'<meta name="generator" content="CaseLense AML"><meta name="caselense-report" content="full-analysis"><meta name="caselense-schema" content="1">'
+    +'<title>'+E(fileBase)+'</title><style>'+css+'</style>'
+    +'<script type="application/json" id="caselense-report-data">'+sealed.json+'<\/script></head><body>'
     +'<div class="toolbar"><span><b>CaseLense AML</b> · Transaction Analysis Report · '+E(ref)+'</span><span><span class="tip">Choose “Save as PDF” as the destination</span><button type="button" onclick="window.print()">Print / Save as PDF</button></span></div>'
     +'<main class="doc">'+P.join("")+'</main></body></html>';
   return {html:html,file:fileBase,ref:ref};
@@ -2577,6 +2743,1312 @@ function reportBarHTML(){
   return '<div class="rpt-bar"><div><h4>'+t.rptH+'</h4><p>'+t.rptSub+(t.rptLangNote?' '+t.rptLangNote:'')+'</p></div>'
     +'<div class="acts"><button type="button" class="btn primary" data-rpt="export">'+t.rptExport+'</button><button type="button" class="btn ghost" data-rpt="print">'+t.rptPrint+'</button><span class="rpt-msg"></span></div></div>';
 }
+
+/* ===================================================================
+   FUNCTION 5 — portfolio summary & case ranking (Step 04)
+   Validates several exported full analysis reports, consolidates the
+   valid cases, ranks them from the highest to the lowest risk and
+   exports a consulting-style portfolio report (English).
+   Reports are read into memory and parsed as inert documents: no
+   scripts run, nothing is fetched and nothing leaves this device.
+=================================================================== */
+var PF_MAX_FILES=50,PF_MAX_BYTES=40*1024*1024,PF_STALE_DAYS=180;
+var PF_FILES=[],PF_LAST=null,PF_REPORT=null,PF_BUSY=false;
+var PF_ORDER={high:0,medium:1,low:2};
+var PF_BAND={high:{floor:67,width:33},medium:{floor:34,width:32},low:{floor:0,width:33}};
+var PF_COL={high:"#B23A35",medium:"#B7791F",low:"#2E7D5B"};
+var PF_W={A:0.40,B:0.25,C:0.20,D:0.15};
+var PF_AGG={geo:0.30,tpc:0.25,link:0.20,corr:0.15,chq:0.10};
+var MONTHS_FULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+/* typology catalogue (names as produced by the typology engine) */
+var PF_TYPO={
+  "Potential Structuring":{ar:"تجزئة محتملة (Structuring)",short:"Structuring",
+    regEn:"Structuring to evade reporting thresholds defeats threshold-based monitoring and is a recognised indicator under FATF guidance and QCB AML/CFT requirements.",
+    regAr:"التجزئة لتفادي حدود الإبلاغ تُبطل المراقبة القائمة على الحدود وتُعد مؤشراً معتمداً وفق إرشادات فاتف ومتطلبات مصرف قطر المركزي."},
+  "Rapid Movement of Funds":{ar:"الحركة السريعة للأموال",short:"Rapid movement",
+    regEn:"Rapid in-and-out movement obscures audit trails and is a core layering indicator within the FATF 40 Recommendations.",
+    regAr:"الحركة السريعة دخولاً وخروجاً تطمس مسار التدقيق وتُعد مؤشر تمويه جوهرياً ضمن توصيات فاتف الأربعين."},
+  "Pass-through / Conduit Account":{ar:"حساب عبور / قناة تمرير",short:"Pass-through",
+    regEn:"Accounts cycling value with negligible retention are characteristic of conduit arrangements used to disguise the source and destination of funds.",
+    regAr:"الحسابات التي تدوّر القيمة باحتفاظ شبه معدوم سمة ترتيبات التمرير المستخدمة لإخفاء مصدر الأموال ووجهتها."},
+  "Possible Mule Activity":{ar:"نشاط محتمل لحساب بغل مالي",short:"Mule activity",
+    regEn:"Collection-and-extraction patterns are consistent with money-mule networks highlighted in FIU and FATF advisories.",
+    regAr:"أنماط التجميع والاستخلاص تتسق مع شبكات البغال المالية المشار إليها في تنبيهات وحدات المعلومات المالية وفاتف."},
+  "Layering through Third Parties":{ar:"التمويه عبر أطراف ثالثة",short:"Third-party layering",
+    regEn:"Interposing third parties distances the beneficial owner from the funds trail — a classic layering technique.",
+    regAr:"إقحام أطراف ثالثة يُبعد المستفيد الحقيقي عن مسار الأموال — أسلوب تمويه كلاسيكي."},
+  "Cash-Intensive Placement":{ar:"إيداع نقدي مكثف (مرحلة الإيداع)",short:"Cash placement",
+    regEn:"Large-scale cash entry into the banking system is the placement stage of money laundering and attracts enhanced scrutiny under QCB AML/CFT rules.",
+    regAr:"الدخول النقدي واسع النطاق إلى النظام المصرفي هو مرحلة الإيداع في غسل الأموال ويستوجب تدقيقاً معززاً وفق قواعد مصرف قطر المركزي."}
+};
+/* portfolio-level risks that are not typologies */
+var PF_RISK={
+  link:{en:"Connected activity across cases",ar:"نشاط مترابط بين الحالات",
+    whyEn:"Counterparties shared between cases, or customers transacting directly with one another, can indicate a coordinated network — for example a mule or layering network — whose risk is understated when each case is reviewed in isolation.",
+    whyAr:"تشارُك الأطراف بين الحالات أو تعامل العملاء مباشرةً مع بعضهم قد يدل على شبكة منسّقة — مثل شبكة بغال مالية أو تمويه — تُقلَّل مخاطرها عند مراجعة كل حالة بمعزل عن غيرها."},
+  geo:{en:"High-risk / sanctioned geography exposure",ar:"التعرض لدول عالية المخاطر أو خاضعة لعقوبات",
+    whyEn:"References to high-risk or sanctioned jurisdictions raise potential sanctions and terrorist-financing exposure and must be confirmed through live sanctions screening before any further processing.",
+    whyAr:"الإشارات إلى دول عالية المخاطر أو خاضعة لعقوبات تثير تعرضاً محتملاً للعقوبات وتمويل الإرهاب ويجب تأكيدها عبر الفحص الآني لقوائم العقوبات قبل أي معالجة لاحقة."},
+  tpc:{en:"Third-party cash placement",ar:"إيداع نقدي من أطراف ثالثة",
+    whyEn:"Cash deposited by persons other than the account holder distances the source of funds from the customer and is a recognised placement and mule-network indicator.",
+    whyAr:"النقد المودَع من أشخاص غير صاحب الحساب يُبعد مصدر الأموال عن العميل ويُعد مؤشراً معروفاً على مرحلة الإيداع وشبكات البغال المالية."},
+  chq:{en:"Returned cheques",ar:"الشيكات المرتجعة",
+    whyEn:"Returned cheques may indicate cheque kiting, fraud or financial distress, and can accompany layering activity.",
+    whyAr:"قد تشير الشيكات المرتجعة إلى تدوير الشيكات أو الاحتيال أو تعثر مالي، وقد تصاحب نشاط التمويه."}
+};
+
+var T5={
+en:{
+ badge:"STEP 04",title:"Portfolio Summary & Case Ranking",
+ lead:"Upload the full analysis reports exported from Step 03 for the cases you want to consolidate, name the final report and press Execute. CaseLense validates every report — origin, structure, integrity seal, internal consistency and duplicates — then consolidates the validated cases into a consulting-grade portfolio report: an executive summary, the most significant risks across the portfolio and a priority ranking from the highest-risk case (No. 1) to the lowest.",
+ glyph:"↑ Full analysis reports",dropTitle:"Drop CaseLense report files here, or click to choose",dropMore:"Drop more reports here, or click to add",
+ hint:"HTML reports saved with “Export report” in Step 03 — select several at once. PDF printouts cannot be validated.",
+ metaH:"Final report details",nameL:"Final report name",forL:"Prepared for (optional)",forPh:"e.g. Money Laundering Reporting Officer",
+ byL:"Prepared by (optional)",byPh:"e.g. Financial Crime Investigations",
+ nameNote:"The name is printed on the report cover and used for the file name. Leave it blank to use the default shown.",
+ queueH:"Reports queued",queued:function(n){return n+" file"+(n===1?"":"s");},pending:"Awaiting validation",remove:"Remove",
+ run:"Execute",running:"Validating…",clear:"Clear all",
+ gateMin:"Add at least two full analysis reports to enable Execute.",
+ gateReady:function(n){return n+" reports ready — press Execute to validate and consolidate them.";},
+ maxFiles:function(n){return "A maximum of "+n+" reports can be consolidated at once — the extra files were not added.";},
+ dupFile:function(f){return "“"+f+"” is already in the queue — skipped.";},
+ logStart:function(n){return "Validating "+n+" report(s)…";},
+ logValid:function(f,ref){return f+" — validated ("+ref+").";},
+ logWarn:function(f,ref,n){return f+" — validated with "+n+" observation(s) ("+ref+").";},
+ logFail:function(f,why){return f+" — excluded: "+why;},
+ logRank:function(n){return "Consolidating and ranking "+n+" cases…";},
+ logDone:function(f){return "Final report generated — downloaded "+f+".";},
+ errFew:"Fewer than two reports passed validation. A portfolio ranking needs at least two valid cases — review the validation results below.",
+ errBuild:"The final report could not be generated: ",
+ sumH:"Validation results",recv:"Reports received",incl:"Included in ranking",excl:"Excluded",obsN:"With observations",
+ thNo:"#",thFile:"File",thRef:"Report reference",thCust:"Customer",thOutcome:"Outcome",thNotes:"Validation notes",
+ stValid:"Validated",stWarn:"Validated · observations",stFail:"Excluded",noNotes:"All checks passed",
+ rankH:"Priority ranking — highest risk first",thRank:"Rank",thCase:"Case",thRating:"Rating",thScore:"Risk score",thTypo:"Primary typology",
+ thFlags:"Red flags H / M / L",thTurn:"Turnover",thPrio:"Priority",
+ risksH:"Most significant risks",affected:"Cases affected",linked:"Linked",
+ prio:{high:"P1 · Escalate to MLRO",medium:"P2 · Enhanced review",low:"P3 · Document & monitor"},
+ rating:{high:"HIGH",medium:"MEDIUM",low:"LOW"},noTypo:"None above threshold",
+ rptH:"Final portfolio report",
+ rptSub:"Consulting-style consolidated report: cover, executive summary, validation results and methodology, priority ranking, most significant risks, cross-case linkages, case profiles, recommended actions and sign-off.",
+ rptDownload:"Download report",rptPrint:"Print / Save as PDF",rptDone:"Report downloaded ✓",rptLangNote:"",
+ rptPopup:"Pop-up blocked — the report was downloaded instead. Open it and use Print / Save as PDF.",
+ rptFile:function(f){return "File: "+f;}
+},
+ar:{
+ badge:"الخطوة 04",title:"ملخص المحفظة وترتيب الحالات",
+ lead:"ارفع تقارير التحليل الشامل المُصدَّرة من الخطوة 03 للحالات المراد دمجها، وسمِّ التقرير النهائي ثم اضغط «تنفيذ». يتحقق CaseLense من كل تقرير — المصدر والبنية وختم السلامة والاتساق الداخلي والتكرار — ثم يدمج الحالات المعتمدة في تقرير محفظة احترافي يتضمن ملخصاً تنفيذياً وأبرز المخاطر على مستوى المحفظة وترتيباً للأولويات من الحالة الأعلى خطورة (رقم 1) إلى الأدنى.",
+ glyph:"↑ تقارير التحليل الشامل",dropTitle:"أسقط ملفات تقارير CaseLense هنا أو انقر للاختيار",dropMore:"أسقط تقارير إضافية هنا أو انقر للإضافة",
+ hint:"تقارير HTML المحفوظة عبر «تصدير التقرير» في الخطوة 03 — يمكن اختيار عدة ملفات معاً. لا يمكن التحقق من نسخ PDF المطبوعة.",
+ metaH:"بيانات التقرير النهائي",nameL:"اسم التقرير النهائي",forL:"مُعدّ لـ (اختياري)",forPh:"مثال: مسؤول الإبلاغ عن غسل الأموال",
+ byL:"إعداد (اختياري)",byPh:"مثال: وحدة تحقيقات الجرائم المالية",
+ nameNote:"يُطبع الاسم على غلاف التقرير ويُستخدم اسماً للملف. اتركه فارغاً لاستخدام الاسم الافتراضي الظاهر.",
+ queueH:"التقارير في قائمة الانتظار",queued:function(n){return n+" ملف";},pending:"بانتظار التحقق",remove:"إزالة",
+ run:"تنفيذ",running:"جارٍ التحقق…",clear:"مسح الكل",
+ gateMin:"أضف تقريرين على الأقل من تقارير التحليل الشامل لتفعيل «تنفيذ».",
+ gateReady:function(n){return n+" تقارير جاهزة — اضغط «تنفيذ» للتحقق منها ودمجها.";},
+ maxFiles:function(n){return "يمكن دمج "+n+" تقريراً كحد أقصى في المرة الواحدة — لم تُضف الملفات الزائدة.";},
+ dupFile:function(f){return "«"+f+"» موجود مسبقاً في القائمة — تم تخطيه.";},
+ logStart:function(n){return "جارٍ التحقق من "+n+" تقرير/تقارير…";},
+ logValid:function(f,ref){return f+" — تم التحقق ("+ref+").";},
+ logWarn:function(f,ref,n){return f+" — تم التحقق مع "+n+" ملاحظة ("+ref+").";},
+ logFail:function(f,why){return f+" — مستبعد: "+why;},
+ logRank:function(n){return "جارٍ دمج وترتيب "+n+" حالات…";},
+ logDone:function(f){return "تم إنشاء التقرير النهائي — تم تنزيل "+f+".";},
+ errFew:"اجتاز أقل من تقريرين عملية التحقق. يتطلب ترتيب المحفظة حالتين صالحتين على الأقل — راجع نتائج التحقق أدناه.",
+ errBuild:"تعذّر إنشاء التقرير النهائي: ",
+ sumH:"نتائج التحقق",recv:"التقارير المستلمة",incl:"المُدرجة في الترتيب",excl:"المستبعدة",obsN:"مع ملاحظات",
+ thNo:"#",thFile:"الملف",thRef:"مرجع التقرير",thCust:"العميل",thOutcome:"النتيجة",thNotes:"ملاحظات التحقق",
+ stValid:"تم التحقق",stWarn:"تم التحقق · ملاحظات",stFail:"مستبعد",noNotes:"اجتاز جميع الفحوص",
+ rankH:"ترتيب الأولويات — الأعلى خطورة أولاً",thRank:"الترتيب",thCase:"الحالة",thRating:"التصنيف",thScore:"درجة المخاطر",thTypo:"النمط الرئيسي",
+ thFlags:"المؤشرات مرتفع / متوسط / منخفض",thTurn:"إجمالي الحركة",thPrio:"الأولوية",
+ risksH:"أبرز المخاطر",affected:"الحالات المتأثرة",linked:"مرتبطة",
+ prio:{high:"أولوية 1 · إحالة إلى مسؤول الإبلاغ",medium:"أولوية 2 · مراجعة معززة",low:"أولوية 3 · توثيق ومتابعة"},
+ rating:{high:"مرتفع",medium:"متوسط",low:"منخفض"},noTypo:"لا يوجد نمط فوق الحد",
+ rptH:"التقرير النهائي للمحفظة",
+ rptSub:"تقرير موحّد بأسلوب استشاري: الغلاف، الملخص التنفيذي، نتائج التحقق والمنهجية، ترتيب الأولويات، أبرز المخاطر، الروابط بين الحالات، ملفات الحالات، الإجراءات الموصى بها والاعتماد.",
+ rptDownload:"تنزيل التقرير",rptPrint:"طباعة / حفظ PDF",rptDone:"تم تنزيل التقرير ✓",rptLangNote:"يُنشأ التقرير باللغة الإنجليزية.",
+ rptPopup:"تم حظر النافذة المنبثقة — تم تنزيل التقرير بدلاً من ذلك. افتحه واستخدم طباعة / حفظ PDF.",
+ rptFile:function(f){return "الملف: "+f;}
+}};
+
+/* validation check wording — the report is always English; the dashboard follows the language toggle */
+var PF_CHK={
+en:{
+ fmt_ok:"HTML document",fmt_pdf:"PDF printout — only the HTML report exported from Step 03 can be validated",fmt_xlsx:"Spreadsheet or archive file — not a report",
+ fmt_bin:"Not a readable HTML document",fmt_big:"File exceeds the 40 MB limit",fmt_read:"File could not be read",
+ prov_ok:"Generated by CaseLense AML",prov_no:"Not generated by CaseLense AML",
+ type_ok:"Full analysis report",type_pf:"Portfolio summary report — not a case report",type_no:"Not a CaseLense full analysis report",
+ struct_ok:"Required sections present",struct_miss:function(p){return "Required sections missing: "+p.list;},
+ seal_ok:function(p){return "Integrity seal verified (SHA-256 "+p.d+"…)";},
+ seal_bad:"Integrity seal broken — the embedded data was altered after export",seal_json:"Embedded report data is unreadable",
+ seal_none:"No integrity seal — report exported before sealing was introduced; content read from the document",
+ xchk_ok:"Visible content matches the sealed data",
+ xchk_bad:function(p){return "Visible content differs from the sealed data ("+p.list+") — the document appears to have been edited";},
+ key_ok:"Reference, customer, rating and review period read",key_norating:"Overall risk rating could not be read",
+ key_partial:function(p){return "Some details could not be read: "+p.list;},
+ cons_ok:"Internally consistent",
+ cons_rating:function(p){return "Rating "+p.r+" is inconsistent with the highest typology confidence ("+p.c+"%)";},
+ cons_turn:"Turnover does not equal total credits plus total debits",
+ cons_count:function(p){return "Stated "+p.what+" count differs from the items listed";},
+ cust_match:"Customer number verified against the statement",
+ cust_partial:"Customer number found, but the statement holds several customer numbers",
+ cust_mismatch:"Declared customer number did not match the statement",
+ cust_nocol:"Customer number not verified against the statement (no Customer No column)",
+ cust_unknown:"Customer number verification not recorded",
+ cur_ok:"Currency consistent with the portfolio",
+ cur_mix:function(p){return "Currency "+p.c+" differs from the portfolio's main currency ("+p.m+") — values are not aggregated across currencies";},
+ age_ok:"Generated within the last "+PF_STALE_DAYS+" days",
+ age_old:function(p){return "Generated "+p.d+" days before this review — may not reflect current activity";},
+ age_unknown:"Generation date could not be read",
+ uniq_ok:"Unique case in this portfolio",
+ uniq_dup:function(p){return "Duplicate of "+p.f+" (same report reference)";},
+ uniq_sup:function(p){return "Superseded by a more recent report for the same customer ("+p.r+")";}
+},
+ar:{
+ fmt_ok:"مستند HTML",fmt_pdf:"نسخة PDF مطبوعة — يمكن التحقق فقط من تقرير HTML المُصدَّر من الخطوة 03",fmt_xlsx:"ملف جدول بيانات أو أرشيف — ليس تقريراً",
+ fmt_bin:"ليس مستند HTML قابلاً للقراءة",fmt_big:"يتجاوز الملف الحد الأقصى البالغ 40 ميغابايت",fmt_read:"تعذّرت قراءة الملف",
+ prov_ok:"أُنشئ بواسطة CaseLense AML",prov_no:"لم يُنشأ بواسطة CaseLense AML",
+ type_ok:"تقرير تحليل شامل",type_pf:"تقرير ملخص محفظة — وليس تقرير حالة",type_no:"ليس تقرير تحليل شامل من CaseLense",
+ struct_ok:"الأقسام المطلوبة موجودة",struct_miss:function(p){return "أقسام مطلوبة مفقودة: "+p.list;},
+ seal_ok:function(p){return "تم التحقق من ختم السلامة (SHA-256 "+p.d+"…)";},
+ seal_bad:"ختم السلامة غير صالح — عُدِّلت البيانات المضمّنة بعد التصدير",seal_json:"البيانات المضمّنة في التقرير غير قابلة للقراءة",
+ seal_none:"لا يوجد ختم سلامة — صُدِّر التقرير قبل اعتماد الختم؛ قُرئ المحتوى من المستند",
+ xchk_ok:"المحتوى الظاهر مطابق للبيانات المختومة",
+ xchk_bad:function(p){return "المحتوى الظاهر يختلف عن البيانات المختومة ("+p.list+") — يبدو أن المستند عُدِّل";},
+ key_ok:"تمت قراءة المرجع والعميل والتصنيف وفترة المراجعة",key_norating:"تعذّرت قراءة تصنيف المخاطر العام",
+ key_partial:function(p){return "تعذّرت قراءة بعض البيانات: "+p.list;},
+ cons_ok:"متسق داخلياً",
+ cons_rating:function(p){return "التصنيف "+p.r+" لا يتسق مع أعلى درجة ثقة للأنماط ("+p.c+"%)";},
+ cons_turn:"إجمالي الحركة لا يساوي مجموع الدائن والمدين",
+ cons_count:function(p){return "العدد المذكور لـ "+p.what+" يختلف عن البنود المدرجة";},
+ cust_match:"تم التحقق من رقم العميل مقابل الكشف",
+ cust_partial:"رقم العميل موجود، لكن الكشف يحتوي على عدة أرقام عملاء",
+ cust_mismatch:"رقم العميل المُصرَّح به لم يطابق الكشف",
+ cust_nocol:"لم يتم التحقق من رقم العميل مقابل الكشف (لا يوجد عمود رقم العميل)",
+ cust_unknown:"لم تُسجَّل نتيجة التحقق من رقم العميل",
+ cur_ok:"العملة متسقة مع المحفظة",
+ cur_mix:function(p){return "العملة "+p.c+" تختلف عن العملة الرئيسية للمحفظة ("+p.m+") — لا تُجمع القيم عبر العملات";},
+ age_ok:"أُنشئ خلال آخر "+PF_STALE_DAYS+" يوماً",
+ age_old:function(p){return "أُنشئ قبل "+p.d+" يوماً من هذه المراجعة — قد لا يعكس النشاط الحالي";},
+ age_unknown:"تعذّرت قراءة تاريخ الإنشاء",
+ uniq_ok:"حالة فريدة في هذه المحفظة",
+ uniq_dup:function(p){return "نسخة مكررة من "+p.f+" (المرجع نفسه)";},
+ uniq_sup:function(p){return "حلّ محله تقرير أحدث للعميل نفسه ("+p.r+")";}
+}};
+var PF_EDITED={en:" — the document appears to have been edited after export; re-export it from Step 03",ar:" — يبدو أن المستند عُدِّل بعد التصدير؛ أعد تصديره من الخطوة 03"};
+function pfChkText(ck,lang){var l=lang||"en",d=PF_CHK[l],v=d[ck.k],p=ck.p||{};var s=typeof v==="function"?v(p):(v||ck.k);return p.ed?s+PF_EDITED[l]:s;}
+function pfTypoName(n,lang){var e=PF_TYPO[n];return (lang==="ar"&&e)?e.ar:n;}
+/* ---- reading ---- */
+function pfRead(file){
+  return new Promise(function(resolve){
+    var rd=new FileReader();
+    rd.onload=function(ev){resolve({file:file,buf:ev.target.result});};
+    rd.onerror=function(){resolve({file:file,err:true});};
+    try{rd.readAsArrayBuffer(file);}catch(e){resolve({file:file,err:true});}
+  });
+}
+/* ---- small parsing helpers (inputs are untrusted: text only, never HTML) ---- */
+function pfT(el){return el?String(el.textContent||"").replace(/\s+/g," ").trim():"";}
+function pfNum(s){var m=String(s==null?"":s).replace(/,/g,"").match(/-?\d+(?:\.\d+)?/);return m?parseFloat(m[0]):null;}
+function pfMoney(s){
+  var str=String(s||"").trim(),m=str.match(/^([A-Za-z]{2,5})\s+(-?[\d,]+(?:\.\d+)?)/);
+  if(m)return {cur:m[1].toUpperCase(),v:parseFloat(m[2].replace(/,/g,""))};
+  return {cur:"",v:pfNum(str)};
+}
+function pfDateTxt(s){
+  var m=String(s||"").match(/(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\s+(\d{4})(?:,?\s+(\d{1,2}):(\d{2}))?/);if(!m)return null;
+  var mi=MONTHS.findIndex(function(x){return x.toLowerCase()===m[2].toLowerCase();});if(mi<0)return null;
+  return new Date(+m[3],mi,+m[1],m[4]?+m[4]:0,m[5]?+m[5]:0);
+}
+function pfIsoDate(s){var m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function pfStr(v,max){return v==null?"":String(v).slice(0,max||600);}
+function pfNumOr(v,d){var n=Number(v);return isFinite(n)?n:d;}
+function pfKV(scope){
+  var o={};if(!scope)return o;
+  scope.querySelectorAll("table.kv tr").forEach(function(tr){var th=tr.querySelector("th"),td=tr.querySelector("td");if(th&&td){var k=pfT(th);if(!(k in o))o[k]=pfT(td);}});
+  return o;
+}
+function pfSections(doc){
+  var m={};
+  doc.querySelectorAll("section.page").forEach(function(s){var n=s.querySelector("h1.sec-h .num");if(n){var k=pfT(n);if(!(k in m))m[k]=s;}});
+  return m;
+}
+/* the element that follows a heading whose text starts with `title`, matching `sel` */
+function pfAfterH(scope,title,sel){
+  if(!scope)return null;
+  var hs=scope.querySelectorAll("h2");
+  for(var i=0;i<hs.length;i++){
+    if(pfT(hs[i]).toLowerCase().indexOf(title.toLowerCase())!==0)continue;
+    for(var el=hs[i].nextElementSibling;el;el=el.nextElementSibling){if(el.tagName==="H2")break;if(el.matches(sel))return el;}
+    return null;
+  }
+  return null;
+}
+function pfSevCount(flags){var s={high:0,medium:0,low:0};flags.forEach(function(f){if(s[f.sev]!==undefined)s[f.sev]++;});return s;}
+function pfLevelFromConf(c){return c>=80?"high":(c>=55?"medium":"low");}
+
+/* ---- read a full analysis report from its visible document (works for every report version) ---- */
+function pfFromDom(doc,secs){
+  var cover=doc.querySelector("section.cover"),meta={};
+  if(cover)cover.querySelectorAll(".meta > div").forEach(function(d){var b=d.querySelector("b"),sp=d.querySelector("span");if(b&&sp)meta[pfT(b)]=pfT(sp);});
+  var ctrl=null;
+  doc.querySelectorAll("section.page").forEach(function(s){if(ctrl)return;var hs=s.querySelectorAll("h2.plain");for(var i=0;i<hs.length;i++){if(/^document control$/i.test(pfT(hs[i]))){ctrl=s;return;}}});
+  var kv=pfKV(ctrl);
+  var s1=secs["1"],s2=secs["2"],s3=secs["3"],s5=secs["5"],s6=secs["6"],s8=secs["8"],s9=secs["9"],s10=secs["10"],s11=secs["11"];
+  var c={};
+  c.ref=meta["Report reference"]||kv["Report reference"]||"";
+  c.genText=kv["Date generated"]||meta["Date of report"]||"";
+  c.gen=pfDateTxt(c.genText);
+  c.name=pfT(cover&&cover.querySelector(".sub"));if(c.name==="—")c.name="";
+  c.no=meta["Customer number"]||"";if(c.no==="—")c.no="";
+  c.id=meta["Customer ID / CR"]||kv["Customer ID / CR"]||"";if(c.id==="—")c.id="";
+  var per=meta["Review period"]||kv["Review period"]||"";
+  c.periodText=per.replace(/\s*\(\d+ days?\)\s*$/,"");
+  var pp=c.periodText.split(/\s+[–-]\s+/);
+  c.pStart=pfDateTxt(pp[0]);c.pEnd=pp.length>1?pfDateTxt(pp[1]):null;
+  c.days=c.pStart&&c.pEnd?Math.round((c.pEnd-c.pStart)/86400000)+1:null;
+  var ds=String(kv["Data source"]||"").split(" · sheet ");c.srcFile=ds[0]||"";c.srcSheet=ds[1]||"";
+  c.records=pfNum(kv["Records analysed"]);
+  var ct=String(kv["Currency · structuring threshold"]||"").split(" · ");
+  c.cur=(ct[0]||"").trim().toUpperCase();c.thresh=ct.length>1?pfMoney(ct[1]).v:null;
+  /* executive summary */
+  var facts={};
+  facts.rag=pfT(s1&&s1.querySelector(".rating .rag")).toUpperCase();
+  c.rating={HIGH:"high",MEDIUM:"medium",LOW:"low"}[facts.rag]||"";
+  var rt=pfT(s1&&s1.querySelector(".rating .rtext"));
+  var mt=rt.match(/(\d+)\s+typolog/i),mf=rt.match(/(\d+)\s+red flag/i);
+  facts.statedTypos=mt?+mt[1]:(/No typology reached/i.test(rt)?0:null);facts.statedFlags=mf?+mf[1]:null;
+  var kp={};if(s1)s1.querySelectorAll(".kpis .kpi").forEach(function(k){kp[pfT(k.querySelector(".k"))]={v:pfT(k.querySelector(".v")),s:pfT(k.querySelector(".s"))};});
+  if(kp["Transactions"]){if(c.records==null)c.records=pfNum(kp["Transactions"].v);var sm=kp["Transactions"].s.replace(/,/g,"").match(/(\d+)\s+credits?\s+·\s+(\d+)\s+debits?/);if(sm){c.crN=+sm[1];c.drN=+sm[2];}}
+  var mo=function(k){if(!kp[k])return null;var x=pfMoney(kp[k].v);if(!c.cur&&x.cur)c.cur=x.cur;return x.v;};
+  c.turn=mo("Total turnover");c.cr=mo("Total credits");c.dr=mo("Total debits");
+  c.ret=kp["Net retention"]?pfNum(kp["Net retention"].v):null;
+  c.net=(c.cr!=null&&c.dr!=null)?c.cr-c.dr:null;
+  var call=s1&&s1.querySelector(".callout");c.exec=call?pfT(call).replace(/^Key message\s*/i,""):"";
+  c.obs=[];var ob=pfAfterH(s1,"Key findings","ul");if(ob)ob.querySelectorAll("li").forEach(function(li){c.obs.push(pfT(li));});
+  /* scope: customer number check */
+  var chk=pfKV(s2)["Customer number check"]||"";
+  c.check=/^Verified/i.test(chk)?"match":(/^Found in the statement/i.test(chk)?"partial":(/^Not matched/i.test(chk)?"mismatch":(/^Not verified/i.test(chk)?"nocol":"")));
+  /* red flags */
+  c.flags=[];
+  if(s8)s8.querySelectorAll("table.flags tbody tr").forEach(function(tr){
+    var td=tr.querySelectorAll("td");if(td.length<3)return;
+    var chip=td[1].querySelector(".chip"),sev=chip?(chip.classList.contains("high")?"high":(chip.classList.contains("medium")?"medium":"low")):(pfT(td[1]).toLowerCase()||"low");
+    var reason="",detail="";td[2].querySelectorAll("div").forEach(function(d){if(d.classList.contains("det"))detail=pfT(d);else if(!reason)reason=pfT(d);});
+    c.flags.push({sev:sev,title:pfT(td[2].querySelector("b")),reason:reason,detail:detail});
+  });
+  var sk={};if(s8)s8.querySelectorAll(".kpis .kpi").forEach(function(k){sk[pfT(k.querySelector(".k")).toLowerCase()]=pfNum(pfT(k.querySelector(".v")));});
+  facts.sevKpi=(sk.high!=null||sk.medium!=null||sk.low!=null)?{high:sk.high||0,medium:sk.medium||0,low:sk.low||0}:null;
+  /* typologies */
+  c.typos=[];
+  if(s9)s9.querySelectorAll(".typo").forEach(function(d){
+    var bs=d.querySelectorAll(".th b");if(!bs.length)return;
+    var kv9=pfKV(d);
+    c.typos.push({name:pfT(bs[0]).replace(/^9\.\d+\s+/,""),conf:pfNum(pfT(bs[1]))||0,why:kv9["Why flagged"]||"",evidence:kv9["Evidence"]||"",regulatory:kv9["Regulatory concern"]||"",str:kv9["STR relevance"]||""});
+  });
+  c.typos.sort(function(a,b){return b.conf-a.conf;});
+  /* narrative */
+  var np=pfAfterH(s10,"Risk assessment","p");c.risk=np?pfT(np):"";
+  if(!c.exec){var ne=pfAfterH(s10,"Executive summary","p");c.exec=ne?pfT(ne):"";}
+  if(!c.obs.length){var no=pfAfterH(s10,"Key observations","ul");if(no)no.querySelectorAll("li").forEach(function(li){c.obs.push(pfT(li));});}
+  /* key findings: cheque returns and third-party cash deposits */
+  c.chq={n:0,amount:0};
+  var cp=pfAfterH(s5,"5.1","p:not(.nil)");
+  if(cp&&/returned cheque/i.test(pfT(cp))){var cb=cp.querySelectorAll("b");c.chq={n:pfNum(pfT(cb[0]))||0,amount:cb[1]?(pfMoney(pfT(cb[1])).v||0):0};}
+  c.tpc={assessed:!(s5&&/no Reference 3 column/i.test(pfT(s5))),n:0,amount:0,cashN:null,cashAmount:null};
+  if(s5)s5.querySelectorAll(".kpis .kpi").forEach(function(k){var kk=pfT(k.querySelector(".k")),v=pfT(k.querySelector(".v")),s=pfT(k.querySelector(".s"));
+    if(kk==="Third-party deposits"){c.tpc.n=pfNum(v)||0;c.tpc.cashN=pfNum(s);}
+    else if(kk==="Value"){c.tpc.amount=pfMoney(v).v||0;var sm2=s.match(/of\s+(.+?)\s+in cash/i);if(sm2)c.tpc.cashAmount=pfMoney(sm2[1]).v;}});
+  /* related parties (declared) */
+  c.related=[];var rtb=pfAfterH(s3,"3.3","table");
+  if(rtb)rtb.querySelectorAll("tbody tr").forEach(function(tr){var td=tr.querySelectorAll("td");if(td.length>=5)c.related.push({name:pfT(td[0]),id:pfT(td[1]),type:pfT(td[2]),matches:pfNum(pfT(td[3]))||0,amount:pfMoney(pfT(td[4])).v||0});});
+  /* counterparties: principal credit/debit parties and two-way parties */
+  var cps={},cpOrder=[];
+  function cpGet(n){var k=n.toLowerCase();if(!cps[k]){cps[k]={name:n,inA:0,inN:0,outA:0,outN:0};cpOrder.push(k);}return cps[k];}
+  [["6.1","in"],["6.2","out"]].forEach(function(x){var tb=pfAfterH(s6,x[0],"table");if(!tb)return;
+    tb.querySelectorAll("tbody tr").forEach(function(tr){var td=tr.querySelectorAll("td");if(td.length<4)return;var nm=pfT(td[1]);if(!nm)return;var e=cpGet(nm);
+      e[x[1]+"N"]=pfNum(pfT(td[2]))||0;e[x[1]+"A"]=pfMoney(pfT(td[3])).v||0;});});
+  var tw=pfAfterH(s6,"6.3","table");
+  if(tw)tw.querySelectorAll("tbody tr").forEach(function(tr){var td=tr.querySelectorAll("td");if(td.length<3)return;var nm=pfT(td[0]);if(!nm)return;var e=cpGet(nm);
+    var a=pfT(td[1]),b=pfT(td[2]);if(!e.inA){e.inA=pfMoney(a).v||0;var an=a.match(/\((\d+)\)\s*$/);e.inN=an?+an[1]:0;}if(!e.outA){e.outA=pfMoney(b).v||0;var bn=b.match(/\((\d+)\)\s*$/);e.outN=bn?+bn[1]:0;}});
+  c.cps=cpOrder.map(function(k){return cps[k];});
+  c.cpsPartial=true;
+  /* case-level recommendations */
+  c.recs=[];if(s11)s11.querySelectorAll("table.recs tr").forEach(function(tr){var b=tr.querySelector("b"),d=tr.querySelector("td div");if(b)c.recs.push({title:pfT(b),text:pfT(d)});});
+  facts.ref=c.ref;facts.no=c.no;facts.rating=c.rating;facts.nTypos=c.typos.length;facts.nFlags=c.flags.length;
+  return {c:c,facts:facts};
+}
+
+/* ---- read a sealed payload (reports exported by this version onwards) ---- */
+function pfFromPayload(o){
+  var c={},cu=o.customer||{},pe=o.period||{},to=o.totals||{},fi=o.findings||{},nv=o.narrative||{};
+  c.ref=pfStr(o.ref,80);c.genText=pfStr(o.generatedText,40);
+  var g=o.generated?new Date(o.generated):null;c.gen=g&&!isNaN(g.getTime())?g:pfDateTxt(c.genText);
+  c.name=pfStr(cu.name,160);c.no=pfStr(cu.no,40);c.id=pfStr(cu.id,60);
+  c.check=["match","partial","mismatch","nocol"].indexOf(cu.check)!==-1?cu.check:"";
+  c.periodText=pfStr(pe.text,60);c.pStart=pfIsoDate(pe.start);c.pEnd=pfIsoDate(pe.end);c.days=pfNumOr(pe.days,null);
+  c.srcFile=pfStr((o.source||{}).file,200);c.srcSheet=pfStr((o.source||{}).sheet,60);c.records=pfNumOr((o.source||{}).records,null);
+  c.cur=pfStr(o.currency,5).toUpperCase();c.thresh=pfNumOr(o.threshold,null);
+  c.cr=pfNumOr(to.credits,null);c.dr=pfNumOr(to.debits,null);c.turn=pfNumOr(to.turnover,null);c.net=pfNumOr(to.net,null);
+  c.crN=pfNumOr(to.creditN,null);c.drN=pfNumOr(to.debitN,null);c.ret=pfNumOr(to.retentionPct,null);
+  c.rating=["high","medium","low"].indexOf(o.rating)!==-1?o.rating:"";
+  c.typos=(Array.isArray(o.typologies)?o.typologies:[]).slice(0,20).map(function(t){t=t||{};return {name:pfStr(t.name,120),conf:pfNumOr(t.conf,0),why:pfStr(t.why),evidence:pfStr(t.evidence),regulatory:pfStr(t.regulatory),str:pfStr(t.str)};});
+  c.typos.sort(function(a,b){return b.conf-a.conf;});
+  c.flags=(Array.isArray(o.flags)?o.flags:[]).slice(0,60).map(function(f){f=f||{};return {sev:["high","medium","low"].indexOf(f.sev)!==-1?f.sev:"low",title:pfStr(f.title,200),reason:pfStr(f.reason),detail:pfStr(f.detail)};});
+  c.exec=pfStr(nv.exec,1500);c.obs=(Array.isArray(nv.observations)?nv.observations:[]).slice(0,20).map(function(x){return pfStr(x,400);});c.risk=pfStr(nv.risk,1500);
+  var cq=fi.chequeReturns||{},tp=fi.thirdPartyCash||{};
+  c.chq={n:pfNumOr(cq.n,0),amount:pfNumOr(cq.amount,0)};
+  c.tpc={assessed:tp.assessed!==false,n:pfNumOr(tp.n,0),amount:pfNumOr(tp.amount,0),cashN:pfNumOr(tp.cashN,null),cashAmount:pfNumOr(tp.cashAmount,null)};
+  var dc=o.declarations||{};
+  c.related=[].concat(Array.isArray(dc.related)?dc.related:[],Array.isArray(dc.associated)?dc.associated:[]).slice(0,40).map(function(r){r=r||{};return {name:pfStr(r.name,160),id:pfStr(r.id,60),type:pfStr(r.type,40)};});
+  c.cps=(Array.isArray(o.counterparties)?o.counterparties:[]).slice(0,120).map(function(p){p=p||{};return {name:pfStr(p.name,160),inA:pfNumOr(p.inA,0),inN:pfNumOr(p.inN,0),outA:pfNumOr(p.outA,0),outN:pfNumOr(p.outN,0)};});
+  c.cpsPartial=false;
+  c.recs=(Array.isArray(o.recommendations)?o.recommendations:[]).slice(0,20).map(function(r){r=r||{};return {title:pfStr(r.title,200),text:pfStr(r.text,800)};});
+  c.ind=o.indicators||{};
+  return c;
+}
+/* ---- per-file validation ---- */
+function pfValidateOne(it){
+  var R={file:it.file.name,size:it.file.size,checks:[],c:null};
+  function ck(k,s,p){R.checks.push({k:k,s:s,p:p||{}});}
+  if(it.err||!it.buf){ck("fmt_read","fail");return R;}
+  if(it.file.size>PF_MAX_BYTES){ck("fmt_big","fail");return R;}
+  var u8=new Uint8Array(it.buf);
+  if(u8.length>=4&&u8[0]===0x25&&u8[1]===0x50&&u8[2]===0x44&&u8[3]===0x46){ck("fmt_pdf","fail");return R;}
+  if(u8.length>=2&&u8[0]===0x50&&u8[1]===0x4B){ck("fmt_xlsx","fail");return R;}
+  var text="";
+  try{text=new TextDecoder("utf-8").decode(u8);}catch(e){ck("fmt_read","fail");return R;}
+  var head=text.slice(0,4096).toLowerCase();
+  if(head.indexOf("<html")===-1&&head.indexOf("<!doctype html")===-1){ck("fmt_bin","fail");return R;}
+  var doc=null;
+  try{doc=new DOMParser().parseFromString(text,"text/html");}catch(e){doc=null;}
+  if(!doc||!doc.body){ck("fmt_bin","fail");return R;}
+  ck("fmt_ok","pass");
+  var gen=doc.querySelector('meta[name="generator"]');
+  if(!gen||String(gen.getAttribute("content")||"").trim()!=="CaseLense AML"){ck("prov_no","fail");return R;}
+  ck("prov_ok","pass");
+  var kind=doc.querySelector('meta[name="caselense-report"]');kind=kind?String(kind.getAttribute("content")||""):"";
+  if(/portfolio/i.test(kind)){ck("type_pf","fail");return R;}
+  var cover=doc.querySelector("section.cover"),secs=pfSections(doc);
+  if(!cover||!/Transaction Analysis/i.test(pfT(cover.querySelector("h1")))||!secs["1"]){ck("type_no","fail");return R;}
+  ck("type_ok","pass");
+  var need=[["1","executive summary"],["8","red flag indicators"],["9","typology assessment"]].filter(function(x){return !secs[x[0]];});
+  if(need.length){ck("struct_miss","fail",{list:need.map(function(x){return x[1];}).join(", ")});return R;}
+  ck("struct_ok","pass");
+  var dom=pfFromDom(doc,secs),c;
+  R.cx=dom.c;      /* what the document shows — kept for the audit trail if the file is excluded */
+  var js=doc.getElementById("caselense-report-data");
+  if(js){
+    var obj=null;try{obj=JSON.parse(js.textContent||"");}catch(e){obj=null;}
+    if(!obj||typeof obj!=="object"||obj.schema!=="caselense.full-analysis"){ck("seal_json","fail");return R;}
+    var v=verifySeal(obj);
+    if(!v.ok){ck("seal_bad","fail");return R;}
+    ck("seal_ok","pass",{d:v.digest.slice(0,12)});
+    c=pfFromPayload(v.body);c.digest=v.digest;c.source="sealed";
+    var f=dom.facts,diff=[];
+    if(f.rating!==c.rating)diff.push("rating");
+    if(f.ref&&f.ref!==c.ref)diff.push("reference");
+    if(custNorm(f.no||"")!==custNorm(c.no||""))diff.push("customer number");
+    if(f.nTypos!==c.typos.length)diff.push("typologies");
+    if(f.nFlags!==c.flags.length)diff.push("red flags");
+    if(diff.length){ck("xchk_bad","fail",{list:diff.join(", ")});return R;}
+    ck("xchk_ok","pass");
+    /* fill presentation-only fields from the document when absent */
+    if(!c.exec)c.exec=dom.c.exec;if(!c.obs.length)c.obs=dom.c.obs;
+  }else{
+    c=dom.c;c.source="legacy";c.digest="";
+    ck("seal_none","warn");
+  }
+  /* key data */
+  if(!c.rating){ck("key_norating","fail");return R;}
+  var miss=[];
+  if(!c.ref)miss.push("report reference");
+  if(!c.no&&!c.name)miss.push("customer");
+  if(!c.pStart)miss.push("review period");
+  if(c.turn==null)miss.push("turnover");
+  if(miss.length)ck("key_partial","warn",{list:miss.join(", ")});else ck("key_ok","pass");
+  if(!c.ref)c.ref="FILE-"+fileSafe(it.file.name.replace(/\.html?$/i,""),40);
+  if(!c.cur)c.cur="";
+  c.top=c.typos.length?c.typos[0].conf:0;
+  /* internal consistency */
+  /* every CaseLense version that exports full reports produces internally consistent documents, so an
+     inconsistency in an unsealed report indicates manual editing: it is excluded. Sealed data is already
+     protected by the seal, so an inconsistency there is reported as an observation only. */
+  var issues=0,f2=dom.facts,lv=c.source==="sealed"?"warn":"fail",ed=c.source!=="sealed";
+  if(pfLevelFromConf(c.top)!==c.rating){ck("cons_rating",lv,{r:c.rating.toUpperCase(),c:c.top,ed:ed});issues++;}
+  if(c.cr!=null&&c.dr!=null&&c.turn!=null&&Math.abs(c.turn-(c.cr+c.dr))>2){ck("cons_turn",lv,{ed:ed});issues++;}
+  if(f2.statedTypos!=null&&f2.statedTypos!==c.typos.length){ck("cons_count",lv,{what:"typology",ed:ed});issues++;}
+  if(f2.statedFlags!=null&&f2.statedFlags!==c.flags.length){ck("cons_count",lv,{what:"red-flag",ed:ed});issues++;}
+  if(f2.sevKpi){var sc=pfSevCount(c.flags);if(sc.high!==f2.sevKpi.high||sc.medium!==f2.sevKpi.medium||sc.low!==f2.sevKpi.low){ck("cons_count",lv,{what:"severity",ed:ed});issues++;}}
+  if(!issues)ck("cons_ok","pass");
+  if(issues&&lv==="fail")return R;
+  /* customer verification recorded in the report */
+  var cm={match:["cust_match","pass"],partial:["cust_partial","warn"],mismatch:["cust_mismatch","warn"],nocol:["cust_nocol","warn"]}[c.check]||["cust_unknown","warn"];
+  ck(cm[0],cm[1]);
+  c.file=it.file.name;c.size=it.file.size;
+  R.c=c;
+  return R;
+}
+function pfHasFail(r){return r.checks.some(function(x){return x.s==="fail";});}
+function pfOutcome(r){return pfHasFail(r)?"fail":(r.checks.some(function(x){return x.s==="warn";})?"warn":"pass");}
+/* ---- portfolio-level checks: duplicates, supersession, currency, timeliness ---- */
+function pfPortfolioChecks(results,now){
+  var live=results.filter(function(r){return r.c&&!pfHasFail(r);});
+  var byRef={};
+  live.forEach(function(r){var k=String(r.c.ref).toUpperCase();if(byRef[k]){r.checks.push({k:"uniq_dup",s:"fail",p:{f:byRef[k].file}});r.dupe=true;}else byRef[k]=r;});
+  live=live.filter(function(r){return !r.dupe;});
+  var byCust={};
+  live.forEach(function(r){var k=custNorm(r.c.no||"");if(!k)return;(byCust[k]=byCust[k]||[]).push(r);});
+  Object.keys(byCust).forEach(function(k){
+    var g=byCust[k];if(g.length<2)return;
+    g.sort(function(a,b){var ta=a.c.gen?a.c.gen.getTime():0,tb=b.c.gen?b.c.gen.getTime():0;return (tb-ta)||(b.idx-a.idx);});
+    g.slice(1).forEach(function(r){r.checks.push({k:"uniq_sup",s:"fail",p:{r:g[0].c.ref}});r.sup=true;});
+  });
+  live=live.filter(function(r){return !r.sup;});
+  live.forEach(function(r){r.checks.push({k:"uniq_ok",s:"pass",p:{}});});
+  var freq={};live.forEach(function(r){var k=r.c.cur||"";freq[k]=(freq[k]||0)+1;});
+  var main=Object.keys(freq).sort(function(a,b){return (freq[b]-freq[a])||a.localeCompare(b);})[0]||"";
+  live.forEach(function(r){
+    if((r.c.cur||"")!==main)r.checks.push({k:"cur_mix",s:"warn",p:{c:r.c.cur||"—",m:main||"—"}});else r.checks.push({k:"cur_ok",s:"pass",p:{}});
+    if(!r.c.gen){r.checks.push({k:"age_unknown",s:"warn",p:{}});return;}
+    var d=Math.floor((now-r.c.gen)/86400000);
+    if(d>PF_STALE_DAYS)r.checks.push({k:"age_old",s:"warn",p:{d:d}});else r.checks.push({k:"age_ok",s:"pass",p:{}});
+  });
+  return main;
+}
+/* ---- consolidation: linkages, scoring, ranking, themes, risks, actions, key messages ---- */
+function pfNormKey(s){
+  var raw=String(s||"");
+  if(raw.indexOf("#")!==-1)return "";      /* masked card / account numbers */
+  raw=raw.replace(/\bW\.?\s?L\.?\s?L\.?\s*$/i," WLL").replace(/\bL\.?\s?L\.?\s?C\.?\s*$/i," LLC");
+  var v=raw.toUpperCase().replace(/[^\p{L}\p{N}]+/gu," ").replace(/\s+/g," ").trim();
+  var toks=v.split(" ");
+  var LEGAL={WLL:1,LLC:1,LTD:1,LIMITED:1,CO:1,COMPANY:1,EST:1,ESTABLISHMENT:1,QPSC:1,QSC:1,QFZ:1,INC:1,PLC:1,SPC:1,FZE:1,FZCO:1,LLP:1,SAOC:1,SAOG:1};
+  while(toks.length>1&&LEGAL[toks[toks.length-1]])toks.pop();
+  v=toks.join(" ");
+  if(v.length<3)return "";
+  if(/^\d+$/.test(v)&&v.length<6)return "";
+  return v;
+}
+function pfLinkages(cases){
+  var idx={},custKey={};
+  cases.forEach(function(c){[c.name,c.id].forEach(function(v){var k=pfNormKey(v);if(k&&!custKey[k])custKey[k]=c;});});
+  cases.forEach(function(c){
+    var own={},seen={};[c.name,c.id,c.no].forEach(function(v){var k=pfNormKey(v);if(k)own[k]=1;});
+    (c.cps||[]).forEach(function(p){
+      var k=pfNormKey(p.name);if(!k||own[k])return;
+      if(seen[k]){seen[k].inA+=p.inA||0;seen[k].inN+=p.inN||0;seen[k].outA+=p.outA||0;seen[k].outN+=p.outN||0;return;}
+      var e={c:c,name:p.name,inA:p.inA||0,inN:p.inN||0,outA:p.outA||0,outN:p.outN||0};seen[k]=e;(idx[k]=idx[k]||[]).push(e);
+    });
+  });
+  var shared=[],direct=[];
+  Object.keys(idx).forEach(function(k){
+    var list=idx[k],owner=custKey[k];
+    if(owner)list.forEach(function(e){if(e.c!==owner)direct.push({from:e.c,to:owner,name:e.name,inA:e.inA,inN:e.inN,outA:e.outA,outN:e.outN});});
+    var others=list.filter(function(e){return e.c!==owner;});
+    if(others.length>=2)shared.push({key:k,name:others[0].name,owner:owner||null,entries:others,total:others.reduce(function(s,e){return s+e.inA+e.outA;},0)});
+  });
+  shared.sort(function(a,b){return (b.entries.length-a.entries.length)||(b.total-a.total);});
+  direct.sort(function(a,b){return (b.inA+b.outA)-(a.inA+a.outA);});
+  function link(a,b){if(a===b)return;a.linked=b.linked=true;if(a.links.indexOf(b)===-1)a.links.push(b);if(b.links.indexOf(a)===-1)b.links.push(a);}
+  direct.forEach(function(d){link(d.from,d.to);});
+  shared.forEach(function(s){for(var i=0;i<s.entries.length;i++)for(var j=i+1;j<s.entries.length;j++)link(s.entries[i].c,s.entries[j].c);});
+  return {shared:shared,direct:direct,any:shared.length>0||direct.length>0,partial:cases.some(function(c){return c.cpsPartial;})};
+}
+function pfScore(cases){
+  var maxT={};cases.forEach(function(c){var k=c.cur||"";maxT[k]=Math.max(maxT[k]||0,c.turn||0);});
+  cases.forEach(function(c){
+    var A=Math.min(1,Math.max(0,(c.top||0)/97));
+    var B=1-Math.exp(-(c.pts||0)/12);
+    var mt=maxT[c.cur||""]||0,C=(mt>0&&c.turn>0)?Math.log(1+c.turn)/Math.log(1+mt):0;
+    var dd=[];
+    if(c.geo)dd.push(["geo",PF_AGG.geo]);if(c.tpc&&c.tpc.n>0)dd.push(["tpc",PF_AGG.tpc]);if(c.linked)dd.push(["link",PF_AGG.link]);
+    if(c.corr)dd.push(["corr",PF_AGG.corr]);if(c.chq&&c.chq.n>0)dd.push(["chq",PF_AGG.chq]);
+    var D=Math.min(1,dd.reduce(function(s,x){return s+x[1];},0));
+    var I=PF_W.A*A+PF_W.B*B+PF_W.C*C+PF_W.D*D,b=PF_BAND[c.rating]||PF_BAND.low,crs=b.floor+I*b.width;
+    c.score={A:A,B:B,C:C,D:D,I:I,crs:crs,crsR:Math.round(crs),agg:dd.map(function(x){return x[0];})};
+  });
+}
+function pfRankCmp(a,b){
+  return (b.score.crs-a.score.crs)||((b.top||0)-(a.top||0))||((b.pts||0)-(a.pts||0))||((b.turn||0)-(a.turn||0))||String(a.ref).localeCompare(String(b.ref));
+}
+function pfSumCur(list,field){var m={};list.forEach(function(c){var k=c.cur||"";m[k]=(m[k]||0)+(Number(c[field||"turn"])||0);});return m;}
+function pfThemes(cases){
+  var m={},order=[];
+  cases.forEach(function(c){c.typos.forEach(function(t){var k=t.name;if(!k)return;if(!m[k]){m[k]={name:k,cases:[],confs:[],reg:t.regulatory||"",str:t.str||""};order.push(k);}if(m[k].cases.indexOf(c)===-1){m[k].cases.push(c);m[k].confs.push(t.conf);}});});
+  var out=order.map(function(k){var x=m[k];x.n=x.cases.length;x.avg=x.confs.reduce(function(s,v){return s+v;},0)/x.n;x.max=Math.max.apply(null,x.confs);
+    x.sev=x.max>=80?"high":(x.max>=60?"medium":"low");x.best=Math.min.apply(null,x.cases.map(function(c){return c.rank;}));
+    if(!x.reg&&PF_TYPO[k])x.reg=PF_TYPO[k].regEn;return x;});
+  out.sort(function(a,b){return (b.n-a.n)||(b.avg-a.avg)||(a.best-b.best);});
+  return out;
+}
+function pfBest(list){return list.length?Math.min.apply(null,list.map(function(c){return c.rank;})):999;}
+function pfRisks(P){
+  var R=[],cs=P.cases,N=cs.length;
+  P.themes.forEach(function(th){R.push({key:"typo",name:th.name,title:th.name,sev:th.sev,cases:th.cases.slice().sort(function(a,b){return a.rank-b.rank;}),
+    evidence:"Identified in "+th.n+" of "+N+" case"+(N===1?"":"s")+"; average confidence "+Math.round(th.avg)+"%, highest "+th.max+"%.",why:th.reg});});
+  var lk=cs.filter(function(c){return c.linked;});
+  if(lk.length){var nl=P.links.shared.length+P.links.direct.length;
+    R.push({key:"link",title:PF_RISK.link.en,sev:lk.some(function(c){return c.rating==="high";})?"high":"medium",cases:lk,why:PF_RISK.link.whyEn,
+      evidence:nl+" connection"+(nl===1?"":"s")+" linking "+lk.length+" case"+(lk.length===1?"":"s")+(P.links.direct.length?", including "+P.links.direct.length+" direct customer-to-customer flow"+(P.links.direct.length===1?"":"s"):"")+"."});}
+  var geo=cs.filter(function(c){return c.geo;});
+  if(geo.length)R.push({key:"geo",title:PF_RISK.geo.en,sev:"high",cases:geo,why:PF_RISK.geo.whyEn,evidence:"Keyword references to high-risk or sanctioned jurisdictions in "+geo.length+" case"+(geo.length===1?"":"s")+"."});
+  var tp=cs.filter(function(c){return c.tpc&&c.tpc.n>0;});
+  if(tp.length&&!P.themes.some(function(th){return th.name==="Layering through Third Parties";})){
+    var tpn=tp.reduce(function(s,c){return s+c.tpc.n;},0);
+    R.push({key:"tpc",title:PF_RISK.tpc.en,sev:tp.some(function(c){return c.rating==="high";})?"high":"medium",cases:tp,why:PF_RISK.tpc.whyEn,evidence:tpn+" third-party cash deposit"+(tpn===1?"":"s")+" across "+tp.length+" case"+(tp.length===1?"":"s")+"."});}
+  var cq=cs.filter(function(c){return c.chq&&c.chq.n>0;});
+  if(cq.length){var cqn=cq.reduce(function(s,c){return s+c.chq.n;},0);
+    R.push({key:"chq",title:PF_RISK.chq.en,sev:cq.some(function(c){return c.chq.n>=3;})?"medium":"low",cases:cq,why:PF_RISK.chq.whyEn,evidence:cqn+" returned cheque"+(cqn===1?"":"s")+" across "+cq.length+" case"+(cq.length===1?"":"s")+"."});}
+  R.forEach(function(r){r.cases=r.cases.slice().sort(function(a,b){return a.rank-b.rank;});r.best=pfBest(r.cases);});
+  R.sort(function(a,b){return (PF_ORDER[a.sev]-PF_ORDER[b.sev])||(b.cases.length-a.cases.length)||(a.best-b.best);});
+  return R;
+}
+function pfRankList(list,max){
+  var l=list.slice().sort(function(a,b){return a.rank-b.rank;}).map(function(c){return "#"+c.rank;}),m=max||12;
+  return l.length>m?l.slice(0,m).join(", ")+" and "+(l.length-m)+" more":l.join(", ");
+}
+function pfCaseRef(c){return "#"+c.rank+" "+(c.name||("Customer "+(c.no||"—")));}
+function pfCaseList(list){
+  var l=list.slice().sort(function(a,b){return a.rank-b.rank;});
+  if(!l.length)return "";
+  if(l.length<=3){var n=l.map(pfCaseRef);return n.length===1?n[0]:n.slice(0,-1).join(", ")+" and "+n[n.length-1];}
+  var r=l.map(function(c){return "#"+c.rank;});return "cases "+r.slice(0,-1).join(", ")+" and "+r[r.length-1];
+}
+function pfRecs(P){
+  var cs=P.cases,by=function(l){return cs.filter(function(c){return c.rating===l;});};
+  var H=by("high"),M=by("medium"),L=by("low"),lk=cs.filter(function(c){return c.linked;}),geo=cs.filter(function(c){return c.geo;}),
+      tp=cs.filter(function(c){return c.tpc&&c.tpc.n>0;}),cq=cs.filter(function(c){return c.chq&&c.chq.n>0;}),mm=cs.filter(function(c){return c.check==="mismatch";}),
+      ex=P.results.filter(function(r){return r.outcome==="fail"&&!r.dupe&&!r.sup;}),out=[];
+  if(H.length)out.push({t:"Escalate High-rated cases for an STR determination",d:"Refer "+pfCaseList(H)+" to the MLRO/DMLRO for a reporting decision without undue delay, attaching the underlying CaseLense reports and the supporting statement extracts. Where filing is warranted, submit through goAML to the QFIU in line with internal procedures.",cases:H,when:"Immediate",owner:"MLRO / DMLRO"});
+  if(P.links.any&&lk.length)out.push({t:"Investigate linked cases together",d:"Review "+pfCaseList(lk)+" as a connected group: they share counterparties or transact directly with one another (Section 4.5). Assess whether the activity forms part of a single scheme and whether joint or cross-referenced STRs are appropriate.",cases:lk,when:"Immediate",owner:"Financial crime investigations"});
+  if(geo.length)out.push({t:"Confirm sanctions exposure",d:"Screen the counterparties and payment details of "+pfCaseList(geo)+" that reference high-risk or sanctioned jurisdictions against current sanctions lists, and hold or escalate any confirmed match under sanctions procedures.",cases:geo,when:"Immediate",owner:"Sanctions compliance"});
+  if(tp.length)out.push({t:"Identify third-party cash depositors",d:"Establish the identity of the third-party depositors recorded in "+pfCaseList(tp)+" and their relationship to the account holders, and check whether the same depositors fund other accounts.",cases:tp,when:"Near-term",owner:"Financial crime investigations"});
+  if(M.length)out.push({t:"Complete enhanced reviews of Medium-rated cases",d:"Assess "+pfCaseList(M)+" against the customers' KYC/CDD profiles and expected activity. Obtain any clarification discreetly to avoid tipping-off, and escalate where the explanation is insufficient.",cases:M,when:"Near-term",owner:"Financial crime investigations"});
+  if(cq.length)out.push({t:"Review returned cheques",d:"Examine the returned cheques in "+pfCaseList(cq)+" for indicators of fraud, cheque kiting or financial distress.",cases:cq,when:"Near-term",owner:"Financial crime investigations"});
+  if(mm.length||ex.length)out.push({t:"Resolve data and validation exceptions",d:(mm.length?"Resolve the customer-number mismatches recorded for "+pfCaseList(mm)+". ":"")+(ex.length?"Re-export or replace the "+ex.length+" report"+(ex.length===1?"":"s")+" excluded at validation (Section 2.3) and re-run the consolidation so that no case is left out of the ranking.":""),cases:mm,when:"Near-term",owner:"Case preparers"});
+  var top=P.themes[0];
+  if(top&&top.n>=2)out.push({t:"Review detection coverage for "+top.name.toLowerCase(),d:"With "+top.name.toLowerCase()+" identified in "+top.n+" of "+cs.length+" cases, assess whether transaction-monitoring scenarios and thresholds detect this typology promptly across the wider customer base.",cases:top.cases,when:"Medium-term",owner:"Compliance monitoring"});
+  if(L.length)out.push({t:"Document and close Low-rated cases",d:"Record the review outcome and rationale for "+pfCaseList(L)+", maintain standard monitoring and reassess if new alerts or adverse information arise.",cases:L,when:"Routine",owner:"Financial crime investigations"});
+  out.push({t:"Record decisions and retain records",d:"Record the decision reached for every case — whether or not an STR is filed — together with its rationale, and retain this report and the underlying case reports in line with statutory record-keeping requirements.",cases:[],when:"Ongoing",owner:"MLRO"});
+  return out;
+}
+function pfFmtAmt(cur,v){return (cur?cur+" ":"")+Math.round(Number(v)||0).toLocaleString("en");}
+function pfFmtCompact(cur,v){
+  if(v===null||v===undefined||v==="")return "—";
+  v=Number(v)||0;var a=Math.abs(v),s;
+  if(a>=1e9)s=(v/1e9).toFixed(a>=1e10?1:2)+"bn";else if(a>=1e6)s=(v/1e6).toFixed(a>=1e7?1:2)+"m";else if(a>=1e4)s=Math.round(v/1e3)+"k";else s=Math.round(v).toLocaleString("en");
+  return (cur?cur+" ":"")+s;
+}
+function pfFmtCurMap(m,compact){
+  var ks=Object.keys(m).sort(function(a,b){return m[b]-m[a];});
+  return ks.length?ks.map(function(k){return compact?pfFmtCompact(k,m[k]):pfFmtAmt(k,m[k]);}).join(" · "):"—";
+}
+function pfPct(a,b){return b?Math.round(a/b*100):0;}
+function pfPlural(n,w,pl){return n+" "+(n===1?w:(pl||w+"s"));}
+function pfInsights(P){
+  var cs=P.cases,N=cs.length,cnt={high:0,medium:0,low:0};cs.forEach(function(c){cnt[c.rating]++;});
+  var single=Object.keys(pfSumCur(cs)).length===1,cur=P.cur;
+  var turn=pfSumCur(cs),turnH=pfSumCur(cs.filter(function(c){return c.rating==="high";}));
+  var tot=turn[cur]||0,totH=turnH[cur]||0;
+  var posture=cnt.high?"elevated":(cnt.medium?"moderate":"contained");
+  var top=cs[0],msgs=[];
+  /* 1 concentration */
+  msgs.push({h:cnt.high?"Risk is concentrated in "+pfPlural(cnt.high,"High-rated case")+".":(cnt.medium?"No case is rated High; "+pfPlural(cnt.medium,"case")+" warrant"+(cnt.medium===1?"s":"")+" enhanced review.":"All cases are rated Low."),
+    d:cnt.high+" of "+N+" cases ("+pfPct(cnt.high,N)+"%) are rated High, "+cnt.medium+" Medium and "+cnt.low+" Low."+(single&&tot?" High-rated cases account for "+pfFmtCompact(cur,totH)+" ("+pfPct(totH,tot)+"%) of the "+pfFmtCompact(cur,tot)+" turnover reviewed.":"")});
+  /* 2 top case */
+  var sup=top.typos.length>1?", supported by "+pfPlural(top.typos.length-1,"further typology","further typologies"):"";
+  msgs.push({h:pfCaseRef(top)+" is the highest-priority case.",
+    d:"It carries a Composite Risk Score of "+top.score.crsR+"/100"+(top.typos.length?", driven by "+top.typos[0].name.toLowerCase()+" at "+top.typos[0].conf+"% confidence"+sup:"")+(top.sev.high?", and "+pfPlural(top.sev.high,"high-severity red flag"):"")+"."+(cs[1]?" It is followed by "+pfCaseRef(cs[1])+" (score "+cs[1].score.crsR+")"+(cs[2]?" and "+pfCaseRef(cs[2])+" (score "+cs[2].score.crsR+")":"")+".":"")});
+  /* 3 themes */
+  var th=P.themes;
+  if(th.length)msgs.push({h:th[0].name+" is the dominant risk theme.",
+    d:"It is identified in "+th[0].n+" of "+N+" cases at an average confidence of "+Math.round(th[0].avg)+"%"+(th[1]?"; "+th[1].name.toLowerCase()+" follows in "+pfPlural(th[1].n,"case"):"")+"."+(th.length>2?" In total, "+th.length+" distinct typologies are present across the portfolio.":"")});
+  else msgs.push({h:"No typology reached the reporting threshold in any case.",d:"The ranking is driven by red-flag severity and exposure; continue to apply analyst judgement to the individual indicators."});
+  /* 4 linkages */
+  var L=P.links,lk=cs.filter(function(c){return c.linked;});
+  if(L.any)msgs.push({h:"Cases are connected and should not be reviewed in isolation.",
+    d:(L.shared.length?pfPlural(L.shared.length,"counterparty","counterparties")+" appear"+(L.shared.length===1?"s":"")+" in more than one case":"")+(L.shared.length&&L.direct.length?", and ":"")+(L.direct.length?pfPlural(L.direct.length,"direct flow")+" run between customers in the portfolio":"")+", linking "+pfPlural(lk.length,"case")+" ("+pfRankList(lk)+"). Connected activity may indicate a coordinated network."});
+  else msgs.push({h:"No connections between cases were identified.",d:"No counterparties are common to more than one case, based on the counterparty data recorded in the reports"+(L.partial?" (reports exported before sealing list principal counterparties only)":"")+"."});
+  /* 5 aggravating */
+  var tp=cs.filter(function(c){return c.tpc&&c.tpc.n>0;}),geo=cs.filter(function(c){return c.geo;}),cq=cs.filter(function(c){return c.chq&&c.chq.n>0;}),ag=[];
+  if(geo.length)ag.push(pfPlural(geo.length,"case")+" reference"+(geo.length===1?"s":"")+" high-risk or sanctioned jurisdictions");
+  if(tp.length)ag.push("third-party cash deposits appear in "+pfPlural(tp.length,"case")+(single?" ("+pfFmtCompact(cur,tp.reduce(function(s,c){return s+(c.cur===cur?c.tpc.amount:0);},0))+")":""));
+  if(cq.length)ag.push("returned cheques appear in "+pfPlural(cq.length,"case"));
+  if(ag.length){var t0=ag.join("; ");msgs.push({h:"Aggravating factors heighten the exposure.",d:t0.charAt(0).toUpperCase()+t0.slice(1)+"."});}
+  /* 6 assurance */
+  var R=P.results,ex=R.filter(function(r){return r.outcome==="fail";}),ob=R.filter(function(r){return r.outcome==="warn";}),sealed=cs.filter(function(c){return c.source==="sealed";}).length;
+  msgs.push({h:N+" of "+R.length+" reports passed validation.",
+    d:(ex.length?pfPlural(ex.length,"report")+" "+(ex.length===1?"was":"were")+" excluded (Section 2.3). ":"No report was excluded. ")+(sealed===N?"All included reports carry a verified integrity seal.":(sealed?sealed+" included report"+(sealed===1?"":"s")+" carr"+(sealed===1?"ies":"y")+" a verified integrity seal; the remainder predate sealing and were checked for internal consistency.":"The included reports predate integrity sealing and were checked for internal consistency."))+(ob.length?" "+pfPlural(ob.length,"report")+" carr"+(ob.length===1?"ies":"y")+" validation observations.":"")});
+  var pt={elevated:"The portfolio presents an elevated level of money-laundering risk: "+pfPlural(cnt.high,"case")+" rated High require"+(cnt.high===1?"s":"")+" escalation to the MLRO for a reporting decision.",
+    moderate:"The portfolio presents a moderate level of risk: no case is rated High, but "+pfPlural(cnt.medium,"case")+" rated Medium require"+(cnt.medium===1?"s":"")+" enhanced review before a decision is taken.",
+    contained:"The portfolio presents a contained level of risk: all cases are rated Low and none requires escalation on the basis of the rules-based indicators."}[posture];
+  var first=cs.filter(function(c){return c.rating===cs[0].rating;}).slice(0,3);
+  var overall=pt+" On the basis of the indicators recorded in the underlying reports, "+pfCaseList(first)+" should be addressed first."+(L.any?" Linked cases should be investigated together.":"")+" The ranking is decision support: each case must be corroborated against KYC/CDD information, source of funds and screening results before any reporting decision.";
+  return {posture:posture,cnt:cnt,msgs:msgs,overall:overall,tot:tot,totH:totH,turn:turn,single:single};
+}
+function pfConsolidate(cases,results,meta,now,mainCur){
+  cases.forEach(function(c){
+    c.sev=pfSevCount(c.flags);c.pts=3*c.sev.high+2*c.sev.medium+c.sev.low;
+    c.geo=c.flags.some(function(f){return /sanctioned geography/i.test(f.title);});
+    c.corr=c.typos.filter(function(x){return x.conf>=60;}).length>=2;
+    c.links=[];c.linked=false;
+  });
+  var P={meta:meta,now:now,results:results,cases:cases,cur:mainCur||(cases[0]&&cases[0].cur)||""};
+  P.links=pfLinkages(cases);
+  pfScore(cases);
+  cases.sort(pfRankCmp);
+  cases.forEach(function(c,i){c.rank=i+1;});
+  cases.forEach(function(c){c.links.sort(function(a,b){return a.rank-b.rank;});});
+  P.themes=pfThemes(cases);
+  P.risks=pfRisks(P);
+  P.recs=pfRecs(P);
+  P.ins=pfInsights(P);
+  var st=cases.map(function(c){return c.pStart;}).filter(Boolean),en=cases.map(function(c){return c.pEnd;}).filter(Boolean);
+  P.cover={start:st.length?new Date(Math.min.apply(null,st)):null,end:en.length?new Date(Math.max.apply(null,en)):null};
+  P.txN=cases.reduce(function(s,c){return s+(c.records||0);},0);
+  return P;
+}
+/* ---- charts for the portfolio report (drawn off-screen at 2x at their printed width, embedded as PNG) ---- */
+function pfChartPlugins(fn){return [{id:"pfDraw",afterDatasetsDraw:fn}];}
+function pfChartDonut(cnt){
+  var data=[cnt.high,cnt.medium,cnt.low],N=data[0]+data[1]+data[2];
+  return rptChart({type:"doughnut",data:{labels:["High","Medium","Low"],datasets:[{data:data,backgroundColor:[PF_COL.high,PF_COL.medium,PF_COL.low],borderColor:"#fff",borderWidth:2}]},
+    options:{cutout:"62%",layout:{padding:4},plugins:{legend:{position:"right",labels:{color:"#3D556B",font:{size:11},boxWidth:11,padding:10,
+      generateLabels:function(ch){return ch.data.labels.map(function(l,i){return {text:l+"  "+data[i]+"  ("+pfPct(data[i],N)+"%)",fillStyle:ch.data.datasets[0].backgroundColor[i],strokeStyle:"#fff",lineWidth:0,index:i};});}}},tooltip:{enabled:false}}},
+    plugins:pfChartPlugins(function(ch){var x=ch.ctx,m=ch.getDatasetMeta(0).data[0];if(!m)return;x.save();x.textAlign="center";x.fillStyle="#16314F";x.font="700 26px Georgia, serif";x.fillText(String(N),m.x,m.y+5);x.font="10px Arial, sans-serif";x.fillStyle="#6B8298";x.fillText(N===1?"case":"cases",m.x,m.y+20);x.restore();})},330,190);
+}
+function pfChartScores(cases){
+  var lab=cases.map(function(c){var n=c.name||("Customer "+c.no);return "#"+c.rank+"  "+(n.length>30?n.slice(0,29)+"…":n);});
+  return rptChart({type:"bar",data:{labels:lab,datasets:[{label:"Composite Risk Score",data:cases.map(function(c){return c.score.crsR;}),backgroundColor:cases.map(function(c){return PF_COL[c.rating];}),borderRadius:2,barPercentage:0.74,categoryPercentage:0.86}]},
+    options:{indexAxis:"y",layout:{padding:{top:14,right:26}},plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{x:{min:0,max:100,grid:{color:"#E9EFF4"},border:{display:false},ticks:{color:"#5B7186",font:{size:10},stepSize:10}},y:{grid:{display:false},ticks:{color:"#1F2D3D",font:{size:11}}}}},
+    plugins:pfChartPlugins(function(ch){var x=ch.ctx,sx=ch.scales.x,a=ch.chartArea;x.save();
+      [34,67].forEach(function(v){var px=sx.getPixelForValue(v);x.strokeStyle="rgba(22,49,79,.35)";x.setLineDash([4,4]);x.lineWidth=1;x.beginPath();x.moveTo(px,a.top);x.lineTo(px,a.bottom);x.stroke();});
+      x.setLineDash([]);x.font="700 9px Arial, sans-serif";x.fillStyle="#8195A8";x.textAlign="center";
+      x.fillText("LOW",sx.getPixelForValue(16.5),a.top-5);x.fillText("MEDIUM",sx.getPixelForValue(50),a.top-5);x.fillText("HIGH",sx.getPixelForValue(83.5),a.top-5);
+      ch.getDatasetMeta(0).data.forEach(function(b,i){x.fillStyle="#16314F";x.font="700 11px Arial, sans-serif";x.textAlign="left";x.fillText(String(cases[i].score.crsR),b.x+5,b.y+4);});x.restore();})},
+    680,Math.max(170,cases.length*27+56));
+}
+function pfChartMap(cases){
+  var maxT=Math.max.apply(null,cases.map(function(c){return c.turn||0;}).concat([1]));
+  var maxP=Math.max.apply(null,cases.map(function(c){return c.pts||0;}).concat([6]));
+  /* cases with no typology at or above the 40% reporting threshold have no confidence value to plot:
+     they are spread evenly across a separate "no typology" zone (0–40%) so that none hides another */
+  var pos={},noTy=cases.filter(function(c){return !(c.top>0);}).sort(function(a,b){return a.rank-b.rank;});
+  noTy.forEach(function(c,i){pos[c.rank]=[noTy.length===1?20:5+i*(30/(noTy.length-1)),c.pts||0];});
+  cases.filter(function(c){return c.top>0;}).forEach(function(c){pos[c.rank]=[c.top,c.pts||0];});
+  var ds=["high","medium","low"].map(function(l){return {label:l.charAt(0).toUpperCase()+l.slice(1)+" rating",backgroundColor:PF_COL[l]+"D9",borderColor:"#fff",borderWidth:1.5,clip:false,
+    data:cases.filter(function(c){return c.rating===l;}).map(function(c){return {x:pos[c.rank][0],y:pos[c.rank][1],r:8+15*Math.sqrt((c.turn||0)/maxT),rank:c.rank};})};}).filter(function(d){return d.data.length;});
+  return rptChart({type:"bubble",data:{datasets:ds},
+    options:{layout:{padding:{top:12,right:14}},plugins:{legend:{position:"bottom",labels:{color:"#3D556B",font:{size:10},boxWidth:10,padding:12}},tooltip:{enabled:false}},
+      scales:{x:{min:0,max:104,title:{display:true,text:"Highest typology confidence (%)",color:"#3D556B",font:{size:10}},grid:{color:"#EEF3F7"},
+          afterBuildTicks:function(ax){ax.ticks=[0,10,20,30,40,50,60,70,80,90,100].map(function(v){return {value:v};});},
+          ticks:{color:"#5B7186",font:{size:10},callback:function(v){return v;}}},
+        y:{min:-1,suggestedMax:Math.ceil(maxP*1.2)+1,title:{display:true,text:"Red-flag severity points (High 3 · Medium 2 · Low 1)",color:"#3D556B",font:{size:10}},grid:{color:"#EEF3F7"},
+          ticks:{color:"#5B7186",font:{size:10},callback:function(v){return v>=0?v:"";}}}}},
+    plugins:[{id:"pfZones",beforeDatasetsDraw:function(ch){var x=ch.ctx,sx=ch.scales.x,a=ch.chartArea;x.save();
+      x.fillStyle="rgba(107,130,152,.07)";x.fillRect(a.left,a.top,sx.getPixelForValue(40)-a.left,a.bottom-a.top);
+      x.fillStyle="rgba(178,58,53,.05)";x.fillRect(sx.getPixelForValue(80),a.top,a.right-sx.getPixelForValue(80),a.bottom-a.top);
+      x.fillStyle="rgba(183,121,31,.05)";x.fillRect(sx.getPixelForValue(55),a.top,sx.getPixelForValue(80)-sx.getPixelForValue(55),a.bottom-a.top);
+      [40,55,80].forEach(function(v){var px=sx.getPixelForValue(v);x.strokeStyle="rgba(22,49,79,.3)";x.setLineDash([4,4]);x.beginPath();x.moveTo(px,a.top);x.lineTo(px,a.bottom);x.stroke();});
+      x.setLineDash([]);x.fillStyle="#8195A8";x.font="700 9px Arial, sans-serif";x.textAlign="center";
+      x.fillText("NO TYPOLOGY ≥ 40%",(a.left+sx.getPixelForValue(40))/2,a.top+11);
+      x.fillText("MEDIUM ZONE",(sx.getPixelForValue(55)+sx.getPixelForValue(80))/2,a.top+11);x.fillText("HIGH ZONE",(sx.getPixelForValue(80)+a.right)/2,a.top+11);x.restore();},
+      afterDatasetsDraw:function(ch){var x=ch.ctx;x.save();x.textAlign="center";x.font="700 10px Arial, sans-serif";x.fillStyle="#fff";
+        ch.data.datasets.forEach(function(d,di){ch.getDatasetMeta(di).data.forEach(function(el,i){x.fillText(String(d.data[i].rank),el.x,el.y+3.5);});});x.restore();}}]},680,360);
+}
+function pfChartThemes(themes,N){
+  var t=themes.slice(0,8);if(!t.length)return "";
+  return rptChart({type:"bar",data:{labels:t.map(function(x){return x.name;}),datasets:[{label:"Cases",data:t.map(function(x){return x.n;}),backgroundColor:t.map(function(x){return x.sev==="high"?"#16314F":(x.sev==="medium"?"#2A9CA8":"#8FC9D0");}),borderRadius:2,barPercentage:0.72}]},
+    options:{indexAxis:"y",layout:{padding:{right:96}},plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{x:{min:0,max:N,grid:{color:"#E9EFF4"},border:{display:false},ticks:{color:"#5B7186",font:{size:10},stepSize:1,precision:0},title:{display:true,text:"Number of cases",color:"#3D556B",font:{size:10}}},y:{grid:{display:false},ticks:{color:"#1F2D3D",font:{size:11}}}}},
+    plugins:pfChartPlugins(function(ch){var x=ch.ctx;x.save();x.font="10px Arial, sans-serif";x.fillStyle="#3D556B";x.textAlign="left";
+      ch.getDatasetMeta(0).data.forEach(function(b,i){x.fillText(t[i].n+" of "+N+" · avg "+Math.round(t[i].avg)+"%",b.x+5,b.y+3.5);});x.restore();})},680,Math.max(150,t.length*28+58));
+}
+/* linkage diagram: cases (left) and the shared counterparties or linked customers that connect them (right) */
+function pfLinkDiagram(P){
+  var L=P.links;if(!L.any)return "";
+  var cps=[],seen={};
+  L.direct.forEach(function(d){var k="c:"+d.to.rank;if(!seen[k]){seen[k]={label:"#"+d.to.rank+" "+(d.to.name||d.to.no),isCase:d.to,edges:[]};cps.push(seen[k]);}seen[k].edges.push({c:d.from,inA:d.inA,outA:d.outA});});
+  L.shared.slice(0,12).forEach(function(s){var k=s.owner?"c:"+s.owner.rank:"k:"+s.key;if(!seen[k]){seen[k]={label:s.owner?"#"+s.owner.rank+" "+(s.owner.name||s.owner.no):s.name,isCase:s.owner,edges:[]};cps.push(seen[k]);}
+    s.entries.forEach(function(e){if(!seen[k].edges.some(function(x){return x.c===e.c;}))seen[k].edges.push({c:e.c,inA:e.inA,outA:e.outA});});});
+  cps=cps.slice(0,14);
+  var cases=[];cps.forEach(function(n){n.edges.forEach(function(e){if(cases.indexOf(e.c)===-1)cases.push(e.c);});});
+  cases.sort(function(a,b){return a.rank-b.rank;});
+  if(cases.length>18){
+    cases=cases.slice(0,18);
+    cps.forEach(function(n){n.edges=n.edges.filter(function(e){return cases.indexOf(e.c)!==-1;});});
+    cps=cps.filter(function(n){return n.edges.length>=(n.isCase?1:2);});
+    cases=cases.filter(function(c){return cps.some(function(n){return n.edges.some(function(e){return e.c===c;});});});
+    if(!cps.length||!cases.length)return "";
+  }
+  var rowH=30,W=680,H=Math.max(cases.length,cps.length)*rowH+62,dpr=2;
+  var cv=document.createElement("canvas");cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");if(!x)return "";
+  x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle="#fff";x.fillRect(0,0,W,H);
+  var lx=4,lw=200,rw=228,rx=W-4-rw;
+  function ys(n,i){return (H-14-n*rowH)/2+i*rowH+rowH/2+8;}
+  var maxV=1;cps.forEach(function(n){n.edges.forEach(function(e){maxV=Math.max(maxV,e.inA+e.outA);});});
+  x.font="700 8.5px Arial, sans-serif";x.fillStyle="#8195A8";x.textAlign="left";x.fillText("CASES IN THIS PORTFOLIO",lx,12);x.textAlign="right";x.fillText("SHARED COUNTERPARTIES · LINKED CUSTOMERS",rx+rw,12);
+  var pos={};cases.forEach(function(c,i){pos[c.rank]=ys(cases.length,i);});
+  cps.forEach(function(n,j){n.y=ys(cps.length,j);n.edges.forEach(function(e){
+    var y1=pos[e.c.rank],v=e.inA+e.outA,w=1.2+5*Math.sqrt(v/maxV),col=e.inA>0&&e.outA>0?"110,94,160":(e.inA>0?"46,139,107":"192,65,59");
+    x.strokeStyle="rgba("+col+",.5)";x.lineWidth=w;x.beginPath();x.moveTo(lx+lw,y1);x.bezierCurveTo(lx+lw+110,y1,rx-110,n.y,rx,n.y);x.stroke();});});
+  function fit(t,maxW){if(x.measureText(t).width<=maxW)return t;while(t.length>1&&x.measureText(t+"…").width>maxW)t=t.slice(0,-1);return t+"…";}
+  function box(bx,by,bw,label,sub,fill,stroke,txt){var bh=22;x.fillStyle=fill;x.strokeStyle=stroke;x.lineWidth=1.2;
+    x.beginPath();if(x.roundRect)x.roundRect(bx,by-bh/2,bw,bh,4);else x.rect(bx,by-bh/2,bw,bh);x.fill();x.stroke();
+    var sw=0;if(sub){x.font="8.5px Arial, sans-serif";sw=x.measureText(sub).width+10;x.fillStyle=txt==="#fff"?"#DCE8F2":"#6B8298";x.textAlign="right";x.fillText(sub,bx+bw-7,by+3.2);}
+    x.font="700 9.5px Arial, sans-serif";x.fillStyle=txt;x.textAlign="left";x.fillText(fit(label,bw-14-sw),bx+7,by+3.4);}
+  cases.forEach(function(c){box(lx,pos[c.rank],lw,"#"+c.rank+"  "+(c.name||("Customer "+c.no)),"",PF_COL[c.rating],PF_COL[c.rating],"#fff");});
+  cps.forEach(function(n){box(rx,n.y,rw,n.label,n.isCase?"in portfolio":(n.edges.length+" cases"),n.isCase?"#E6F4F6":"#F7FAFC",n.isCase?"#2A9CA8":"#C9D6E0","#16314F");});
+  x.font="9px Arial, sans-serif";x.textAlign="left";
+  [["46,139,107","Received by the case"],["192,65,59","Paid by the case"],["110,94,160","Both directions"]].forEach(function(l,i){var bx=lx+i*150,by=H-6;x.strokeStyle="rgba("+l[0]+",.8)";x.lineWidth=3;x.beginPath();x.moveTo(bx,by-3);x.lineTo(bx+18,by-3);x.stroke();x.fillStyle="#3D556B";x.fillText(l[1],bx+24,by);});
+  try{return cv.toDataURL("image/png");}catch(e){return "";}
+}
+/* decorative node-network motif for the cover (deterministic) */
+function pfCoverArt(){
+  var s=7,rnd=function(){s=(s*16807)%2147483647;return (s-1)/2147483646;},pts=[],i,j,o='<svg class="net" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  for(i=0;i<34;i++)pts.push([40+rnd()*350,10+rnd()*360,1.6+rnd()*3.4]);
+  for(i=0;i<pts.length;i++)for(j=i+1;j<pts.length;j++){var dx=pts[i][0]-pts[j][0],dy=pts[i][1]-pts[j][1],d=Math.sqrt(dx*dx+dy*dy);if(d<92)o+='<line x1="'+pts[i][0].toFixed(1)+'" y1="'+pts[i][1].toFixed(1)+'" x2="'+pts[j][0].toFixed(1)+'" y2="'+pts[j][1].toFixed(1)+'" stroke="#37B6C2" stroke-opacity="'+(0.34*(1-d/92)+0.05).toFixed(2)+'" stroke-width="1"/>';}
+  pts.forEach(function(p,k){o+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+p[2].toFixed(1)+'" fill="'+(k%5===0?"#8FD3DA":"#37B6C2")+'" fill-opacity="'+(k%5===0?0.85:0.45)+'"/>';});
+  return o+'</svg>';
+}
+
+/* ---- the consolidated portfolio report ---- */
+function pfBuildReport(P){
+  var E=escapeHtml,now=P.now,cs=P.cases,N=cs.length,R=P.results,ins=P.ins,cur=P.cur;
+  var stamp=rptStamp(now),ref="CL-PF-"+stamp,pFor=P.meta.forWhom||"Money Laundering Reporting Officer",pBy=P.meta.by||"Financial Crime Compliance";
+  var dft=pfDefaultTitle(now),title=(P.meta.title||"").trim()||dft;
+  var fileBase=fileSafe(title.replace(/[–—]/g,"-"),80).replace(/_-_/g,"-")+"_"+stamp;
+  var fd=function(d){return d?fmtDateIn(d,"en"):"—";},genTxt=fd(now)+", "+rptPad(now.getHours())+":"+rptPad(now.getMinutes());
+  var exc=R.filter(function(r){return r.outcome==="fail";}),obs=R.filter(function(r){return r.outcome==="warn";});
+  var covTxt=P.cover.start?fd(P.cover.start)+" – "+fd(P.cover.end):"—";
+  var curs=Object.keys(pfSumCur(cs)).filter(Boolean);
+  var exN={};
+  function exhibit(sec,t,inner,src,flow){exN[sec]=(exN[sec]||0)+1;return '<figure class="exh'+(flow?" flow":"")+'"><figcaption class="cap"><span class="x">Exhibit '+sec+'.'+exN[sec]+'</span><span class="t">'+t+'</span></figcaption>'+inner+(src?'<div class="src">'+src+'</div>':'')+'</figure>';}
+  function img(u,alt){return u?'<img src="'+u+'" alt="'+E(alt)+'">':'<div class="empty">Chart not available.</div>';}
+  function sec(n,t,lead){return '<div class="sec"><span class="no">'+n+'</span><h1 class="tt">'+t+'</h1></div><div class="sec-rule"></div>'+(lead?'<p class="lead">'+lead+'</p>':'');}
+  function tbl(cols,rows,cls){var o='<table class="tbl'+(cls?" "+cls:"")+'"><thead><tr>';cols.forEach(function(c){o+='<th'+(c.cl?' class="'+c.cl+'"':'')+(c.w?' style="width:'+c.w+'"':'')+'>'+c.h+'</th>';});o+='</tr></thead><tbody>';
+    rows.forEach(function(r){o+='<tr>';r.forEach(function(v,i){o+='<td'+(cols[i]&&cols[i].cl?' class="'+cols[i].cl+'"':'')+'>'+v+'</td>';});o+='</tr>';});return o+'</tbody></table>';}
+  function kv(rows){return '<table class="kv"><tbody>'+rows.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join("")+'</tbody></table>';}
+  function rag(l){return '<span class="rag '+l+'">'+(l==="high"?"HIGH":(l==="medium"?"MEDIUM":"LOW"))+'</span>';}
+  function sbar(c){return '<span class="sb"><span class="bar"><span style="width:'+c.score.crsR+'%;background:'+PF_COL[c.rating]+'"></span></span><b>'+c.score.crsR+'</b></span>';}
+  function cbar(v){var col=v>=80?PF_COL.high:(v>=60?PF_COL.medium:"#2F6FB0");return '<span class="sb"><span class="bar"><span style="width:'+v+'%;background:'+col+'"></span></span><b>'+v+'%</b></span>';}
+  function cname(c,withNo){return '<b>'+E(c.name||("Customer "+(c.no||"—")))+'</b>'+(c.linked?'<span class="tag">Linked</span>':'')+(withNo!==false?'<div class="sm">No. '+E(c.no||"—")+' · <span class="nw">'+E(c.ref)+'</span></div>':'');}
+  function money(c,v){return pfFmtAmt(c.cur,v);}
+  function prio(l){return {high:"Priority 1 — Escalate",medium:"Priority 2 — Enhanced review",low:"Priority 3 — Document & monitor"}[l];}
+  function topTypo(c){return c.typos.length?E(c.typos[0].name)+' <span class="muted">('+c.typos[0].conf+'%)</span>':'<span class="muted">None above threshold</span>';}
+  function flagsHML(c){return '<span class="hml"><i class="h">'+c.sev.high+'</i><i class="m">'+c.sev.medium+'</i><i class="l">'+c.sev.low+'</i></span>';}
+  function nil(m){return '<p class="nil">'+m+'</p>';}
+  function fnb(n){return E(n).replace(/([_\-.])/g,"$1<wbr>");}
+  var srcStd="Source: "+N+" validated CaseLense AML full analysis report"+(N===1?"":"s")+"; CaseLense AML portfolio consolidation.";
+  var P2=[];
+
+  /* ---------- cover ---------- */
+  var logo=rptLogo();
+  P2.push('<section class="page cover"><div class="cv-top">'+pfCoverArt()
+    +'<div class="cv-brand">'+(logo?'<span class="plate"><img src="'+logo+'" alt="CaseLense AML"></span>':'<span class="plate serif">CaseLense AML</span>')+'<span class="cv-tag">Strictly confidential</span></div>'
+    +'<div class="cv-main"><div class="cv-kicker">AML case portfolio review</div><h1 class="cv-title">'+E(title)+'</h1>'
+    +'<div class="cv-sub">Consolidated risk assessment and prioritisation of '+pfPlural(N,"CaseLense AML investigation report")+'</div><div class="cv-rule"></div>'
+    +'<div class="cv-date">'+E(MONTHS_FULL[now.getMonth()]+" "+now.getFullYear())+' &nbsp;·&nbsp; '+E(ref)+'</div></div></div>'
+    +'<div class="cv-bottom"><div class="cv-meta">'
+    +'<div><b>Prepared for</b><span>'+E(pFor)+'</span></div>'
+    +'<div><b>Prepared by</b><span>'+E(pBy)+'</span></div>'
+    +'<div><b>Date of report</b><span>'+E(genTxt)+'</span></div>'
+    +'<div><b>Report reference</b><span>'+E(ref)+'</span></div>'
+    +'<div><b>Cases ranked</b><span>'+N+' of '+R.length+' report'+(R.length===1?"":"s")+' submitted</span></div>'
+    +'<div><b>Review periods covered</b><span>'+E(covTxt)+'</span></div></div>'
+    +'<div class="cv-foot"><div class="cv-warn">This document is confidential and relates to the consideration of suspicious transaction reports. It must not be disclosed to the customers concerned or to any third party. Disclosure may constitute tipping-off under applicable AML/CFT legislation.</div>'
+    +'<div><div class="by">A solution by</div>'+(FEKRA_LOGO?'<img src="'+FEKRA_LOGO+'" alt="Fekra Technologies">':'<b>Fekra Technologies</b>')+'</div></div></div></section>');
+
+  /* ---------- notice & document control ---------- */
+  var payload={schema:"caselense.portfolio-summary",version:1,generator:"CaseLense AML",ref:ref,title:title,generated:now.toISOString(),
+    cases:cs.map(function(c){return {rank:c.rank,ref:c.ref,name:c.name,no:c.no,rating:c.rating,score:c.score.crsR,topTypology:c.typos.length?c.typos[0].name:"",topConfidence:c.top,linked:c.links.map(function(l){return l.ref;})};}),
+    excluded:exc.map(function(r){var f=r.checks.filter(function(x){return x.s==="fail";})[0];return {file:r.file,reason:f?pfChkText(f,"en"):""};})};
+  var sealed=sealPayload(payload);
+  P2.push('<section class="page"><h2 class="plain">Important notice</h2>'
+    +'<p>This report consolidates the results of the CaseLense AML full analysis reports listed in Section 2. It was generated by CaseLense AML from the data recorded in those reports when they were produced; the underlying transaction data was not re-processed. It is intended to support the prioritisation of investigative effort and the oversight responsibilities of the Money Laundering Reporting Officer (MLRO), and does not replace the professional judgement of investigating officers or the MLRO.</p>'
+    +'<p>Risk ratings, typology confidence scores and red-flag indicators are heuristic outputs of deterministic rules. The Composite Risk Score used to rank the cases is a relative prioritisation index for this portfolio only. It is not a statistical probability and does not, of itself, establish that any activity is suspicious, unlawful or reportable. Each case must be corroborated against the customer\'s KYC/CDD profile, source of funds and wealth, screening results and any other information available to the institution before a decision is taken.</p>'
+    +'<p>The consolidation was performed locally on the analyst\'s device; no report content was transmitted to external systems. The reliability of this report depends on the completeness and accuracy of the underlying case reports.</p>'
+    +'<p>This document is confidential and relates to the consideration of suspicious transaction reports. It must not be disclosed to the customers concerned or to any third party; doing so may constitute tipping-off under applicable AML/CFT legislation, including Qatar Law No. (20) of 2019 on Combating Money Laundering and Terrorism Financing.</p>'
+    +'<h2 class="plain">Document control</h2>'+kv([
+      ["Report title",E(title)],["Report reference",E(ref)],["Version","1.0 — system-generated consolidation for MLRO review"],["Date generated",E(genTxt)],
+      ["Prepared for",E(pFor)],["Prepared by",E(pBy)],
+      ["Reports submitted",String(R.length)],["Cases included in the ranking",String(N)],["Reports excluded at validation",String(exc.length)],
+      ["Review periods covered",E(covTxt)],["Currency",E(curs.length?curs.join(", "):"—")+(curs.length>1?" (values are not aggregated across currencies)":"")],
+      ["Prepared with","CaseLense AML — Portfolio Summary (browser-based; processed locally)"],
+      ["Data fingerprint (SHA-256)",sealed.digest?'<span class="mono">'+E(sealed.digest)+'</span>':"—"],
+      ["Classification","Strictly confidential — restricted to Financial Crime Compliance"]])+'</section>');
+
+  /* ---------- contents ---------- */
+  var toc=[["1","Executive summary","Overall assessment, key messages and priority actions"],["2","Scope, approach and validation","Reports received, validation results, ranking methodology and limitations"],
+    ["3","Case prioritisation ranking","All validated cases ranked from the highest to the lowest risk"],["4","Most significant risks","Risk register, typology themes, severe indicators, aggravating factors and cross-case linkages"],
+    ["5","Case profiles","Concise profile of each case in priority order"],["6","Conclusions and recommended actions","Portfolio-level actions, timing and ownership"],
+    ["7","Review and sign-off","Case decision record and approvals"],["A","Appendix A — Scoring detail","Driver scores behind each Composite Risk Score"],
+    ["B","Appendix B — Validation log","Every check applied to every file"],["C","Appendix C — Glossary","Terms used in this report"]];
+  P2.push('<section class="page"><h2 class="plain">Contents</h2><table class="toc"><tbody>'+toc.map(function(r){return '<tr><td class="n">'+r[0]+'</td><td><b>'+r[1]+'</b><div class="sm">'+r[2]+'</div></td></tr>';}).join("")+'</tbody></table></section>');
+
+  /* ---------- 1 executive summary ---------- */
+  var cnt=ins.cnt,postW={elevated:"ELEVATED",moderate:"MODERATE",contained:"CONTAINED"}[ins.posture],postC={elevated:PF_COL.high,moderate:PF_COL.medium,contained:PF_COL.low}[ins.posture];
+  var hiTurn=ins.single?pfFmtCompact(cur,ins.totH):"—";
+  var s1='<section class="page">'+sec("1","Executive summary","This summary sets out the overall risk posture of the portfolio, the findings that matter most and the cases that require priority attention.");
+  s1+='<div class="assess"><div class="l"><div class="k">Portfolio risk posture</div><div class="posture" style="background:'+postC+'">'+postW+'</div><div class="k" style="margin-top:4mm">Highest-priority case</div><div class="lv">#1 · '+E(cs[0].name||cs[0].no)+'</div></div><div class="r"><div class="k">Overall assessment</div><p>'+E(ins.overall)+'</p></div></div>';
+  s1+='<div class="glance">'
+    +'<div><div class="v">'+N+'</div><div class="k">Cases ranked</div><div class="s">of '+R.length+' report'+(R.length===1?"":"s")+' submitted</div></div>'
+    +'<div><div class="v hi">'+cnt.high+'</div><div class="k">Rated High</div><div class="s">Priority 1 — escalate</div></div>'
+    +'<div><div class="v md">'+cnt.medium+'</div><div class="k">Rated Medium</div><div class="s">Priority 2 — enhanced review</div></div>'
+    +'<div><div class="v lo">'+cnt.low+'</div><div class="k">Rated Low</div><div class="s">Priority 3 — document &amp; monitor</div></div>'
+    +'<div><div class="v">'+E(pfFmtCurMap(ins.turn,true))+'</div><div class="k">Turnover reviewed</div><div class="s">'+P.txN.toLocaleString("en")+' transactions</div></div>'
+    +'<div><div class="v hi">'+E(hiTurn)+'</div><div class="k">Turnover in High-rated cases</div><div class="s">'+(ins.single&&ins.tot?pfPct(ins.totH,ins.tot)+'% of the total':'&nbsp;')+'</div></div></div>';
+  s1+='<h2>Key messages</h2><div class="msgs">'+ins.msgs.map(function(m,i){return '<div class="msg"><span class="n">'+(i+1)+'</span><div><b>'+E(m.h)+'</b> '+E(m.d)+'</div></div>';}).join("")+'</div>';
+  var top5=cs.slice(0,5);
+  s1+=exhibit("1","Highest-priority cases",tbl([{h:"Rank",cl:"rk"},{h:"Case"},{h:"Rating",w:"14mm"},{h:"Risk score",w:"28mm"},{h:"Primary typology"},{h:"Priority",w:"30mm"}],
+    top5.map(function(c){return ['<span>'+c.rank+'</span>',cname(c),rag(c.rating),sbar(c),topTypo(c),E(prio(c.rating))];}),"rank"),
+    N>5?"The complete ranking of all "+N+" cases is set out in Section 3.":srcStd);
+  var dn=pfChartDonut(cnt),byR=function(l){return cs.filter(function(c){return c.rating===l;});};
+  var distRows=["high","medium","low"].map(function(l){var g=byR(l),tm=pfSumCur(g);return [rag(l),String(g.length),E(pfFmtCurMap(tm,true)),ins.single&&ins.tot?pfPct(tm[cur]||0,ins.tot)+"%":"—"];});
+  s1+=exhibit("1","Distribution of indicative risk ratings",'<div class="dist"><div>'+img(dn,"Risk rating distribution")+'</div><div>'
+    +tbl([{h:"Rating"},{h:"Cases",cl:"c"},{h:"Turnover",cl:"num"},{h:"Share",cl:"num"}],distRows,"compact")+'</div></div>');
+  function paCol(l,h,d){var g=byR(l);return '<div style="border-top-color:'+PF_COL[l]+'"><div class="h" style="color:'+PF_COL[l]+'">'+h+'</div><div class="d">'+d+'</div>'
+    +(g.length?'<ul>'+g.map(function(c){return '<li>'+E(pfCaseRef(c))+'</li>';}).join("")+'</ul>':'<p class="sm muted">No case in this band.</p>')+'</div>';}
+  s1+=exhibit("1","Priority actions",'<div class="pa">'+paCol("high","Immediate","Escalate to the MLRO for an STR determination")+paCol("medium","Near-term","Enhanced analyst review; escalate if unexplained")+paCol("low","Routine","Document the rationale and continue monitoring")+'</div>');
+  s1+='<p class="sm muted">Detailed recommendations, timing and suggested ownership are set out in Section 6.</p></section>';
+  P2.push(s1);
+
+  /* ---------- 2 scope, approach and validation ---------- */
+  var s2='<section class="page">'+sec("2","Scope, approach and validation","Every report submitted was validated before consolidation. Only reports that passed validation contribute to the ranking and to the findings in this document.");
+  s2+='<h2>2.1 Scope</h2><p>The review covers <b>'+pfPlural(R.length,"file")+'</b> submitted on '+E(fd(now))+' as CaseLense AML full analysis reports for consolidation. Of these, <b>'+N+'</b> passed validation and are included in the ranking'+(exc.length?'; <b>'+exc.length+'</b> '+(exc.length===1?"was":"were")+' excluded':'')+'. The included cases relate to '+pfPlural(N,"customer")+(P.cover.start?' with review periods between '+E(fd(P.cover.start))+' and '+E(fd(P.cover.end)):'')+', together covering '+P.txN.toLocaleString("en")+' transactions and '+E(pfFmtCurMap(ins.turn,false))+' in turnover.</p>';
+  s2+='<h2>2.2 Validation approach</h2>'+tbl([{h:"Check",w:"30mm"},{h:"What is tested"},{h:"If not met",w:"38mm"}],[
+    ["File format","The file is an HTML full analysis report exported from CaseLense AML Step 03. PDF printouts and other formats cannot be validated.","Excluded"],
+    ["Provenance","The document identifies CaseLense AML as its generator.","Excluded"],
+    ["Report type and structure","The document is a full analysis report containing the executive summary, red-flag and typology sections.","Excluded"],
+    ["Integrity seal","For sealed reports, the SHA-256 fingerprint of the embedded data is recomputed and must match, and the visible content (rating, reference, customer, typologies and red flags) must agree with the sealed data.","Excluded if broken; observation if the report predates sealing"],
+    ["Key data","The report reference, customer, overall risk rating, review period and turnover can be read.","Excluded if no rating; otherwise observation"],
+    ["Internal consistency","The rating agrees with the highest typology confidence, turnover equals credits plus debits, and stated counts agree with the items listed.","Excluded if the report has no seal (indicates editing); observation if sealed"],
+    ["Customer verification","The declared customer number was verified against the statement when the case report was produced.","Observation"],
+    ["Uniqueness","No report is submitted twice; where a customer has several reports, only the most recent is ranked.","Excluded (duplicate or superseded)"],
+    ["Currency and timeliness","The report uses the portfolio's main currency and was generated within the last "+PF_STALE_DAYS+" days.","Observation"]],"compact");
+  var stTxt={pass:"Validated",warn:"Validated with observations",fail:"Excluded"};
+  s2+='<h2>2.3 Validation results</h2><div class="glance g4">'
+    +'<div><div class="v">'+R.length+'</div><div class="k">Reports received</div></div><div><div class="v lo">'+R.filter(function(r){return r.outcome==="pass";}).length+'</div><div class="k">Validated without observations</div></div>'
+    +'<div><div class="v md">'+obs.length+'</div><div class="k">Validated with observations</div></div><div><div class="v hi">'+exc.length+'</div><div class="k">Excluded</div></div></div>';
+  s2+=tbl([{h:"#",w:"6mm"},{h:"File and reference",w:"52mm"},{h:"Customer",w:"34mm"},{h:"Outcome",w:"23mm"},{h:"Observations and reasons"}],R.map(function(r,i){
+    var notes=r.checks.filter(function(x){return x.s!=="pass";}).map(function(x){return '<li class="'+x.s+'">'+E(pfChkText(x,"en"))+'</li>';}).join("");
+    var c=r.c||r.cx;
+    return [String(i+1),'<span class="fn">'+fnb(r.file)+'</span>'+(c&&c.ref?'<div class="sm">'+E(c.ref)+(r.c&&c.source==="sealed"?' · sealed':'')+'</div>':''),c&&(c.name||c.no)?E(c.name||"—")+'<div class="sm">'+E(c.no||"—")+'</div>':'<span class="muted">—</span>',
+      '<span class="st '+r.outcome+'">'+stTxt[r.outcome]+'</span>',notes?'<ul class="nl">'+notes+'</ul>':'<span class="muted">All checks passed</span>'];}),"compact val");
+  s2+='<h2>2.4 Prioritisation methodology</h2><p>Cases are ranked by a <b>Composite Risk Score (CRS)</b> on a scale of 0 to 100. Each case is first placed in the score band that corresponds to the overall indicative risk rating in its underlying report, so that the ranking never contradicts the case-level ratings. Its position within the band is then set by a weighted index of four risk drivers.</p>';
+  s2+=tbl([{h:"Risk driver",w:"36mm"},{h:"Basis of measurement"},{h:"Weight",cl:"num",w:"16mm"}],[
+    ["<b>A · Typology strength</b>","Highest typology confidence in the case report, scaled to the engine's maximum of 97%.","40%"],
+    ["<b>B · Red-flag severity</b>","Weighted count of red-flag indicators (High 3, Medium 2, Low 1), converted to a 0–1 scale with diminishing returns: 1 − e<sup>−points/12</sup>.","25%"],
+    ["<b>C · Financial exposure</b>","Total turnover, log-scaled relative to the largest case in the same currency.","20%"],
+    ["<b>D · Aggravating factors</b>","High-risk or sanctioned geography (0.30), third-party cash deposits (0.25), links to other cases in this portfolio (0.20), two or more corroborating typologies at 60% or above (0.15) and returned cheques (0.10); capped at 1.","15%"]],"compact");
+  s2+=tbl([{h:"Case rating",w:"24mm"},{h:"CRS band",w:"22mm"},{h:"Priority",w:"22mm"},{h:"Indicated action"}],[
+    [rag("high"),"67 – 100","Priority 1","Escalate to the MLRO for an STR determination without undue delay."],
+    [rag("medium"),"34 – 66","Priority 2","Enhanced analyst review; escalate where the activity remains unexplained."],
+    [rag("low"),"0 – 33","Priority 3","Document the rationale for closure and continue standard monitoring."]],"compact");
+  s2+='<p class="sm muted">CRS = band floor + band width × (0.40 A + 0.25 B + 0.20 C + 0.15 D). Ties are resolved by the highest typology confidence, then red-flag severity, then turnover. Driver scores for every case are shown in Appendix A.</p>';
+  s2+='<h2>2.5 Limitations</h2><ul class="bul">'
+    +'<li>The consolidation relies on the content of the underlying reports. It does not re-analyse transactions or apply new detection rules.</li>'
+    +'<li>Reports exported before integrity sealing was introduced cannot be verified cryptographically; their content was read from the document and checked for internal consistency only.</li>'
+    +'<li>Cross-case linkages are identified by matching the counterparty names and identifiers recorded in the reports. Spelling variants may conceal links, and common payers such as employers may produce benign links'+(P.links.partial?'; reports exported before sealing list only their principal counterparties':'')+'.</li>'
+    +'<li>The CRS is a relative index for this portfolio. Scores are not comparable across portfolios and should not be read as probabilities.</li>'
+    +'<li>Values are aggregated only within the same currency.</li></ul></section>';
+  P2.push(s2);
+
+  /* ---------- 3 ranking ---------- */
+  var s3='<section class="page">'+sec("3","Case prioritisation ranking","Every validated case is ranked below from the highest risk (No. 1) to the lowest. This is the recommended order in which cases should be reviewed and decided.");
+  s3+=exhibit("3","Ranked case register",tbl([{h:"Rank",cl:"rk"},{h:"Case"},{h:"Review period",w:"21mm"},{h:"Rating",w:"15mm"},{h:"Risk score",w:"21mm"},{h:"Primary typology",w:"31mm"},{h:"Red flags<br>H · M · L",w:"21mm",cl:"c"},{h:"Turnover",cl:"num",w:"18mm"}],
+    cs.map(function(c){return ['<span>'+c.rank+'</span>',cname(c),'<span class="sm">'+E(c.periodText||"—")+'</span>',rag(c.rating),sbar(c),topTypo(c),flagsHML(c),E(pfFmtCompact(c.cur,c.turn))];}),"rank"),srcStd,true);
+  s3+=exhibit("3","Composite Risk Score by case"+(N>25?" — top 25 cases":""),img(pfChartScores(cs.slice(0,25)),"Composite Risk Score by case"),"Bars are coloured by the case's indicative risk rating; dashed lines mark the band boundaries at 34 and 67."+(N>25?" The full ranking is in Exhibit 3.1.":""));
+  s3+=exhibit("3","Portfolio risk map",img(pfChartMap(cs),"Portfolio risk map"),"Each bubble is a case, labelled with its rank; bubble size reflects turnover. Cases towards the upper right combine strong typology evidence with a heavy red-flag burden. Cases with no typology at or above 40% are spaced evenly within the shaded zone on the left.");
+  s3+='</section>';P2.push(s3);
+
+  /* ---------- 4 most significant risks ---------- */
+  var s4='<section class="page">'+sec("4","Most significant risks","This section identifies the risks that matter most across the portfolio: the recurring typologies, the most severe individual indicators, aggravating factors and the connections between cases.");
+  s4+='<h2>4.1 Portfolio risk register</h2>';
+  s4+=P.risks.length?exhibit("4","Portfolio risk register — ranked by severity and reach",tbl([{h:"#",w:"6mm"},{h:"Risk",w:"40mm"},{h:"Rating",w:"14mm"},{h:"Cases affected",w:"28mm"},{h:"Evidence and why it matters"}],
+    P.risks.slice(0,10).map(function(r,i){return [String(i+1),'<b>'+E(r.title)+'</b>',rag(r.sev),r.cases.map(function(c){return '<span class="cref '+c.rating+'">#'+c.rank+'</span>';}).join(" "),'<div>'+E(r.evidence)+'</div><div class="sm muted">'+E(r.why||"")+'</div>'];}),"compact"),
+    "Typology risks are rated by the highest confidence observed (High ≥ 80%, Medium ≥ 60%). "+srcStd,true):nil("No portfolio-level risks were identified from the validated reports.");
+  s4+='<h2>4.2 Typology themes</h2>';
+  if(P.themes.length){
+    var tps=P.themes.map(function(x){return x.name;});
+    var hm='<table class="hm"><thead><tr><th class="case">Case</th>'+tps.map(function(n){return '<th>'+E(PF_TYPO[n]?PF_TYPO[n].short:n)+'</th>';}).join("")+'</tr></thead><tbody>';
+    cs.forEach(function(c){hm+='<tr><td class="case"><b>#'+c.rank+'</b> '+E((c.name||c.no||"").slice(0,30))+'</td>';tps.forEach(function(n){var ty=c.typos.filter(function(t){return t.name===n;})[0];
+      if(!ty){hm+='<td class="e"></td>';return;}var a=0.18+0.82*Math.max(0,(ty.conf-40)/57),col=ty.conf>=80?"178,58,53":(ty.conf>=60?"183,121,31":"47,111,176");hm+='<td style="background:rgba('+col+','+a.toFixed(2)+');color:'+(a>0.5?"#fff":"#1F2D3D")+'">'+ty.conf+'%</td>';});hm+='</tr>';});
+    hm+='</tbody></table>';
+    s4+=exhibit("4","Typology heat map — confidence by case (cases in rank order)",hm,"Blank cells: typology not identified (below the 40% reporting threshold). Shading intensifies with confidence; red ≥ 80%, amber ≥ 60%.",cs.length>12);
+    s4+=exhibit("4","Prevalence of typologies across the portfolio",img(pfChartThemes(P.themes,N),"Prevalence of typologies"));
+    s4+=tbl([{h:"Typology"},{h:"Cases",cl:"c",w:"14mm"},{h:"Average confidence",w:"30mm"},{h:"Highest",cl:"c",w:"14mm"},{h:"Turnover of affected cases",cl:"num",w:"36mm"}],
+      P.themes.map(function(th){return ['<b>'+E(th.name)+'</b><div class="sm muted">'+E(th.reg||"")+'</div>',String(th.n),cbar(Math.round(th.avg)),th.max+"%",E(pfFmtCurMap(pfSumCur(th.cases),true))];}),"compact");
+  }else s4+=nil("No typology reached the 40% reporting threshold in any case.");
+  s4+='<h2>4.3 Highest-severity indicators</h2>';
+  var sev=[];cs.forEach(function(c){c.flags.filter(function(f){return f.sev==="high";}).slice(0,3).forEach(function(f){sev.push({c:c,f:f});});});
+  if(!sev.length)cs.forEach(function(c){c.flags.filter(function(f){return f.sev==="medium";}).slice(0,2).forEach(function(f){sev.push({c:c,f:f});});});
+  s4+=sev.length?exhibit("4","Most severe red-flag indicators by case (up to three per case, in rank order)",tbl([{h:"Case",w:"42mm"},{h:"Rating",w:"14mm"},{h:"Indicator and basis"}],
+    sev.slice(0,21).map(function(x){return ['<b>#'+x.c.rank+'</b> '+E(x.c.name||x.c.no),'<span class="chip '+x.f.sev+'">'+(x.f.sev==="high"?"High":"Medium")+'</span>','<b>'+E(x.f.title)+'</b><div>'+E(x.f.reason)+'</div>'];}),"compact"),srcStd+(sev.length>21?" Showing 21 of "+sev.length+".":""),true):nil("No high- or medium-severity indicators were recorded.");
+  s4+='<h2>4.4 Aggravating factors</h2>';
+  var yes='<span class="yes">●</span>',no='<span class="muted">–</span>';
+  s4+=exhibit("4","Aggravating factors by case",tbl([{h:"Case"},{h:"High-risk geography",cl:"c",w:"22mm"},{h:"Third-party cash deposits",cl:"c",w:"30mm"},{h:"Returned cheques",cl:"c",w:"20mm"},{h:"Corroborating typologies",cl:"c",w:"24mm"},{h:"Linked to",cl:"c",w:"20mm"},{h:"Customer no. check",cl:"c",w:"22mm"}],
+    cs.map(function(c){return ['<b>#'+c.rank+'</b> '+E(c.name||c.no),c.geo?yes:no,c.tpc&&c.tpc.n?(yes+' <span class="sm">'+c.tpc.n+' · '+E(pfFmtCompact(c.cur,c.tpc.amount))+'</span>'):no,c.chq&&c.chq.n?(yes+' <span class="sm">'+c.chq.n+'</span>'):no,c.corr?yes:no,
+      c.links.length?c.links.map(function(l){return '#'+l.rank;}).join(", "):no,{match:'<span class="k-ok">Verified</span>',partial:'<span class="k-warn">Partial</span>',mismatch:'<span class="k-bad">Mismatch</span>',nocol:'<span class="k-warn">Not verified</span>'}[c.check]||'<span class="muted">—</span>'];}),"compact"),
+    "Corroborating typologies: two or more typologies at 60% confidence or above. "+srcStd,true);
+  s4+='<h2>4.5 Cross-case linkages</h2>';
+  var L=P.links;
+  if(L.any){
+    var lk=cs.filter(function(c){return c.linked;});
+    s4+='<p>'+(L.shared.length?pfPlural(L.shared.length,"counterparty","counterparties")+' appear'+(L.shared.length===1?"s":"")+' in more than one case':'')+(L.shared.length&&L.direct.length?', and ':'')+(L.direct.length?pfPlural(L.direct.length,"direct flow")+' run'+(L.direct.length===1?"s":"")+' between customers whose cases are in this portfolio':'')+'. Together they connect <b>'+pfPlural(lk.length,"case")+'</b> ('+E(pfRankList(lk))+'). Linked cases should be investigated as a group: activity that appears unremarkable in one account may complete a pattern seen in another.</p>';
+    var dg=pfLinkDiagram(P);
+    if(dg)s4+=exhibit("4","Linkage map — cases and the counterparties that connect them",img(dg,"Linkage map"),"Line width reflects the value exchanged with the counterparty. Counterparties marked “customer in portfolio” are themselves the subject of a case in this review.");
+    var rows=[];
+    L.direct.slice(0,15).forEach(function(d){rows.push(['<span class="tag solid">Direct</span>','<b>#'+d.from.rank+'</b> '+E(d.from.name||d.from.no)+' ↔ <b>#'+d.to.rank+'</b> '+E(d.to.name||d.to.no),
+      (d.inA?'Received '+E(money(d.from,d.inA))+' ('+d.inN+')':'')+(d.inA&&d.outA?'<br>':'')+(d.outA?'Paid '+E(money(d.from,d.outA))+' ('+d.outN+')':''),'Recorded as counterparty “'+E(d.name)+'” in case #'+d.from.rank]);});
+    L.shared.slice(0,15).forEach(function(s){rows.push(['<span class="tag">Shared</span>','<b>'+E(s.name)+'</b>'+(s.owner?' <span class="sm">(customer in case #'+s.owner.rank+')</span>':'')+'<div class="sm">'+s.entries.map(function(e){return '#'+e.c.rank;}).join(", ")+'</div>',
+      s.entries.map(function(e){return '#'+e.c.rank+': '+(e.inA?'in '+E(pfFmtCompact(e.c.cur,e.inA)):'')+(e.inA&&e.outA?' · ':'')+(e.outA?'out '+E(pfFmtCompact(e.c.cur,e.outA)):'');}).join("<br>"),pfPlural(s.entries.length,"case")+' transact with this party']);});
+    s4+=exhibit("4","Linkage register",tbl([{h:"Type",w:"16mm"},{h:"Connection"},{h:"Flows (from the case's perspective)",w:"52mm"},{h:"Basis",w:"40mm"}],rows,"compact"),srcStd+(L.direct.length>15?" Showing 15 of "+L.direct.length+" direct flows.":"")+(L.shared.length>15?" Showing 15 of "+L.shared.length+" shared counterparties.":""),true);
+  }else s4+=nil("No counterparties are common to more than one case, and no customer in the portfolio appears as a counterparty in another case"+(L.partial?" (reports exported before sealing list principal counterparties only)":"")+".");
+  s4+='</section>';P2.push(s4);
+
+  /* ---------- 5 case profiles ---------- */
+  var s5='<section class="page">'+sec("5","Case profiles","A concise profile of each case, in priority order. Full details are in the underlying CaseLense report identified in each profile.");
+  cs.forEach(function(c){
+    var hi=c.flags.filter(function(f){return f.sev==="high";}).slice(0,4);if(!hi.length)hi=c.flags.slice(0,3);
+    var nx=c.recs.filter(function(r){return !/^Record the decision$/i.test(r.title);}).slice(0,2);
+    s5+='<div class="cp" style="border-left-color:'+PF_COL[c.rating]+'"><div class="hd"><span class="rk">'+c.rank+'</span><div class="nm"><b>'+E(c.name||("Customer "+c.no))+'</b><span>Customer No. '+E(c.no||"—")+' · ID/CR '+E(c.id||"—")+' · '+E(c.ref)+(c.source==="sealed"?' · sealed':'')+'</span></div>'
+      +rag(c.rating)+'<div class="scr"><div class="v">'+c.score.crsR+'</div><div class="k">Risk score</div></div></div><div class="bd">'
+      +'<div class="mk"><div><div class="k">Review period</div><div class="v sm2">'+E(c.periodText||"—")+'</div></div><div><div class="k">Transactions</div><div class="v">'+(c.records!=null?c.records.toLocaleString("en"):"—")+'</div></div>'
+      +'<div><div class="k">Turnover</div><div class="v">'+E(pfFmtCompact(c.cur,c.turn))+'</div></div><div><div class="k">Net retention</div><div class="v">'+(c.ret!=null?c.ret.toFixed(1)+"%":"—")+'</div></div>'
+      +'<div><div class="k">Red flags H·M·L</div><div class="v">'+c.sev.high+' · '+c.sev.medium+' · '+c.sev.low+'</div></div><div><div class="k">Priority</div><div class="v sm2">'+E(prio(c.rating))+'</div></div></div>'
+      +'<div><h4>Typologies</h4>'+(c.typos.length?c.typos.slice(0,5).map(function(t){return '<div class="ty"><span>'+E(t.name)+'</span>'+cbar(t.conf)+'</div>';}).join(""):'<p class="sm muted">No typology reached the reporting threshold.</p>')
+      +'<h4 style="margin-top:3mm">Key observations</h4><ul>'+(c.obs.length?c.obs.slice(0,5).map(function(o){return '<li>'+E(o)+'</li>';}).join(""):'<li class="muted">None recorded.</li>')+'</ul></div>'
+      +'<div><h4>Most significant indicators</h4><ul>'+(hi.length?hi.map(function(f){return '<li><b>'+E(f.title)+'</b> <span class="chip '+f.sev+'">'+f.sev.charAt(0).toUpperCase()+f.sev.slice(1)+'</span></li>';}).join(""):'<li class="muted">No red-flag indicators.</li>')+'</ul>'
+      +(c.links.length?'<h4 style="margin-top:3mm">Linked cases</h4><p class="sm">'+c.links.map(function(l){return '#'+l.rank+' '+E(l.name||l.no);}).join("; ")+'</p>':'')+'</div>'
+      +'<div class="nx"><b>Recommended next step.</b> '+E({high:"Escalate to the MLRO for an STR determination.",medium:"Complete an enhanced analyst review and escalate if unexplained.",low:"Document the rationale for closure and continue standard monitoring."}[c.rating])+(nx.length?' <span class="muted">Case report: '+nx.map(function(r){return E(r.title);}).join("; ")+'.</span>':'')+'</div>'
+      +'</div></div>';
+  });
+  s5+='</section>';P2.push(s5);
+
+  /* ---------- 6 conclusions & actions ---------- */
+  var s6='<section class="page">'+sec("6","Conclusions and recommended actions","The actions below translate the findings into a prioritised work plan for the MLRO and the investigations team.");
+  s6+='<div class="assess slim"><div class="l"><div class="k">Portfolio risk posture</div><div class="posture" style="background:'+postC+'">'+postW+'</div></div><div class="r"><div class="k">Conclusion</div><p>'+E(ins.overall)+'</p></div></div>';
+  s6+=exhibit("6","Recommended actions",tbl([{h:"#",cl:"rk"},{h:"Action"},{h:"Timing",w:"22mm"},{h:"Suggested owner",w:"32mm"}],
+    P.recs.map(function(r,i){var tc={Immediate:PF_COL.high,"Near-term":PF_COL.medium,"Medium-term":"#2F6FB0",Routine:PF_COL.low,Ongoing:"#6B8298"}[r.when]||"#6B8298";return ['<span>'+(i+1)+'</span>','<b>'+E(r.t)+'</b><div>'+E(r.d)+'</div>','<span class="when" style="color:'+tc+';border-color:'+tc+'">'+E(r.when)+'</span>',E(r.owner)];}),"recs"),"",true);
+  s6+='<p class="sm muted">These recommendations are system-generated and indicative. Decisions on whether to file suspicious transaction reports rest with the MLRO in accordance with the institution\'s policies and applicable law. Customers must not be alerted to any review or report.</p></section>';
+  P2.push(s6);
+
+  /* ---------- 7 sign-off ---------- */
+  P2.push('<section class="page">'+sec("7","Review and sign-off","")+'<h2>Case decision record</h2>'
+    +tbl([{h:"Rank",cl:"rk"},{h:"Case"},{h:"Rating",w:"14mm"},{h:"Decision",w:"62mm"},{h:"goAML ref.",w:"24mm"},{h:"Initials",w:"16mm"}],cs.map(function(c){return ['<span>'+c.rank+'</span>',cname(c),rag(c.rating),'<span class="dec">☐ STR filed &nbsp; ☐ No STR &nbsp; ☐ Further review</span>','',''];}),"sign")
+    +'<h2>Approvals</h2>'+tbl([{h:"Role",w:"44mm"},{h:"Name"},{h:"Signature"},{h:"Date",w:"26mm"}],[["Prepared by<div class=\"sm muted\">Investigator / analyst</div>","","",""],["Reviewed by<div class=\"sm muted\">Team lead / senior analyst</div>","","",""],["Approved by<div class=\"sm muted\">MLRO / DMLRO</div>","","",""]],"sign")+'</section>');
+
+  /* ---------- appendices ---------- */
+  var pc=function(v){return Math.round(v*100)+"%";};
+  P2.push('<section class="page">'+sec("A","Appendix A — Scoring detail","Driver scores are shown on a 0–100% scale before weighting.")
+    +tbl([{h:"Rank",cl:"rk"},{h:"Case"},{h:"Rating",w:"14mm"},{h:"A · Typology",cl:"num",w:"18mm"},{h:"B · Red flags",cl:"num",w:"18mm"},{h:"C · Exposure",cl:"num",w:"18mm"},{h:"D · Aggravating",cl:"num",w:"20mm"},{h:"Index",cl:"num",w:"13mm"},{h:"CRS",cl:"num",w:"11mm"}],
+      cs.map(function(c){var s=c.score;return ['<span>'+c.rank+'</span>',cname(c,false)+(s.agg.length?'<div class="sm muted">'+s.agg.map(function(a){return {geo:"geography",tpc:"third-party cash",link:"linked",corr:"corroborating typologies",chq:"returned cheques"}[a];}).join(" · ")+'</div>':''),rag(c.rating),pc(s.A),pc(s.B),pc(s.C),pc(s.D),pc(s.I),'<b>'+s.crsR+'</b>'];}),"compact")
+    +'<p class="sm muted">Index = 0.40 A + 0.25 B + 0.20 C + 0.15 D. CRS = band floor + band width × index (High 67 + 33 × index; Medium 34 + 32 × index; Low 0 + 33 × index).</p></section>');
+  var vl='<section class="page">'+sec("B","Appendix B — Validation log","Every check applied to every file submitted, in the order received.");
+  R.forEach(function(r,i){vl+='<div class="vlog"><div class="vh"><b>'+(i+1)+'. '+fnb(r.file)+'</b><span class="st '+r.outcome+'">'+stTxt[r.outcome]+'</span></div><ul>'+r.checks.map(function(x){return '<li class="'+x.s+'"><span class="ic">'+(x.s==="pass"?"✓":(x.s==="warn"?"!":"✕"))+'</span>'+E(pfChkText(x,"en"))+'</li>';}).join("")+'</ul></div>';});
+  P2.push(vl+'</section>');
+  var gl=[["Composite Risk Score (CRS)","The 0–100 prioritisation index used to rank cases in this report (Section 2.4)."],["Indicative risk rating","The case-level rating (High, Medium or Low) recorded in each CaseLense full analysis report."],
+    ["Typology confidence","A heuristic score (0–97%) indicating how strongly a case's activity matches a money-laundering typology; reported when it reaches 40%."],["Red-flag indicator","A behavioural indicator raised by a deterministic detection rule, rated High, Medium or Low."],
+    ["Integrity seal","A SHA-256 fingerprint of the structured data embedded in a case report at export, used to detect alteration after export."],["Linked case","A case that shares a counterparty with, or transacts directly with the customer of, another case in the portfolio."],
+    ["Aggravating factor","A characteristic that heightens a case's risk beyond its typology and red-flag profile (Section 2.4)."],["STR","Suspicious transaction report filed with the financial intelligence unit."],
+    ["MLRO / DMLRO","Money Laundering Reporting Officer / Deputy MLRO."],["QFIU","Qatar Financial Information Unit, the national financial intelligence unit."],["goAML","The reporting platform used to submit STRs to the financial intelligence unit."],
+    ["KYC / CDD / EDD","Know your customer; customer due diligence; enhanced due diligence."],["Tipping-off","Disclosing to a customer or third party that a report or investigation is under way or being considered."]];
+  P2.push('<section class="page">'+sec("C","Appendix C — Glossary","")+tbl([{h:"Term",w:"46mm"},{h:"Meaning"}],gl.map(function(g){return ['<b>'+E(g[0])+'</b>',E(g[1])];}),"compact")+'<p class="sm muted" style="margin-top:12mm">End of report · '+E(ref)+'</p></section>');
+
+  /* ---------- assemble ---------- */
+  var hdr=rptCss("CaseLense AML · "+(title.length>70?title.slice(0,69)+"…":title));
+  var css='@page{size:A4;margin:18mm 16mm 17mm 16mm;'
+    +'@top-left{content:"'+hdr+'";font:7.6pt Arial,sans-serif;color:#6B8298}'
+    +'@top-right{content:"STRICTLY CONFIDENTIAL";font:bold 7.2pt Arial,sans-serif;color:#B23A35;letter-spacing:.08em}'
+    +'@bottom-left{content:"'+rptCss(ref)+' · Portfolio summary";font:7.4pt Arial,sans-serif;color:#6B8298}'
+    +'@bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.4pt Arial,sans-serif;color:#6B8298}}'
+    +'@page:first{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}'
+    +':root{--navy:#16314F;--navy-d:#0F2238;--teal:#2A9CA8;--teal-d:#1F7F89;--teal-l:#8FD3DA;--ink:#1F2D3D;--ink2:#3D556B;--muted:#6B8298;--line:#DCE4EB;--soft:#F3F7FA;--hi:#B23A35;--md:#B7791F;--lo:#2E7D5B}'
+    +'*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{margin:0;padding:0}'
+    +'body{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-size:9.4pt;line-height:1.55;color:var(--ink);background:#E6ECF1}'
+    +'h1,h2,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal;color:var(--navy)}p{margin:0 0 2.6mm}b{font-weight:700}sup{font-size:70%}'
+    +'.toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;background:#16314F;color:#DCE8F2;font-size:12px}'
+    +'.toolbar b{color:#fff}.toolbar button{font:600 12px Arial,sans-serif;background:#2A9CA8;color:#05262A;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}.toolbar .tip{opacity:.75;margin-right:10px}'
+    +'.doc{max-width:210mm;margin:18px auto 40px}'
+    +'.page{background:#fff;box-shadow:0 2px 14px rgba(15,34,56,.12);padding:18mm 16mm;margin-bottom:14px;position:relative}'
+    /* cover */
+    +'.cover{height:297mm;padding:0;display:flex;flex-direction:column;overflow:hidden}'
+    +'.cv-top{position:relative;flex:0 0 60%;background:linear-gradient(155deg,#0B1B2E 0%,#16314F 58%,#1E3F63 100%);color:#fff;padding:15mm 18mm 15mm;display:flex;flex-direction:column;overflow:hidden}'
+    +'.cv-top svg.net{position:absolute;right:-14mm;top:-6mm;width:128mm;height:128mm}'
+    +'.cv-brand{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start}'
+    +'.cv-brand .plate{background:#fff;border-radius:1.6mm;padding:3mm 4.5mm;display:inline-block}.cv-brand .plate img{height:14mm;width:auto;display:block}'
+    +'.cv-tag{font:700 7pt Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.6);padding:1.6mm 3mm}'
+    +'.cv-main{position:relative;z-index:1;margin-top:auto}'
+    +'.cv-kicker{font:700 8.4pt Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--teal-l)}'
+    +'.cv-title{font:31pt/1.12 Georgia,serif;color:#fff;margin:5mm 0 0;max-width:168mm;word-wrap:break-word}'
+    +'.cv-sub{font-size:12.5pt;line-height:1.45;color:#C9D8E6;margin-top:5mm;max-width:150mm}'
+    +'.cv-rule{width:26mm;height:3px;background:var(--teal);margin-top:9mm}'
+    +'.cv-date{margin-top:4.5mm;font-size:9pt;letter-spacing:.08em;color:#9FB6CA}'
+    +'.cv-bottom{flex:1;padding:11mm 18mm 11mm;display:flex;flex-direction:column}'
+    +'.cv-meta{display:grid;grid-template-columns:1fr 1fr;column-gap:12mm}'
+    +'.cv-meta div{padding:2.8mm 0;border-bottom:1px solid var(--line)}'
+    +'.cv-meta b{display:block;font:normal 6.8pt Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1mm}'
+    +'.cv-meta span{font-size:10pt;color:var(--navy)}'
+    +'.cv-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12mm}'
+    +'.cv-foot .by{font-size:6.8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:2mm;text-align:right}'
+    +'.cv-foot img{height:11mm;width:auto;display:block}'
+    +'.cv-warn{font-size:7.2pt;line-height:1.5;color:var(--muted);max-width:108mm;border-left:2px solid #B23A35;padding-left:3mm}'
+    /* front matter */
+    +'h2.plain{font-size:14pt;margin:0 0 3mm;padding-bottom:2mm;border-bottom:1px solid var(--line)}h2.plain~h2.plain{margin-top:9mm}'
+    +'.kv{width:100%;border-collapse:collapse;font-size:9pt;margin:2mm 0 4mm}.kv th{width:36%;text-align:left;font-weight:normal;color:var(--muted);padding:1.8mm 3mm 1.8mm 0;border-bottom:1px solid #E3EAF0;vertical-align:top}'
+    +'.kv td{padding:1.8mm 0;border-bottom:1px solid #E3EAF0;vertical-align:top}.kv tr{break-inside:avoid}'
+    +'.mono{font-family:Consolas,"Courier New",monospace;font-size:8pt;word-break:break-all;color:var(--ink2)}'
+    +'.toc{width:100%;border-collapse:collapse;margin-top:2mm}.toc td{padding:2.6mm 1mm;border-bottom:1px solid var(--line);vertical-align:top}.toc td.n{width:12mm;font:700 14pt Georgia,serif;color:var(--teal)}'
+    /* sections */
+    +'.sec{display:flex;align-items:flex-end;gap:5mm;margin:0 0 2.5mm}.sec .no{font:700 30pt/1 Georgia,serif;color:var(--teal)}.sec .tt{font:21pt/1.15 Georgia,serif;color:var(--navy);margin:0;padding-bottom:.6mm}'
+    +'.sec-rule{height:2px;background:linear-gradient(90deg,var(--navy) 0,var(--navy) 32mm,var(--line) 32mm);margin:0 0 4.5mm}'
+    +'.lead{font-size:10.4pt;line-height:1.6;color:var(--ink2);margin:0 0 5mm}'
+    +'h2{font-size:13pt;margin:6.5mm 0 2.5mm;break-after:avoid}h4{break-after:avoid}'
+    +'.sm{font-size:7.8pt;color:var(--ink2)}.muted{color:var(--muted)}.nil{padding:2.6mm 3.4mm;background:#EEF6F2;border-left:3px solid #2E7D5B;color:#2E5E48;font-size:9pt;break-inside:avoid}'
+    +'.bul{margin:1mm 0 3mm;padding-left:5mm}.bul li{margin-bottom:1.2mm}'
+    /* assessment & glance */
+    +'.assess{display:grid;grid-template-columns:52mm 1fr;background:var(--navy);color:#fff;margin:0 0 5mm;break-inside:avoid}'
+    +'.assess .l{background:var(--navy-d);padding:5mm 5mm}.assess .r{padding:5mm 6mm}.assess .r p{margin:1.6mm 0 0;font-size:9.6pt;line-height:1.62;color:#E3ECF4}'
+    +'.assess .k{font:700 6.8pt Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-l)}'
+    +'.assess .posture{display:inline-block;margin-top:2.4mm;padding:1.6mm 3.6mm;font:700 11pt Arial,sans-serif;letter-spacing:.14em;color:#fff}'
+    +'.assess .lv{margin-top:1.4mm;font-size:9.4pt;color:#fff;font-weight:700}.assess.slim{grid-template-columns:44mm 1fr}'
+    +'.glance{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--navy);border-bottom:1px solid var(--line);margin:0 0 5mm;break-inside:avoid}'
+    +'.glance>div{padding:3.2mm 4mm;border-right:1px solid var(--line)}.glance>div:nth-child(3n){border-right:none}.glance>div:nth-child(n+4){border-top:1px solid var(--line)}'
+    +'.glance.g4{grid-template-columns:repeat(4,1fr)}.glance.g4>div:nth-child(3n){border-right:1px solid var(--line)}.glance.g4>div:nth-child(4n){border-right:none}.glance.g4>div:nth-child(n+4){border-top:none}'
+    +'.glance .v{font:700 16pt/1.2 Arial,sans-serif;color:var(--navy);letter-spacing:-.01em}.glance .v.hi{color:var(--hi)}.glance .v.md{color:var(--md)}.glance .v.lo{color:var(--lo)}'
+    +'.glance .k{font-size:6.9pt;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-top:.8mm}.glance .s{font-size:7.8pt;color:var(--ink2)}'
+    +'.msgs{margin:0 0 4mm}.msg{display:grid;grid-template-columns:10mm 1fr;gap:2mm;padding:2.6mm 0;border-bottom:1px solid var(--line);break-inside:avoid}.msg:first-child{border-top:1px solid var(--line)}'
+    +'.msg .n{font:700 16pt/1 Georgia,serif;color:var(--teal)}.msg b{color:var(--navy)}'
+    +'.pa{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}.pa>div{border:1px solid var(--line);border-top:4px solid;padding:2.8mm 3.2mm}'
+    +'.pa .h{font:700 7.6pt Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.pa .d{font-size:7.6pt;color:var(--muted);margin:.6mm 0 1.6mm}.pa ul{margin:0;padding-left:3.6mm;font-size:7.8pt}.pa li{margin-bottom:.8mm}'
+    /* tables */
+    +'.tbl{width:100%;border-collapse:collapse;font-size:8.3pt;margin:1.5mm 0 3.5mm}.tbl thead{display:table-header-group}'
+    +'.tbl th{background:var(--navy);color:#fff;text-align:left;padding:1.9mm 2.1mm;font-weight:600;font-size:7.5pt;letter-spacing:.02em;vertical-align:bottom}'
+    +'.tbl td{padding:1.9mm 2.1mm;border-bottom:1px solid #E3EAF0;vertical-align:top}.tbl tr{break-inside:avoid}.tbl tbody tr:nth-child(even) td{background:#F7FAFC}'
+    +'.tbl .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tbl .c{text-align:center}'
+    +'.tbl .rk{text-align:center;width:10mm}.tbl td.rk span{font:700 13pt Georgia,serif;color:var(--teal)}'
+    +'.tbl.compact{font-size:8pt}.tbl.compact td{padding:1.6mm 2.1mm}.tbl.sign td{height:13mm;vertical-align:middle}'
+    +'.tbl .fn{font-family:Consolas,"Courier New",monospace;font-size:7.2pt;overflow-wrap:anywhere}.nl{margin:0;padding-left:3.6mm}.nl li{margin-bottom:.6mm}.nl li.fail{color:var(--hi)}.nl li.warn{color:#8A5A12}'
+    +'.dec{font-size:8pt;white-space:nowrap}'
+    +'.rag{display:inline-block;padding:.7mm 2.1mm;border-radius:.8mm;font:700 6.8pt Arial,sans-serif;letter-spacing:.08em;color:#fff;white-space:nowrap}.rag.high{background:var(--hi)}.rag.medium{background:var(--md)}.rag.low{background:var(--lo)}'
+    +'.chip{display:inline-block;padding:.4mm 1.8mm;border-radius:.8mm;font-size:6.8pt;font-weight:700;letter-spacing:.04em;color:#fff;vertical-align:1px}.chip.high{background:var(--hi)}.chip.medium{background:var(--md)}.chip.low{background:#2F6FB0}'
+    +'.tag{display:inline-block;padding:.3mm 1.6mm;border:1px solid var(--teal);color:var(--teal-d);border-radius:.8mm;font-size:6.4pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-left:1.6mm;vertical-align:1px}.tag.solid{background:var(--teal);color:#fff;margin-left:0}'
+    +'.st{display:inline-block;padding:.6mm 2mm;border-radius:.8mm;font-size:7pt;font-weight:700;white-space:nowrap}.st.pass{background:#E7F4EE;color:#256B4F}.st.warn{background:#FBF1DE;color:#8A5A12}.st.fail{background:#FBEDEC;color:#9E302B}'
+    +'.sb{display:flex;align-items:center;gap:1.8mm}.sb .bar{flex:1;height:1.8mm;background:#E6EDF2;border-radius:1mm;overflow:hidden;min-width:10mm}.sb .bar span{display:block;height:100%}.sb b{font-size:8.6pt;min-width:7mm;text-align:right}'
+    +'.hml{white-space:nowrap}.hml i{font-style:normal;display:inline-block;min-width:4.4mm;text-align:center;font-weight:700;padding:.2mm 0;border-radius:.6mm;margin:0 .2mm;font-size:7.4pt}.hml .h{background:#FBEDEC;color:var(--hi)}.hml .m{background:#FBF1DE;color:#8A5A12}.hml .l{background:#E8F0FA;color:#2F6FB0}'
+    +'.cref{display:inline-block;font-weight:700;font-size:7.6pt;padding:.2mm 1.4mm;border-radius:.6mm;margin:0 .4mm .4mm 0;color:#fff}.cref.high{background:var(--hi)}.cref.medium{background:var(--md)}.cref.low{background:var(--lo)}'
+    +'.yes{color:var(--hi);font-size:9pt}.k-ok{color:#256B4F;font-weight:700}.k-warn{color:#8A5A12;font-weight:700}.k-bad{color:var(--hi);font-weight:700}'
+    +'.when{display:inline-block;border:1px solid;border-radius:.8mm;padding:.3mm 1.6mm;font-size:7pt;font-weight:700;letter-spacing:.04em;white-space:nowrap}'
+    /* exhibits */
+    +'.exh{margin:2.5mm 0 5mm;break-inside:avoid}.exh .cap{display:flex;gap:2.6mm;align-items:baseline;margin-bottom:1.8mm;padding-bottom:1.4mm;border-bottom:1px solid var(--line)}'
+    +'.exh .cap .x{font:700 6.8pt Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);white-space:nowrap}.exh .cap .t{font-weight:700;color:var(--navy);font-size:9pt}'
+    +'.exh img{width:100%;height:auto;display:block}.exh .src{font-size:7.1pt;color:var(--muted);font-style:italic;margin-top:1.2mm}'
+    +'.exh.flow{break-inside:auto}.exh .cap{break-after:avoid}.nw{white-space:nowrap}'
+    +'.dist{display:grid;grid-template-columns:88mm 1fr;gap:6mm;align-items:center}.dist img{width:88mm}'
+    +'.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line)}'
+    /* heat map */
+    +'.hm{width:100%;border-collapse:separate;border-spacing:1.2px;font-size:7.6pt;table-layout:fixed}.hm th{font-weight:700;color:var(--ink2);padding:1.4mm .8mm;vertical-align:bottom;text-align:center;font-size:6.9pt;line-height:1.25}'
+    +'.hm th.case{text-align:left;width:52mm}.hm td{height:7mm;text-align:center;font-weight:700;border-radius:.6mm}.hm td.e{background:#F3F6F9}.hm td.case{text-align:left;font-weight:normal;color:var(--ink);padding-left:1.6mm;background:#F7FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    /* case profiles */
+    +'.cp{border:1px solid var(--line);border-left:5px solid;margin:0 0 4.5mm;break-inside:avoid}'
+    +'.cp .hd{display:flex;align-items:center;gap:3.4mm;padding:2.8mm 4mm;background:#F7FAFC;border-bottom:1px solid var(--line)}.cp .hd .rk{font:700 20pt/1 Georgia,serif;color:var(--teal);min-width:8mm;text-align:center}'
+    +'.cp .hd .nm{flex:1;min-width:0}.cp .hd .nm b{display:block;font-size:11pt;color:var(--navy)}.cp .hd .nm span{font-size:7.4pt;color:var(--muted)}'
+    +'.cp .hd .scr{text-align:right;min-width:16mm}.cp .hd .scr .v{font:700 16pt/1 Arial,sans-serif;color:var(--navy)}.cp .hd .scr .k{font-size:6.4pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.6mm}'
+    +'.cp .bd{padding:3mm 4mm 3.4mm;display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 6mm}'
+    +'.cp .mk{grid-column:1 / -1;display:grid;grid-template-columns:1.6fr .9fr 1fr .9fr .9fr 1.3fr;gap:4mm}.cp .mk>div{border-top:2px solid var(--navy);padding-top:1mm}'
+    +'.cp .mk .k{font-size:6.3pt;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.cp .mk .v{font-weight:700;font-size:9pt;color:var(--navy)}.cp .mk .v.sm2{font-size:7.8pt}'
+    +'.cp h4{font:700 6.8pt Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);margin:0 0 1.4mm}'
+    +'.cp ul{margin:0;padding-left:3.8mm;font-size:8pt}.cp li{margin-bottom:.8mm}.cp .ty{display:grid;grid-template-columns:1fr 30mm;gap:2mm;align-items:center;font-size:8pt;margin-bottom:.9mm}'
+    +'.cp .nx{grid-column:1 / -1;border-top:1px dashed var(--line);padding-top:2mm;font-size:8.2pt}'
+    /* validation log */
+    +'.vlog{border:1px solid var(--line);margin:0 0 3mm;break-inside:avoid}.vlog .vh{display:flex;justify-content:space-between;align-items:center;gap:3mm;padding:1.8mm 3mm;background:#F7FAFC;border-bottom:1px solid var(--line);font-size:8.2pt;word-break:break-all}'
+    +'.vlog ul{list-style:none;margin:0;padding:1.6mm 3mm;columns:2;column-gap:6mm;font-size:7.6pt}.vlog li{break-inside:avoid;margin-bottom:.6mm;padding-left:4mm;text-indent:-4mm}.vlog .ic{display:inline-block;width:4mm;text-indent:0;font-weight:700}'
+    +'.vlog li.pass .ic{color:#256B4F}.vlog li.warn{color:#8A5A12}.vlog li.fail{color:var(--hi)}'
+    +'@media print{body{background:#fff}.toolbar{display:none}.doc{max-width:none;margin:0}.page{box-shadow:none;margin:0;padding:0;break-before:page}.page:first-child{break-before:auto}.cover{height:296mm}}';
+  var html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    +'<meta name="generator" content="CaseLense AML"><meta name="caselense-report" content="portfolio-summary"><meta name="caselense-schema" content="1">'
+    +'<title>'+E(title)+'</title><style>'+css+'</style><script type="application/json" id="caselense-report-data">'+sealed.json+'<\/script></head><body>'
+    +'<div class="toolbar"><span><b>CaseLense AML</b> · Portfolio summary · '+E(ref)+'</span><span><span class="tip">Choose “Save as PDF” as the destination</span><button type="button" onclick="window.print()">Print / Save as PDF</button></span></div>'
+    +'<main class="doc">'+P2.join("")+'</main></body></html>';
+  return {html:html,file:fileBase,ref:ref,title:title};
+}
+function pfDefaultTitle(d){return "AML Case Portfolio Review — "+MONTHS_FULL[d.getMonth()]+" "+d.getFullYear();}
+/* ---- Step 04 interface ---- */
+var log5=makeLogger("log5","log5-body","log5-count");
+function pfSize(b){return b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";}
+function pfResultFor(f){if(!PF_LAST)return null;for(var i=0;i<PF_LAST.results.length;i++){if(PF_LAST.results[i].fileObj===f)return PF_LAST.results[i];}return null;}
+function pfStatusChip(r,t){
+  if(!r)return '<span class="pf-st">'+escapeHtml(t.pending)+'</span>';
+  return '<span class="pf-st '+r.outcome+'">'+escapeHtml(r.outcome==="pass"?t.stValid:(r.outcome==="warn"?t.stWarn:t.stFail))+'</span>';
+}
+function pfGate(){
+  var t=T5[LANG],n=PF_FILES.length,run=document.getElementById("run5"),hint=document.getElementById("gateHint5");
+  run.disabled=PF_BUSY||n<2;run.textContent=PF_BUSY?t.running:t.run;
+  hint.textContent=n<2?t.gateMin:(PF_LAST?"":t.gateReady(n));
+  hint.className="gate-hint"+(n>=2?" ready":"");
+}
+function pfRenderQueue(){
+  var t=T5[LANG],box=document.getElementById("pfList"),drop=document.getElementById("drop5"),title=document.getElementById("drop5-title");
+  if(!PF_FILES.length){box.classList.remove("show");box.innerHTML="";drop.classList.remove("loaded");title.textContent=t.dropTitle;pfGate();return;}
+  drop.classList.add("loaded");title.textContent=t.dropMore;
+  var h='<div class="pf-head"><span>'+escapeHtml(t.queueH)+'</span><span>'+escapeHtml(t.queued(PF_FILES.length))+'</span></div>';
+  PF_FILES.forEach(function(f,i){
+    h+='<div class="pf-item"><span class="ix">'+(i+1)+'</span><span class="nm">'+escapeHtml(f.name)+'</span><span class="sz"><bdi>'+pfSize(f.size)+'</bdi></span>'+pfStatusChip(pfResultFor(f),t)
+      +'<button type="button" class="rm" data-rm="'+i+'" title="'+escapeHtml(t.remove)+'" aria-label="'+escapeHtml(t.remove+" "+f.name)+'">×</button></div>';
+  });
+  box.innerHTML=h;box.classList.add("show");pfGate();
+}
+function pfStale(){PF_LAST=null;PF_REPORT=null;var r=document.getElementById("f5-results");r.innerHTML="";r.classList.remove("show");}
+function pfAddFiles(list){
+  var t=T5[LANG],files=Array.prototype.slice.call(list||[]),msgs=[];if(!files.length)return;
+  files.forEach(function(f){
+    if(PF_FILES.some(function(x){return x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified;})){msgs.push(t.dupFile(f.name));return;}
+    if(PF_FILES.length>=PF_MAX_FILES){var m=t.maxFiles(PF_MAX_FILES);if(msgs.indexOf(m)===-1)msgs.push(m);return;}
+    PF_FILES.push(f);
+  });
+  pfStale();pfRenderQueue();
+  if(msgs.length){log5.reset();msgs.forEach(function(m){log5.line("warn",m);});}
+}
+function pfReset(){
+  PF_FILES=[];pfStale();
+  ["pfName","pfFor","pfBy"].forEach(function(id){document.getElementById(id).value="";});
+  document.getElementById("log5").classList.remove("show");document.getElementById("log5-body").innerHTML="";
+  pfRenderQueue();
+}
+function pfMeta(){
+  var g=function(id){return String(document.getElementById(id).value||"").replace(/\s+/g," ").trim().slice(0,120);};
+  return {title:g("pfName"),forWhom:g("pfFor"),by:g("pfBy")};
+}
+function pfExecute(){
+  if(PF_BUSY||PF_FILES.length<2)return;
+  var t=T5[LANG];PF_BUSY=true;pfGate();
+  log5.reset();log5.line("info",t.logStart(PF_FILES.length));
+  var files=PF_FILES.slice(),meta=pfMeta();
+  Promise.all(files.map(pfRead)).then(function(items){
+    var now=new Date();
+    var results=items.map(function(it,i){var r;try{r=pfValidateOne(it);}catch(e){r={file:it.file.name,size:it.file.size,checks:[{k:"fmt_read",s:"fail",p:{}}],c:null};if(window.console)console.error(e);}r.idx=i;r.fileObj=it.file;return r;});
+    var main=pfPortfolioChecks(results,now);
+    results.forEach(function(r){r.outcome=pfOutcome(r);});
+    results.forEach(function(r){
+      var why=r.checks.filter(function(x){return x.s==="fail";})[0],nw=r.checks.filter(function(x){return x.s==="warn";}).length;
+      if(r.outcome==="fail")log5.line("err",t.logFail(r.file,pfChkText(why,LANG)));
+      else if(r.outcome==="warn")log5.line("warn",t.logWarn(r.file,r.c.ref,nw));
+      else log5.line("ok",t.logValid(r.file,r.c.ref));
+    });
+    var inc=results.filter(function(r){return r.outcome!=="fail";}).map(function(r){return r.c;});
+    if(inc.length<2){log5.line("err",t.errFew);PF_LAST={results:results,P:null,meta:meta};PF_REPORT=null;pfRenderResults();return;}
+    log5.line("info",t.logRank(inc.length));
+    var P=pfConsolidate(inc,results,meta,now,main);
+    PF_LAST={results:results,P:P,meta:meta};
+    var rep=null;
+    try{rep=pfBuildReport(P);}catch(e){log5.line("err",t.errBuild+(e&&e.message?e.message:e));if(window.console)console.error(e);}
+    PF_REPORT=rep;
+    pfRenderResults();
+    if(rep){downloadText(rep.html,rep.file+".html","text/html;charset=utf-8");log5.line("ok",t.logDone(rep.file+".html"));pfSay(t.rptDone);}
+  }).catch(function(e){log5.line("err",t.errBuild+(e&&e.message?e.message:e));if(window.console)console.error(e);})
+  .then(function(){PF_BUSY=false;pfRenderQueue();});
+}
+function pfSay(m,keep){document.querySelectorAll("#f5-results .rpt-msg").forEach(function(el){el.textContent=m;if(!keep)setTimeout(function(){if(el.textContent===m)el.textContent="";},3600);});}
+function pfExport(mode){
+  var t=T5[LANG];if(!PF_REPORT)return;
+  if(mode==="print"){
+    var w=null;try{w=window.open("","_blank");}catch(e){w=null;}
+    if(!w){downloadText(PF_REPORT.html,PF_REPORT.file+".html","text/html;charset=utf-8");pfSay(t.rptPopup,true);return;}
+    w.document.open();w.document.write(PF_REPORT.html);w.document.close();
+    var tries=0;(function waitImgs(){var ok=true,ims=w.document.images;for(var i=0;i<ims.length;i++){if(!ims[i].complete){ok=false;break;}}
+      if(ok||tries++>50){setTimeout(function(){try{w.focus();w.print();}catch(e){}},250);}else setTimeout(waitImgs,100);})();
+  }else{downloadText(PF_REPORT.html,PF_REPORT.file+".html","text/html;charset=utf-8");pfSay(t.rptDone);}
+}
+function pfReportBar(){
+  var t=T5[LANG];
+  return '<div class="rpt-bar"><div><h4>'+escapeHtml(t.rptH)+' — '+escapeHtml(PF_REPORT.title)+'</h4><p>'+escapeHtml(t.rptSub)+(t.rptLangNote?' '+escapeHtml(t.rptLangNote):'')+'</p><p class="rpt-file">'+escapeHtml(t.rptFile(PF_REPORT.file+".html"))+'</p></div>'
+    +'<div class="acts"><button type="button" class="btn primary" data-pf="download">'+escapeHtml(t.rptDownload)+'</button><button type="button" class="btn ghost" data-pf="print">'+escapeHtml(t.rptPrint)+'</button><span class="rpt-msg"></span></div></div>';
+}
+function pfRenderResults(){
+  var t=T5[LANG],el=document.getElementById("f5-results");
+  if(!PF_LAST){el.innerHTML="";el.classList.remove("show");return;}
+  var res=PF_LAST.results,P=PF_LAST.P,E=escapeHtml,ar=LANG==="ar";
+  var inc=res.filter(function(r){return r.outcome!=="fail";}).length,obs=res.filter(function(r){return r.outcome==="warn";}).length;
+  var h='';
+  if(P&&PF_REPORT)h+=pfReportBar();
+  h+='<div class="res-section"><h3>'+E(t.sumH)+'</h3><div class="stat-grid">'
+    +'<div class="stat"><div class="k">'+E(t.recv)+'</div><div class="v">'+res.length+'</div></div>'
+    +'<div class="stat credit"><div class="k">'+E(t.incl)+'</div><div class="v">'+inc+'</div></div>'
+    +'<div class="stat'+(res.length-inc?' debit':'')+'"><div class="k">'+E(t.excl)+'</div><div class="v">'+(res.length-inc)+'</div></div>'
+    +'<div class="stat"><div class="k">'+E(t.obsN)+'</div><div class="v">'+obs+'</div></div></div>';
+  h+='<div class="pf-tw"><table class="pf-table"><thead><tr><th>'+t.thNo+'</th><th>'+E(t.thFile)+'</th><th>'+E(t.thCust)+'</th><th>'+E(t.thOutcome)+'</th><th>'+E(t.thNotes)+'</th></tr></thead><tbody>';
+  res.forEach(function(r,i){
+    var cx=r.c||r.cx;
+    var notes=r.checks.filter(function(x){return x.s!=="pass";}).map(function(x){return '<li class="'+x.s+'">'+E(pfChkText(x,LANG))+'</li>';}).join("");
+    h+='<tr><td>'+(i+1)+'</td><td><span class="mono-s">'+E(r.file)+'</span>'+(cx&&cx.ref?'<div class="sub"><bdi>'+E(cx.ref)+'</bdi>'+(r.c&&r.c.source==="sealed"?' · <span class="seal"><bdi>SHA-256 ✓</bdi></span>':'')+'</div>':'')+'</td>'
+      +'<td>'+(cx&&(cx.name||cx.no)?'<bdi>'+E(cx.name||"—")+'</bdi><div class="sub"><bdi>'+E(cx.no||"—")+'</bdi></div>':'—')+'</td><td>'+pfStatusChip(r,t)+'</td>'
+      +'<td>'+(notes?'<ul class="pf-notes">'+notes+'</ul>':'<span class="sub ok">'+E(t.noNotes)+'</span>')+'</td></tr>';
+  });
+  h+='</tbody></table></div></div>';
+  if(P){
+    h+='<div class="res-section"><h3>'+E(t.rankH)+'</h3><div class="pf-tw"><table class="pf-table rank"><thead><tr><th>'+E(t.thRank)+'</th><th>'+E(t.thCase)+'</th><th>'+E(t.thRating)+'</th><th>'+E(t.thScore)+'</th><th>'+E(t.thTypo)+'</th><th>'+E(t.thFlags)+'</th><th class="r">'+E(t.thTurn)+'</th><th>'+E(t.thPrio)+'</th></tr></thead><tbody>';
+    P.cases.forEach(function(c){
+      h+='<tr><td class="rk">'+c.rank+'</td><td><b><bdi>'+E(c.name||("Customer "+c.no))+'</bdi></b>'+(c.linked?' <span class="pf-tag">'+E(t.linked)+'</span>':'')+'<div class="sub"><bdi>'+E(c.no||"—")+'</bdi> · <bdi>'+E(c.ref)+'</bdi></div></td>'
+        +'<td><span class="pf-rag '+c.rating+'">'+E(t.rating[c.rating])+'</span></td>'
+        +'<td><span class="pf-sb"><span class="bar"><span style="width:'+c.score.crsR+'%;background:'+PF_COL[c.rating]+'"></span></span><b>'+c.score.crsR+'</b></span></td>'
+        +'<td>'+(c.typos.length?E(pfTypoName(c.typos[0].name,LANG))+' <span class="sub"><bdi>'+c.typos[0].conf+'%</bdi></span>':'<span class="sub">'+E(t.noTypo)+'</span>')+'</td>'
+        +'<td><span class="pf-hml"><i class="h">'+c.sev.high+'</i><i class="m">'+c.sev.medium+'</i><i class="l">'+c.sev.low+'</i></span></td>'
+        +'<td class="r amt"><bdi>'+E(pfFmtCompact(c.cur,c.turn))+'</bdi></td><td class="sub">'+E(t.prio[c.rating])+'</td></tr>';
+    });
+    h+='</tbody></table></div></div>';
+    h+='<div class="res-section"><h3>'+E(t.risksH)+'</h3>';
+    P.risks.slice(0,6).forEach(function(r){
+      var ttl=r.key==="typo"?pfTypoName(r.title,LANG):(ar&&PF_RISK[r.key]?PF_RISK[r.key].ar:r.title);
+      var why=r.key==="typo"?(ar&&PF_TYPO[r.title]?PF_TYPO[r.title].regAr:r.why):(PF_RISK[r.key]?(ar?PF_RISK[r.key].whyAr:PF_RISK[r.key].whyEn):r.why);
+      h+='<div class="flag '+r.sev+'"><div class="flag-top"><span class="flag-title">'+E(ttl)+'</span><span class="sev '+r.sev+'">'+E(t.rating[r.sev])+'</span></div>'
+        +'<div class="flag-reason">'+E(why||"")+'</div><div class="flag-detail">'+E(t.affected)+': '+r.cases.map(function(c){return '<bdi>#'+c.rank+' '+E(c.name||c.no)+'</bdi>';}).join(" · ")+'</div></div>';
+    });
+    h+='</div>';
+    if(PF_REPORT)h+=pfReportBar();
+  }
+  el.innerHTML=h;el.classList.add("show");
+  if(ar)el.classList.add("rtl");else el.classList.remove("rtl");
+  el.querySelectorAll("[data-pf]").forEach(function(b){b.addEventListener("click",function(){pfExport(b.getAttribute("data-pf"));});});
+}
+function pfApplyStatic(){
+  var t=T5[LANG],card=document.getElementById("f5-card"),now=new Date();
+  if(LANG==="ar")card.classList.add("rtl");else card.classList.remove("rtl");
+  document.getElementById("f5-badge").textContent=t.badge;
+  document.getElementById("f5-title").textContent=t.title;
+  document.getElementById("f5-lead").textContent=t.lead;
+  document.getElementById("f5-glyph").textContent=t.glyph;
+  document.getElementById("f5-hint").textContent=t.hint;
+  document.getElementById("pf-meta-h").textContent=t.metaH;
+  document.getElementById("pfName-l").textContent=t.nameL;
+  document.getElementById("pfFor-l").textContent=t.forL;
+  document.getElementById("pfBy-l").textContent=t.byL;
+  document.getElementById("pfName").placeholder=pfDefaultTitle(now);
+  document.getElementById("pfFor").placeholder=t.forPh;
+  document.getElementById("pfBy").placeholder=t.byPh;
+  document.getElementById("pf-note").textContent=t.nameNote;
+  document.getElementById("reset5").textContent=t.clear;
+  pfRenderQueue();
+  pfRenderResults();
+}
+(function wirePf(){
+  var drop=document.getElementById("drop5"),input=document.getElementById("file5");
+  drop.addEventListener("click",function(){input.click();});
+  drop.addEventListener("dragover",function(e){e.preventDefault();drop.classList.add("over");});
+  drop.addEventListener("dragleave",function(){drop.classList.remove("over");});
+  drop.addEventListener("drop",function(e){e.preventDefault();drop.classList.remove("over");if(e.dataTransfer&&e.dataTransfer.files)pfAddFiles(e.dataTransfer.files);});
+  input.addEventListener("change",function(){pfAddFiles(input.files);input.value="";});
+  document.getElementById("run5").addEventListener("click",pfExecute);
+  document.getElementById("reset5").addEventListener("click",pfReset);
+  document.getElementById("pfList").addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-rm]"):null;if(!b)return;e.stopPropagation();
+    var i=parseInt(b.getAttribute("data-rm"),10);if(!isNaN(i)&&i>=0&&i<PF_FILES.length){PF_FILES.splice(i,1);pfStale();pfRenderQueue();}
+  });
+  pfApplyStatic();
+})();
 
 /* ===================================================================
    Background animation — node network (ties to the logo motif)
